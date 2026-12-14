@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spec Desk: CA Baseline and FHIR R4 questions, answered with checked quotes</title>
+<meta name="description" content="Ask a question about the CA Baseline FHIR profiles and FHIR R4. Spec Desk retrieves the passages, gates on coverage, answers with Claude and checks every quote word for word.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect x='1.5' y='1.5' width='13' height='13' rx='2' fill='none' stroke='%23263040' stroke-width='3'/%3E%3Crect x='6' y='6' width='4' height='4' fill='%23c8402c'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<a class="skip" href="#ask">Skip to the question box</a>
+
+<header class="topbar">
+  <a class="brand" href="#top">Spec Desk</a>
+  <nav aria-label="Sections">
+    <a href="#ask">Ask</a>
+    <a href="#gate">Gate</a>
+    <a href="#spec">Side by side</a>
+    <a href="#how">How it works</a>
+  </nav>
+</header>
+
+<main id="top">
+  <section class="hero" aria-labelledby="headline">
+    <div class="hero-copy">
+      <p class="eyebrow">CA Baseline <span data-meta="ca"></span> and FHIR R4 <span data-meta="r4"></span></p>
+      <h1 id="headline">CA Baseline's prescription drug value set is still a <span class="pen">placeholder</span>.</h1>
+      <p class="finding" id="finding">Loading the profiles.</p>
+      <p class="try">Try it: <a href="#ask" data-focus="q">type a question</a> or <a href="#gate" data-focus="threshold">drag the gate</a>.</p>
+    </div>
+
+    <figure class="replay" id="replay" aria-label="Replay of recorded runs">
+      <div class="replay-top">
+        <div class="replay-tabs" role="group" aria-label="Recorded runs" id="replay-tabs"></div>
+        <button type="button" class="icon-btn" id="replay-toggle" aria-pressed="false">Pause</button>
+      </div>
+      <div class="rp-q"><span class="rp-label">Question</span><p id="rp-question" class="rp-question"></p></div>
+      <ol class="rp-hits" id="rp-hits" aria-label="Retrieved passages"></ol>
+      <div class="meter" id="rp-meter">
+        <div class="meter-track"><div class="meter-fill"></div><div class="meter-mark"></div></div>
+        <p class="meter-text"></p>
+      </div>
+      <div class="rp-answer">
+        <span class="rp-label" id="rp-answer-label">Claude</span>
+        <p id="rp-answer" class="rp-answer-text"></p>
+        <ul class="chips" id="rp-chips" aria-label="Citations"></ul>
+      </div>
+      <figcaption class="rp-foot"><span id="rp-meta"></span> <a href="#ask" id="rp-open">Open this one below</a></figcaption>
+    </figure>
+  </section>
+
+  <section class="ask" id="ask" aria-labelledby="ask-h">
+    <div class="sec-head">
+      <h2 id="ask-h">Ask your own</h2>
+      <p>Search runs in your browser on the same index the Java service uses.</p>
+    </div>
+    <div class="ask-grid">
+      <div class="ask-input">
+        <label for="q" class="field-label">Your question about these profiles</label>
+        <input id="q" type="search" autocomplete="off" spellcheck="false" maxlength="400" placeholder="Can a prescription leave out intent?">
+        <div class="verdict meter" id="ask-meter" hidden>
+          <div class="meter-track"><div class="meter-fill"></div><div class="meter-mark"></div></div>
+          <p class="meter-text"></p>
+        </div>
+        <div class="picks">
+          <p class="field-label" id="picks-label">Or pick a recorded question <span class="muted" id="picks-count"></span></p>
+          <ul class="pick-list" id="picks" aria-labelledby="picks-label"></ul>
+        </div>
+      </div>
+      <div class="ask-out" aria-live="polite">
+        <div id="answer"></div>
+        <ol class="hits" id="hits"></ol>
+        <p class="empty" id="hits-empty">Type a question to see which passages it pulls in.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="gate" id="gate" aria-labelledby="gate-h">
+    <div class="sec-head">
+      <h2 id="gate-h">Drag the gate</h2>
+      <p>Below the gate the service declines before any model call. Each dot is a recorded question, placed by how much of it the best passage covers.</p>
+    </div>
+    <div class="gate-body">
+      <div class="gate-control">
+        <label for="threshold" class="field-label">Gate threshold <output id="threshold-out" for="threshold"></output></label>
+      </div>
+      <div class="plot" id="plot">
+        <div class="lane" data-lane="covered"><span class="lane-label">Answer key: the specs cover it</span><div class="lane-dots"></div></div>
+        <div class="lane" data-lane="not"><span class="lane-label">Answer key: they don't</span><div class="lane-dots"></div></div>
+        <div class="plot-shade" aria-hidden="true"></div>
+        <div class="plot-line" aria-hidden="true"></div>
+        <div class="tip" id="tip" role="status" hidden></div>
+      </div>
+      <input id="threshold" class="range" type="range" min="0" max="1" step="0.01" aria-describedby="gate-stats">
+      <div class="axis" aria-hidden="true"><span>0</span><span>coverage</span><span>1</span></div>
+      <dl class="stats" id="gate-stats"></dl>
+      <ul class="legend" id="legend"></ul>
+    </div>
+  </section>
+
+  <section class="spec" id="spec" aria-labelledby="spec-h">
+    <div class="sec-head">
+      <h2 id="spec-h">Side by side: FHIR R4 and the Canadian changes</h2>
+      <p>Each R4 element with what the CA Baseline profile changes beside it. Rows the shown answer cites are marked.</p>
+    </div>
+    <div class="spec-controls">
+      <div class="seg" role="group" aria-label="Resource" id="spec-res"></div>
+      <label class="check"><input type="checkbox" id="spec-changed"> Only rows CA Baseline changes</label>
+    </div>
+    <div class="spec-table" id="spec-table" tabindex="0" aria-label="Element comparison"></div>
+  </section>
+
+  <section class="how" id="how" aria-labelledby="how-h">
+    <div class="sec-head"><h2 id="how-h">How it works</h2></div>
+    <div class="how-grid">
+      <ol class="steps">
+        <li><strong>Retrieve.</strong> BM25 over <span data-n="chunks"></span> passages from the CA Baseline profiles and pages and the FHIR R4 element definitions. It takes the top <span data-n="topk"></span>.</li>
+        <li><strong>Gate.</strong> Coverage is how much of the question the best passage contains, with rare words counting more than common ones. Under the threshold, the service declines and never calls the model.</li>
+        <li><strong>Answer.</strong> Spring AI sends the passages to Claude and reads back structured output: covered or not, the answer, and quotes with the passage id each came from.</li>
+        <li><strong>Check.</strong> Each quote must appear word for word in the passage it names. A quote that doesn't is marked unverified, never passed, and an answer with no checked quote isn't shown as an answer.</li>
+      </ol>
+      <figure class="code">
+        <figcaption>From <a href="https://github.com/PohTeyToe/venuiti-demo/blob/main/src/main/java/ca/specdesk/answer/SpecAnswerService.java">SpecAnswerService.java</a>, trimmed</figcaption>
+<pre><code>if ((coverage &lt; threshold &amp;&amp; !semanticPass) || r.chunks().isEmpty()) {
+    return new AskResponse(question, "declined-by-gate", ...);
+}
+AnswerDraft draft = chat.prompt()
+        .advisors(AdvisorParams.ENABLE_NATIVE_STRUCTURED_OUTPUT)
+        .user(userPrompt(question, given))
+        .call()
+        .entity(AnswerDraft.class);
+List&lt;Checked&gt; checked = CitationChecker.check(draft.citations(), given);
+if (!draft.covered()) {
+    status = "declined-by-model";
+} else if (checked.stream().noneMatch(Checked::verified)) {
+    status = "unsupported";
+} else {
+    status = "answered";
+}</code></pre>
+      </figure>
+    </div>
+
+    <div class="measured">
+      <h3>Measured</h3>
+      <dl class="facts" id="facts"></dl>
+      <p class="note">The answer key (<a href="https://github.com/PohTeyToe/venuiti-demo/blob/main/src/main/resources/eval/questions.json">src/main/resources/eval/questions.json</a>) says which questions the specs cover and which passages and facts a right answer needs. It was written and committed before the first run.</p>
+      <p id="tuning-note"></p>
+    </div>
+
+    <div class="real">
+      <h3>What's real here</h3>
+      <ul>
+        <li><strong>Runs in your browser:</strong> retrieval, coverage and the gate, ported from the Java code to JavaScript. <span class="note" id="parity-note"></span></li>
+        <li><strong>Recorded:</strong> Claude's answers, quotes and grades, from the Spring Boot service calling <span data-meta="model"></span> on <span data-meta="recorded"></span> with the gate off. <span class="note">The gate on this page is applied afterwards from each question's coverage.</span></li>
+        <li><strong>Not on this page:</strong> a live model call. <span class="note">It needs a paid API key. Run the full path from the Java service: <code>ANTHROPIC_API_KEY=... java -jar target/spec-desk-0.1.0.jar</code>.</span></li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <p>Built by Abdallah Safi from DevStaff Canada's AI + Java Developer posting, with AI agents (Claude Code) as his dev team. Venuiti, DevStaff and Canada Health Infoway aren't involved.</p>
+  <p>No patient data, real or synthetic: the corpus is specification text only.</p>
+  <p>Sources: CA Baseline commit <a id="ca-commit" href="https://github.com/HL7-Canada/ca-baseline"></a> (github.com/HL7-Canada/ca-baseline) and FHIR R4 <span data-meta="r4"></span> (<a href="https://hl7.org/fhir/R4/">hl7.org/fhir/R4</a>), both CC0. Code: <a href="https://github.com/PohTeyToe/venuiti-demo">github.com/PohTeyToe/venuiti-demo</a>.</p>
+</footer>
+</body>
+</html>
