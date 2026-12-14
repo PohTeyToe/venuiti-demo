@@ -17,6 +17,8 @@ import org.springframework.boot.ApplicationArguments;
 import org.springframework.boot.ApplicationRunner;
 import org.springframework.stereotype.Component;
 
+import ca.specdesk.answer.AnswerDraft;
+import ca.specdesk.answer.CitationChecker;
 import ca.specdesk.answer.SpecAnswerService;
 import ca.specdesk.answer.SpecAnswerService.AskResponse;
 import ca.specdesk.corpus.CorpusLoader;
@@ -199,6 +201,19 @@ public class CommandLine implements ApplicationRunner {
                     "hits", hits.stream().map(h -> Map.of("id", h.chunk().id(), "score", h.score(), "coverage", h.coverage())).toList()));
         }
         Files.writeString(dir.resolve("search-java.json"), json.writeValueAsString(parity));
+
+        // Odd inputs for the parity check only: words that are also JavaScript object property names, symbols,
+        // an empty-after-stopwords query and unknown words.
+        List<Map<String, Object>> probes = new ArrayList<>();
+        int n = 0;
+        for (String probe : List.of("MedicationRequest.subject constructor", "__proto__ toString valueOf hasOwnProperty",
+                "the of and what", "zzz qqq", "MedicationRequest[x] dispenseRequest.validityPeriod 1..1 0..*",
+                "PractitionerRole identifier SHOULD support legacy")) {
+            List<Bm25Index.Hit> hits = index.search(probe, Bm25Index.TOP_K);
+            probes.add(Map.of("id", "probe" + (++n), "question", probe, "coverage", Bm25Index.coverage(hits),
+                    "hits", hits.stream().map(h -> Map.of("id", h.chunk().id(), "score", h.score(), "coverage", h.coverage())).toList()));
+        }
+        Files.writeString(dir.resolve("search-java-probes.json"), json.writeValueAsString(probes));
         System.out.println("exported " + chunks.size() + " chunks and " + parity.size() + " rankings to " + dir);
     }
 
@@ -232,15 +247,22 @@ public class CommandLine implements ApplicationRunner {
         List<Grader.Grade> grades = new ArrayList<>();
         List<AskResponse> responses = new ArrayList<>();
         List<Grader.Question> qs = new ArrayList<>();
-        for (RawRun run : raw.runs()) {
-            Grader.Question q = key.get(run.question().id());
-            if (!q.question().equals(run.question().question())) {
+        List<String> recordedIds = raw.runs().stream().map(r -> r.question().id()).toList();
+        if (!recordedIds.equals(List.copyOf(key.keySet()))) {
+            throw new IllegalStateException("recorded runs " + recordedIds + " don't match the answer key " + key.keySet()
+                    + " one for one, in order");
+        }
+        for (RawRun saved : raw.runs()) {
+            Grader.Question q = key.get(saved.question().id());
+            if (!q.question().equals(saved.question().question())) {
                 throw new IllegalStateException(q.id() + " question text changed since it was recorded");
             }
-            Grader.Grade g = Grader.grade(q, run.response());
+            AskResponse response = recheck(saved.response());
+            Grader.Grade g = Grader.grade(q, response);
             grades.add(g);
-            responses.add(run.response());
+            responses.add(response);
             qs.add(q);
+            RawRun run = new RawRun(q, response);
             Map<String, Object> m = new LinkedHashMap<>();
             m.put("id", q.id());
             m.put("question", q.question());
@@ -302,6 +324,37 @@ public class CommandLine implements ApplicationRunner {
         eval.put("sweep", sweep);
         Files.writeString(dir.resolve(file(set, "eval.json")), json.writeValueAsString(eval));
         System.out.println("graded " + qs.size() + ": " + gradedPass + " pass with the gate off");
+    }
+
+    /**
+     * Never trusts what was saved. The passages must still match the pinned corpus word for word, every quote is
+     * checked again against them, the status is recomputed from those checks, and the coverage the gate reads is
+     * recomputed at full precision (retrieval is deterministic, so it must match what was recorded).
+     */
+    AskResponse recheck(AskResponse r) {
+        Map<String, String> corpus = new LinkedHashMap<>();
+        for (Bm25Index.Doc d : index.docs()) {
+            corpus.put(d.chunk().id(), d.chunk().text());
+        }
+        List<ca.specdesk.corpus.Chunk> given = new ArrayList<>();
+        for (SpecAnswerService.Source s : r.sources()) {
+            if (!s.text().equals(corpus.get(s.id()))) {
+                throw new IllegalStateException(r.question() + ": passage " + s.id() + " no longer matches the corpus");
+            }
+            given.add(new ca.specdesk.corpus.Chunk(s.id(), s.kind(), null, null, s.title(), s.url(), s.text()));
+        }
+        List<CitationChecker.Checked> checked = CitationChecker.check(
+                r.citations().stream().map(c -> new AnswerDraft.Citation(c.sourceId(), c.quote())).toList(), given);
+        String status = r.status();
+        if (status.equals("answered") || status.equals("unsupported")) {
+            status = SpecAnswerService.status(true, checked);
+        }
+        double coverage = service.retrieve(r.question()).coverage();
+        if (Math.abs(coverage - r.coverage()) > 0.0005) {
+            throw new IllegalStateException(r.question() + ": coverage " + coverage + " differs from recorded " + r.coverage());
+        }
+        return new AskResponse(r.question(), status, coverage, r.threshold(), r.sources(), r.answer(), checked, r.model(),
+                r.latencyMs(), r.similarity());
     }
 
     /** Lexical gate, plus the embedding side in hybrid mode. */

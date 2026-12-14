@@ -127,7 +127,10 @@ function drawMeter(root, coverage, t, fill = 1, showVerdict = true) {
 
 function renderFinding() {
   const tbd = state.index.chunks.filter(
-    (c) => c.kind === "ca-element" && c.text.split("\n").some((l) => l.startsWith("Binding description: TBD. This is a placeholder")),
+    (c) =>
+      c.kind === "ca-element" &&
+      c.text.includes("value set https://fhir.infoway-inforoute.ca/ValueSet/prescriptionmedicinalproduct") &&
+      c.text.split("\n").some((l) => l.startsWith("Binding description: TBD. This is a placeholder")),
   );
   const src = tbd.find((c) => c.path === "MedicationRequest.medication[x]") ?? tbd[0];
   const p = $("#finding");
@@ -136,9 +139,9 @@ function renderFinding() {
     return;
   }
   p.replaceChildren(
-    `${tbd.length} CA Baseline elements bind to a value set described as `,
+    `${tbd.length} medication elements, ${label(src)} among them, bind to the prescriptionmedicinalproduct value set, described as `,
     el("q", { text: "TBD. This is a placeholder" }),
-    `, ${label(src)} among them. `,
+    ". ",
     el("a", { href: src.url, text: "Source" }),
   );
 }
@@ -148,7 +151,7 @@ function renderFinding() {
 const REPLAY = [
   { id: "q04", name: "Drug value set" },
   { id: "q10", name: "Dispense subject" },
-  { id: "q11", name: "whenHandedOver" },
+  { id: "q13", name: "Postal code" },
   { id: "n03", name: "Not in the specs" },
 ];
 
@@ -388,7 +391,7 @@ function renderHits(result) {
   list.replaceChildren(
     ...result.hits.map((h, i) => {
       const c = h.chunk;
-      const matched = new Set(result.terms.filter((t) => c.tf[t]));
+      const matched = new Set(result.terms.filter((t) => Object.hasOwn(c.tf, t)));
       return el(
         "li",
         { class: "hit" },
@@ -416,7 +419,7 @@ function renderHits(result) {
 
 function renderTerms(result) {
   const best = result.hits.find((h) => h.coverage === result.coverage);
-  const have = new Set(best ? result.terms.filter((t) => best.chunk.tf[t]) : []);
+  const have = new Set(best ? result.terms.filter((t) => Object.hasOwn(best.chunk.tf, t)) : []);
   return el(
     "p",
     { class: "terms" },
@@ -669,6 +672,14 @@ function makeGate() {
   layout();
   update();
   onThreshold(update);
+  // With the gate fully open every recorded answer is shown, so this is the most wrong answers any setting can show.
+  const wrongAtZero = state.runs.filter((r) => outcome(r, 0) === "wrong").length;
+  const declinedUncovered = state.runs.filter((r) => !r.expected.covered && r.claude.status !== "answered").length;
+  const uncovered = state.runs.filter((r) => !r.expected.covered).length;
+  $("#gate-note").textContent =
+    wrongAtZero === 0
+      ? `Claude declined ${declinedUncovered} of the ${uncovered} uncovered questions on its own and showed no wrong answer, so on this set raising the gate only saves model calls and can only block answers.`
+      : `With the gate fully open, ${wrongAtZero} wrong answers would be shown.`;
   new ResizeObserver(layout).observe(plot);
 }
 
@@ -822,7 +833,7 @@ function renderMeta(java) {
   $("#facts").replaceChildren(
     ...[
       ["Questions in the answer key", `${e.questions}`, `${e.coveredQuestions} the specs cover, ${e.notCoveredQuestions} they don't`],
-      ["Claude passes, gate off", `${e.claudePassWithGateOff} of ${e.questions}`, "graded by the Java grader against the key"],
+      ["Claude passes, gate off", `${e.claudePassWithGateOff} of ${e.questions}`, "quotes the expected passage word for word and names the key terms. A separate Codex review read every answer against its passages and found nothing false."],
       ["Median model call", seconds(e.medianLatencyMs), `${state.meta.model}, through Spring AI`],
       ["Search parity with Java", `${p.same} of ${p.total}`, "same top passages and scores, computed on load"],
     ].map(([k, v, s]) => el("div", { class: "fact" }, el("dt", { text: k }), el("dd", {}, el("span", { class: "fact-v", text: v }), el("span", { class: "note", text: s })))),

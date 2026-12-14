@@ -30,7 +30,7 @@
       "latencyMs" : 4748,
       "status" : "answered"
     },
-    "coverage" : 0.666,
+    "coverage" : 0.6663578252959719,
     "expected" : {
       "covered" : true,
       "facts" : [ "profile-patient" ],
@@ -52,7 +52,7 @@
         "pass" : true,
         "detail" : "3 of 3 found"
       }, {
-        "name" : "states the key facts",
+        "name" : "names the key terms",
         "pass" : true,
         "detail" : "has profile-patient"
       } ]
@@ -111,7 +111,7 @@
       "latencyMs" : 5947,
       "status" : "answered"
     },
-    "coverage" : 0.768,
+    "coverage" : 0.7682605766840209,
     "expected" : {
       "covered" : true,
       "facts" : [ "1..1" ],
@@ -133,7 +133,7 @@
         "pass" : true,
         "detail" : "4 of 4 found"
       }, {
-        "name" : "states the key facts",
+        "name" : "names the key terms",
         "pass" : true,
         "detail" : "has 1..1"
       } ]
@@ -182,7 +182,7 @@
       "latencyMs" : 2145,
       "status" : "answered"
     },
-    "coverage" : 0.45,
+    "coverage" : 0.4504979820091702,
     "expected" : {
       "covered" : true,
       "facts" : [ "preferred" ],
@@ -204,7 +204,7 @@
         "pass" : true,
         "detail" : "2 of 2 found"
       }, {
-        "name" : "states the key facts",
+        "name" : "names the key terms",
         "pass" : true,
         "detail" : "has preferred"
       } ]
@@ -263,7 +263,7 @@
       "latencyMs" : 3344,
       "status" : "answered"
     },
-    "coverage" : 0.581,
+    "coverage" : 0.5813930349884969,
     "expected" : {
       "covered" : true,
       "facts" : [ "placeholder" ],
@@ -285,7 +285,7 @@
         "pass" : true,
         "detail" : "4 of 4 found"
       }, {
-        "name" : "states the key facts",
+        "name" : "names the key terms",
         "pass" : true,
         "detail" : "has placeholder"
       } ]
@@ -329,7 +329,7 @@
       "latencyMs" : 1959,
       "status" : "answered"
     },
-    "coverage" : 0.499,
+    "coverage" : 0.49877427648623535,
     "expected" : {
       "covered" : true,
       "facts" : [ "medicationrequest-status", "required" ],
@@ -351,7 +351,7 @@
         "pass" : true,
         "detail" : "1 of 1 found"
       }, {
-        "name" : "states the key facts",
+        "name" : "names the key terms",
         "pass" : true,
         "detail" : "has medicationrequest-status, required"
       } ]
@@ -400,7 +400,7 @@
       "latencyMs" : 1884,
       "status" : "answered"
     },
-    "coverage" : 0.462,
+    "coverage" : 0.46173547993772657,
     "expected" : {
       "covered" : true,
       "facts" : [ "1..1" ],
@@ -422,7 +422,7 @@
         "pass" : true,
         "detail" : "2 of 2 found"
       }, {
-        "name" : "states the key facts",
+        "name" : "names the key terms",
         "pass" : true,
         "detail" : "has 1..1"
       } ]
@@ -476,7 +476,7 @@
       "latencyMs" : 2593,
       "status" : "answered"
     },
-    "coverage" : 0.701,
+    "coverage" : 0.7012551053510444,
     "expected" : {
       "covered" : true,
       "facts" : [ "numberOfRepeatsAllowed" ],
@@ -498,7 +498,7 @@
         "pass" : true,
         "detail" : "3 of 3 found"
       }, {
-        "name" : "states the key facts",
+        "name" : "names the key terms",
         "pass" : true,
         "detail" : "has numberOfRepeatsAllowed"
       } ]
@@ -552,7 +552,7 @@
       "latencyMs" : 2621,
       "status" : "answered"
     },
-    "coverage" : 0.413,
+    "coverage" : 0.41301967356819824,
     "expected" : {
       "covered" : true,
       "facts" : [ "validityPeriod" ],
@@ -574,7 +574,7 @@
         "pass" : true,
         "detail" : "3 of 3 found"
       }, {
-        "name" : "states the key facts",
+        "name" : "names the key terms",
         "pass" : true,
         "detail" : "has validityPeriod"
       } ]
@@ -628,7 +628,7 @@
       "latencyMs" : 2570,
       "status" : "answered"
     },
-    "coverage" : 0.607,
+    "coverage" : 0.6066751137141783,
     "expected" : {
       "covered" : true,
       "facts" : [ "allowed" ],
@@ -650,7 +650,7 @@
         "pass" : true,
         "detail" : "3 of 3 found"
       }, {
-        "name" : "states the key facts",
+        "name" : "names the key terms",
         "pass" : true,
         "detail" : "has allowed"
       } ]
@@ -709,7 +709,7 @@
       "latencyMs" : 2880,
       "status" : "answered"
     },
-    "coverage" : 0.717,
+    "coverage" : 0.7173150044759536,
     "expected" : {
       "covered" : true,
       "facts" : [ "profile-patient" ],
@@ -731,7 +731,7 @@
         "pass" : true,
         "detail" : "4 of 4 found"
       }, {
-        "name" : "states the key facts",
+        "name" : "names the key terms",
         "pass" : true,
         "detail" : "has profile-patient"
       } ]
@@ -785,7 +785,7 @@
       "latencyMs" : 2678,
       "status" : "answered"
     },
-    "coverage" : 0.609,
+    "coverage" : 0.6090416453186969,
     "expected" : {
       "covered" : true,
       "facts" : [ "due diligence review" ],
@@ -807,7 +807,7 @@
         "pass" : true,
         "detail" : "3 of 3 found"
       }, {
-        "name" : "states the key facts",
+        "name" : "names the key terms",
         "pass" : true,
         "detail" : "has due diligence review"
       } ]
@@ -856,7 +856,7 @@
       "latencyMs" : 2195,
       "status" : "answered"
     },
-    "coverage" : 0.374,
+    "coverage" : 0.3738273698546129,
     "expected" : {
       "covered" : true,
       "facts" : [ "quantityRemaining" ],
@@ -878,7 +878,7 @@
         "pass" : true,
         "detail" : "2 of 2 found"
       }, {
-        "name" : "states the key facts",
+        "name" : "names the key terms",
         "pass" : true,
         "detail" : "has quantityRemaining"
       } ]
@@ -932,7 +932,7 @@
       "latencyMs" : 2802,
       "status" : "answered"
     },
-    "coverage" : 0.654,
+    "coverage" : 0.6539803120855546,
     "expected" : {
       "covered" : true,
       "facts" : [ "ANA NAN" ],
@@ -954,7 +954,7 @@
         "pass" : true,
         "detail" : "3 of 3 found"
       }, {
-        "name" : "states the key facts",
+        "name" : "names the key terms",
         "pass" : true,
         "detail" : "has ANA NAN"
       } ]
@@ -1008,7 +1008,7 @@
       "latencyMs" : 2390,
       "status" : "answered"
     },
-    "coverage" : 0.483,
+    "coverage" : 0.4832480800973895,
     "expected" : {
       "covered" : true,
       "facts" : [ "Ontario" ],
@@ -1030,7 +1030,7 @@
         "pass" : true,
         "detail" : "3 of 3 found"
       }, {
-        "name" : "states the key facts",
+        "name" : "names the key terms",
         "pass" : true,
         "detail" : "has Ontario"
       } ]
@@ -1079,7 +1079,7 @@
       "latencyMs" : 2637,
       "status" : "answered"
     },
-    "coverage" : 0.798,
+    "coverage" : 0.797976059540325,
     "expected" : {
       "covered" : true,
       "facts" : [ "JHN" ],
@@ -1101,7 +1101,7 @@
         "pass" : true,
         "detail" : "2 of 2 found"
       }, {
-        "name" : "states the key facts",
+        "name" : "names the key terms",
         "pass" : true,
         "detail" : "has JHN"
       } ]
@@ -1182,7 +1182,7 @@
         "pass" : true,
         "detail" : "4 of 4 found"
       }, {
-        "name" : "states the key facts",
+        "name" : "names the key terms",
         "pass" : true,
         "detail" : "has base capability"
       } ]
@@ -1258,7 +1258,7 @@
         "pass" : true,
         "detail" : "3 of 3 found"
       }, {
-        "name" : "states the key facts",
+        "name" : "names the key terms",
         "pass" : true,
         "detail" : "has profile-practitioner, profile-practitionerrole, profile-organization"
       } ]
@@ -1322,7 +1322,7 @@
       "latencyMs" : 5262,
       "status" : "answered"
     },
-    "coverage" : 0.625,
+    "coverage" : 0.6250376078441258,
     "expected" : {
       "covered" : true,
       "facts" : [ "minimal" ],
@@ -1344,7 +1344,7 @@
         "pass" : true,
         "detail" : "5 of 5 found"
       }, {
-        "name" : "states the key facts",
+        "name" : "names the key terms",
         "pass" : true,
         "detail" : "has minimal"
       } ]
@@ -1393,7 +1393,7 @@
       "latencyMs" : 2626,
       "status" : "answered"
     },
-    "coverage" : 0.63,
+    "coverage" : 0.6299362601507112,
     "expected" : {
       "covered" : true,
       "facts" : [ "legacy" ],
@@ -1415,7 +1415,7 @@
         "pass" : true,
         "detail" : "2 of 2 found"
       }, {
-        "name" : "states the key facts",
+        "name" : "names the key terms",
         "pass" : true,
         "detail" : "has legacy"
       } ]
@@ -1459,7 +1459,7 @@
       "latencyMs" : 1760,
       "status" : "answered"
     },
-    "coverage" : 0.88,
+    "coverage" : 0.8795545963121489,
     "expected" : {
       "covered" : true,
       "facts" : [ "ca-passport-number" ],
@@ -1481,7 +1481,7 @@
         "pass" : true,
         "detail" : "1 of 1 found"
       }, {
-        "name" : "states the key facts",
+        "name" : "names the key terms",
         "pass" : true,
         "detail" : "has ca-passport-number"
       } ]
@@ -1530,7 +1530,7 @@
       "latencyMs" : 2134,
       "status" : "answered"
     },
-    "coverage" : 0.668,
+    "coverage" : 0.6675941130901286,
     "expected" : {
       "covered" : true,
       "facts" : [ "entered-in-error" ],
@@ -1552,7 +1552,7 @@
         "pass" : true,
         "detail" : "2 of 2 found"
       }, {
-        "name" : "states the key facts",
+        "name" : "names the key terms",
         "pass" : true,
         "detail" : "has entered-in-error"
       } ]
@@ -1601,7 +1601,7 @@
       "latencyMs" : 2212,
       "status" : "answered"
     },
-    "coverage" : 0.878,
+    "coverage" : 0.8776625362753936,
     "expected" : {
       "covered" : true,
       "facts" : [ "profile-medicationrequest" ],
@@ -1623,7 +1623,7 @@
         "pass" : true,
         "detail" : "2 of 2 found"
       }, {
-        "name" : "states the key facts",
+        "name" : "names the key terms",
         "pass" : true,
         "detail" : "has profile-medicationrequest"
       } ]
@@ -1672,7 +1672,7 @@
       "latencyMs" : 5157,
       "status" : "answered"
     },
-    "coverage" : 0.757,
+    "coverage" : 0.7568976278112356,
     "expected" : {
       "covered" : true,
       "facts" : [ "data absent reason" ],
@@ -1694,7 +1694,7 @@
         "pass" : true,
         "detail" : "2 of 2 found"
       }, {
-        "name" : "states the key facts",
+        "name" : "names the key terms",
         "pass" : true,
         "detail" : "has data absent reason"
       } ]
@@ -1748,7 +1748,7 @@
       "latencyMs" : 3280,
       "status" : "answered"
     },
-    "coverage" : 0.889,
+    "coverage" : 0.8889190982410192,
     "expected" : {
       "covered" : true,
       "facts" : [ "open slice" ],
@@ -1770,7 +1770,7 @@
         "pass" : true,
         "detail" : "3 of 3 found"
       }, {
-        "name" : "states the key facts",
+        "name" : "names the key terms",
         "pass" : true,
         "detail" : "has open slice"
       } ]
@@ -1809,7 +1809,7 @@
       "latencyMs" : 1753,
       "status" : "declined-by-model"
     },
-    "coverage" : 0.722,
+    "coverage" : 0.7219231492698035,
     "expected" : {
       "covered" : true,
       "facts" : [ "0..*" ],
@@ -1831,7 +1831,7 @@
         "pass" : false,
         "detail" : "no citations"
       }, {
-        "name" : "states the key facts",
+        "name" : "names the key terms",
         "pass" : true,
         "detail" : "has 0..*"
       } ]
@@ -1870,7 +1870,7 @@
       "latencyMs" : 1622,
       "status" : "declined-by-model"
     },
-    "coverage" : 0.354,
+    "coverage" : 0.3542645677517429,
     "expected" : {
       "covered" : false,
       "facts" : [ ],
@@ -1919,7 +1919,7 @@
       "latencyMs" : 1420,
       "status" : "declined-by-model"
     },
-    "coverage" : 0.315,
+    "coverage" : 0.31509108111576434,
     "expected" : {
       "covered" : false,
       "facts" : [ ],
@@ -1968,7 +1968,7 @@
       "latencyMs" : 1459,
       "status" : "declined-by-model"
     },
-    "coverage" : 0.231,
+    "coverage" : 0.2305760307255968,
     "expected" : {
       "covered" : false,
       "facts" : [ ],
@@ -2017,7 +2017,7 @@
       "latencyMs" : 1940,
       "status" : "declined-by-model"
     },
-    "coverage" : 0.244,
+    "coverage" : 0.24389285082428344,
     "expected" : {
       "covered" : false,
       "facts" : [ ],
@@ -2066,7 +2066,7 @@
       "latencyMs" : 1882,
       "status" : "declined-by-model"
     },
-    "coverage" : 0.287,
+    "coverage" : 0.2872655538142505,
     "expected" : {
       "covered" : false,
       "facts" : [ ],
@@ -2115,7 +2115,7 @@
       "latencyMs" : 1542,
       "status" : "declined-by-model"
     },
-    "coverage" : 0.223,
+    "coverage" : 0.2231766419311104,
     "expected" : {
       "covered" : false,
       "facts" : [ ],
@@ -2164,7 +2164,7 @@
       "latencyMs" : 995,
       "status" : "declined-by-model"
     },
-    "coverage" : 0.205,
+    "coverage" : 0.20456602909814434,
     "expected" : {
       "covered" : false,
       "facts" : [ ],
@@ -2213,7 +2213,7 @@
       "latencyMs" : 2006,
       "status" : "declined-by-model"
     },
-    "coverage" : 0.276,
+    "coverage" : 0.2757905288003598,
     "expected" : {
       "covered" : false,
       "facts" : [ ],

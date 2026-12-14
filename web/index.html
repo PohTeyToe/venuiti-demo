@@ -18,7 +18,7 @@
     <a href="#ask">Ask</a>
     <a href="#gate">Gate</a>
     <a href="#spec">Side by side</a>
-    <a href="#how">How it works</a>
+    <a href="#how"><span class="long">How it works</span><span class="short">How</span></a>
   </nav>
 </header>
 
@@ -26,8 +26,9 @@
   <section class="hero" aria-labelledby="headline">
     <div class="hero-copy">
       <p class="eyebrow">CA Baseline <span data-meta="ca"></span> and FHIR R4 <span data-meta="r4"></span></p>
-      <h1 id="headline">CA Baseline's prescription drug value set is still a <span class="pen">placeholder</span>.</h1>
+      <h1 id="headline">CA Baseline still marks its prescription drug binding a <span class="pen">placeholder</span>.</h1>
       <p class="finding" id="finding">Loading the profiles.</p>
+      <p class="note context">Why it's here: Venuiti Healthcare's ePrescribing is "Built on Canada Health Infoway national standards" (<a href="https://venuitihealth.com/eprescribing/">their page</a>).</p>
       <p class="try">Try it: <a href="#ask" data-focus="q">type a question</a> or <a href="#gate" data-focus="threshold">drag the gate</a>.</p>
     </div>
 
@@ -81,6 +82,7 @@
     <div class="sec-head">
       <h2 id="gate-h">Drag the gate</h2>
       <p>Below the gate the service declines before any model call. Each dot is a recorded question, placed by how much of it the best passage covers.</p>
+      <p class="note" id="gate-note"></p>
     </div>
     <div class="gate-body">
       <div class="gate-control">

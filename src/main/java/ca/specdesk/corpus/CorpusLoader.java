@@ -71,7 +71,9 @@ public final class CorpusLoader {
     }
 
     private List<Chunk> caProfile(String r) {
-        JsonNode sd = json.readTree(read("corpus/ca-baseline/profiles/profile-" + r + ".json"));
+        String raw = read("corpus/ca-baseline/profiles/profile-" + r + ".json");
+        JsonNode sd = json.readTree(raw);
+        List<String> lines = raw.lines().toList();
         String type = sd.path("type").asString();
         String profile = "profile-" + r;
         String url = CA_BLOB + "resources/structuredefinition-profile-" + r + ".json";
@@ -86,7 +88,7 @@ public final class CorpusLoader {
             }
             describeElement(e, t);
             out.add(new Chunk("ca/" + r + "/" + id, "ca-element", type, e.path("path").asString(),
-                    "CA Baseline " + type + ": " + id, url, t.toString().strip()));
+                    "CA Baseline " + type + ": " + id, url + lineAnchor(lines, id), t.toString().strip()));
         }
         return out;
     }
@@ -104,11 +106,23 @@ public final class CorpusLoader {
             StringBuilder t = new StringBuilder();
             t.append("FHIR R4 (").append(FHIR_VERSION).append(") core ").append(type).append(" element ").append(id).append(".\n");
             describeElement(e, t);
-            String anchor = "https://hl7.org/fhir/R4/" + r + "-definitions.html#" + id;
+            // hl7.org writes [x] as _x_ in its anchors
+            String anchor = "https://hl7.org/fhir/R4/" + r + "-definitions.html#" + id.replace("[x]", "_x_");
             out.add(new Chunk("r4/" + id, "r4-element", type, e.path("path").asString(),
                     "FHIR R4 " + type + ": " + id, anchor, t.toString().strip()));
         }
         return out;
+    }
+
+    /** GitHub line anchor for the element's {@code "id"} line, so a source link opens at the element. */
+    static String lineAnchor(List<String> lines, String id) {
+        String needle = "\"id\": \"" + id + "\"";
+        for (int i = 0; i < lines.size(); i++) {
+            if (lines.get(i).strip().startsWith(needle)) {
+                return "#L" + (i + 1);
+            }
+        }
+        return "";
     }
 
     static boolean isInheritedPlumbing(String id, String type) {

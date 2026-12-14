@@ -128,11 +128,11 @@ public class SpecAnswerService {
         Double similarity = r.similarity() == null ? null : round(r.similarity());
         boolean semanticPass = r.similarity() != null && r.similarity() >= semanticThreshold;
         if ((coverage < threshold && !semanticPass) || r.chunks().isEmpty()) {
-            return new AskResponse(question, "declined-by-gate", round(coverage), threshold, sources,
+            return new AskResponse(question, "declined-by-gate", coverage, threshold, sources,
                     "The spec passages don't cover enough of this question to answer it.", List.of(), null, 0, similarity);
         }
         if (!modelEnabled) {
-            return new AskResponse(question, "retrieval-only", round(coverage), threshold, sources, null, List.of(),
+            return new AskResponse(question, "retrieval-only", coverage, threshold, sources, null, List.of(),
                     null, 0, similarity);
         }
         List<Chunk> given = r.chunks();
@@ -144,16 +144,22 @@ public class SpecAnswerService {
                 .entity(AnswerDraft.class);
         long ms = (System.nanoTime() - start) / 1_000_000;
         List<CitationChecker.Checked> checked = CitationChecker.check(draft.citations(), given);
-        String status;
-        if (!draft.covered()) {
-            status = "declined-by-model";
-        } else if (checked.stream().noneMatch(CitationChecker.Checked::verified)) {
-            status = "unsupported";
-        } else {
-            status = "answered";
-        }
-        return new AskResponse(question, status, round(coverage), threshold, sources, draft.answer(), checked, model, ms,
+        return new AskResponse(question, status(draft.covered(), checked), coverage, threshold, sources, draft.answer(), checked, model, ms,
                 similarity);
+    }
+
+    /**
+     * An answer is shown only when it has citations and every one of them checks out. One failed quote is enough to
+     * mark the whole answer unsupported, since the claim it was meant to back is unbacked.
+     */
+    public static String status(boolean covered, List<CitationChecker.Checked> checked) {
+        if (!covered) {
+            return "declined-by-model";
+        }
+        if (checked.isEmpty() || !checked.stream().allMatch(CitationChecker.Checked::verified)) {
+            return "unsupported";
+        }
+        return "answered";
     }
 
     static String userPrompt(String question, List<Chunk> given) {

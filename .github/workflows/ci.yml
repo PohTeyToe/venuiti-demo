@@ -23,4 +23,5 @@ jobs:
         run: |
           java -jar target/spec-desk-0.1.0.jar --spring.main.web-application-type=none --regrade=web/data
           java -jar target/spec-desk-0.1.0.jar --spring.main.web-application-type=none --regrade=web/data --set=heldout
-          git diff --ignore-cr-at-eol --exit-code -- web/data/runs.json web/data/eval.json web/data/heldout-runs.json web/data/heldout-eval.json
+          java -jar target/spec-desk-0.1.0.jar --spring.main.web-application-type=none --regrade=web/data --set=paraphrase
+          git diff --ignore-cr-at-eol --exit-code -- web/data/runs.json web/data/eval.json web/data/heldout-runs.json web/data/heldout-eval.json web/data/paraphrase-runs.json web/data/paraphrase-eval.json

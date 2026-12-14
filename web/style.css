@@ -74,7 +74,9 @@ p { margin: 0; }
 .topbar nav { display: flex; gap: 18px; margin-left: auto; font-size: 0.88rem; }
 .topbar nav a { color: var(--ink-2); text-decoration: none; white-space: nowrap; }
 .topbar nav a:hover { color: var(--ink); text-decoration: underline; }
-@media (max-width: 520px) { .topbar nav a[href="#how"] { display: none; } .topbar nav { gap: 14px; } }
+.topbar nav .short { display: none; }
+@media (max-width: 520px) { .topbar nav .long { display: none; } .topbar nav .short { display: inline; } .topbar nav { gap: 12px; } }
+.context { margin-top: 10px; max-width: 46ch; }
 
 main > section { padding: clamp(48px, 7vw, 104px) var(--gutter); }
 main > section > * { max-width: var(--max); margin-inline: auto; }

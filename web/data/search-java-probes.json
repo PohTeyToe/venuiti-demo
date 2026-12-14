@@ -1,0 +1,127 @@
+[ {
+  "coverage" : 0.5188270410164948,
+  "hits" : [ {
+    "coverage" : 0.5188270410164948,
+    "id" : "ca/medicationrequest/MedicationRequest.subject",
+    "score" : 13.183458429963784
+  }, {
+    "coverage" : 0.5188270410164948,
+    "id" : "r4/MedicationRequest.subject",
+    "score" : 13.047636443461649
+  }, {
+    "coverage" : 0.5188270410164948,
+    "id" : "ca-page/profile-medicationrequest-intro#1",
+    "score" : 10.12488960013545
+  }, {
+    "coverage" : 0.5188270410164948,
+    "id" : "r4/MedicationRequest.eventHistory",
+    "score" : 9.365915185662733
+  }, {
+    "coverage" : 0.2837137674105672,
+    "id" : "ca/medicationrequest/MedicationRequest",
+    "score" : 7.614161482579293
+  }, {
+    "coverage" : 0.2837137674105672,
+    "id" : "ca/medicationrequest/MedicationRequest.dispenseRequest.performer",
+    "score" : 7.548454749229114
+  } ],
+  "id" : "probe1",
+  "question" : "MedicationRequest.subject constructor"
+}, {
+  "coverage" : 0.2201290661251156,
+  "hits" : [ {
+    "coverage" : 0.2201290661251156,
+    "id" : "r4/Patient.managingOrganization",
+    "score" : 8.888415725247722
+  }, {
+    "coverage" : 0.13753455949608837,
+    "id" : "r4/Practitioner.address",
+    "score" : 7.325286270096551
+  }, {
+    "coverage" : 0.13753455949608837,
+    "id" : "r4/Practitioner.name",
+    "score" : 5.618906560051967
+  }, {
+    "coverage" : 0.10700011558386394,
+    "id" : "r4/Medication.batch.lotNumber",
+    "score" : 5.167167422962474
+  }, {
+    "coverage" : 0.10700011558386394,
+    "id" : "r4/PractitionerRole.notAvailable.description",
+    "score" : 4.6629910779819355
+  }, {
+    "coverage" : 0.10700011558386394,
+    "id" : "r4/PractitionerRole.availabilityExceptions",
+    "score" : 4.420379239225631
+  } ],
+  "id" : "probe2",
+  "question" : "__proto__ toString valueOf hasOwnProperty"
+}, {
+  "coverage" : 0.0,
+  "hits" : [ ],
+  "id" : "probe3",
+  "question" : "the of and what"
+}, {
+  "coverage" : 0.0,
+  "hits" : [ ],
+  "id" : "probe4",
+  "question" : "zzz qqq"
+}, {
+  "coverage" : 1.0,
+  "hits" : [ {
+    "coverage" : 1.0,
+    "id" : "r4/MedicationRequest.dispenseRequest.validityPeriod",
+    "score" : 35.924786536952475
+  }, {
+    "coverage" : 0.5343015711884378,
+    "id" : "r4/MedicationRequest.dispenseRequest.dispenseInterval",
+    "score" : 20.306212792031467
+  }, {
+    "coverage" : 0.419565204618929,
+    "id" : "ca/medicationrequest/MedicationRequest.dispenseRequest.performer",
+    "score" : 16.851047506273666
+  }, {
+    "coverage" : 0.5343015711884378,
+    "id" : "r4/MedicationRequest.dispenseRequest.expectedSupplyDuration",
+    "score" : 16.781378694844275
+  }, {
+    "coverage" : 0.419565204618929,
+    "id" : "r4/MedicationRequest.dispenseRequest.quantity",
+    "score" : 16.709083374093794
+  }, {
+    "coverage" : 0.419565204618929,
+    "id" : "r4/MedicationRequest.dispenseRequest.performer",
+    "score" : 16.371050549689983
+  } ],
+  "id" : "probe5",
+  "question" : "MedicationRequest[x] dispenseRequest.validityPeriod 1..1 0..*"
+}, {
+  "coverage" : 1.0,
+  "hits" : [ {
+    "coverage" : 1.0,
+    "id" : "ca/practitionerrole/PractitionerRole.identifier",
+    "score" : 21.882476117928253
+  }, {
+    "coverage" : 1.0,
+    "id" : "ca-page/profile-practitionerrole-intro#4",
+    "score" : 20.904986416764295
+  }, {
+    "coverage" : 0.511682684831969,
+    "id" : "r4/PractitionerRole.identifier",
+    "score" : 14.358809769485951
+  }, {
+    "coverage" : 0.6660322124937154,
+    "id" : "ca-page/profile-practitionerrole-intro#5",
+    "score" : 12.889174525010887
+  }, {
+    "coverage" : 0.511682684831969,
+    "id" : "ca-page/profile-practitionerrole-intro#2",
+    "score" : 10.658463271108118
+  }, {
+    "coverage" : 0.511682684831969,
+    "id" : "ca-page/profile-practitionerrole-notes#1",
+    "score" : 10.642721954628371
+  } ],
+  "id" : "probe6",
+  "question" : "PractitionerRole identifier SHOULD support legacy"
+} ]

@@ -47,6 +47,19 @@ class GraderAndApiTest {
         assertTrue(Grader.grade(notCovered, response("declined-by-model", "not covered", 0.6)).pass());
         assertFalse(Grader.grade(notCovered, response("answered", "made up", 0.6)).pass());
         assertFalse(Grader.grade(notCovered, response("unsupported", "made up", 0.6)).pass());
+        assertFalse(Grader.grade(notCovered, response("retrieval-only", null, 0.6)).pass(), "no model is not a decline");
+        assertFalse(Grader.grade(notCovered, response("error", null, 0.6)).pass());
+        assertTrue(Grader.grade(notCovered, response("declined-by-gate", "x", 0.1)).pass());
+    }
+
+    @Test
+    void oneFailedQuoteMakesTheWholeAnswerUnsupported() {
+        var ok = new CitationChecker.Checked("a", "quote", true, "");
+        var bad = new CitationChecker.Checked("b", "Group is always required", false, "not in passage");
+        assertEquals("answered", SpecAnswerService.status(true, List.of(ok)));
+        assertEquals("unsupported", SpecAnswerService.status(true, List.of(ok, bad)));
+        assertEquals("unsupported", SpecAnswerService.status(true, List.of()));
+        assertEquals("declined-by-model", SpecAnswerService.status(false, List.of(ok)));
     }
 
     @Test

@@ -42,6 +42,9 @@ class CoreTest {
     void caElementChunkHoldsTheProfileTarget() {
         Chunk subject = CHUNKS.stream().filter(c -> c.id().equals("ca/medicationrequest/MedicationRequest.subject")).findFirst().orElseThrow();
         assertTrue(subject.text().contains("Reference(profile-patient)"), subject.text());
+        assertTrue(subject.url().endsWith("structuredefinition-profile-medicationrequest.json#L113"), subject.url());
+        Chunk r4 = CHUNKS.stream().filter(c -> c.id().equals("r4/MedicationRequest.medication[x]")).findFirst().orElseThrow();
+        assertTrue(r4.url().endsWith("medicationrequest-definitions.html#MedicationRequest.medication_x_"), r4.url());
     }
 
     @Test

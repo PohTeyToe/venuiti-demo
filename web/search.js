@@ -54,14 +54,15 @@ export function search(index, query, k = TOP_K) {
   const n = chunks.length;
   const idf = (d) => Math.log(1 + (n - d + 0.5) / (d + 0.5));
   const terms = [...new Set(tokens(query))];
-  const w = new Map(terms.map((t) => [t, idf(df[t] ?? 0)]));
+  // Own-property lookups only: a query word like "constructor" must not find Object.prototype.constructor.
+  const w = new Map(terms.map((t) => [t, idf(Object.hasOwn(df, t) ? df[t] : 0)]));
   const idfTotal = terms.reduce((s, t) => s + w.get(t), 0);
   const hits = [];
   for (const c of chunks) {
     let score = 0;
     let covered = 0;
     for (const t of terms) {
-      const tf = c.tf[t];
+      const tf = Object.hasOwn(c.tf, t) ? c.tf[t] : 0;
       if (!tf) continue;
       covered += w.get(t);
       score += (w.get(t) * tf * (k1 + 1)) / (tf + k1 * (1 - b + (b * c.len) / avgLen));
