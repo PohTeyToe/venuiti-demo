@@ -57,11 +57,20 @@ public class CommandLine implements ApplicationRunner {
             if (!service.modelEnabled()) {
                 throw new IllegalStateException("--eval needs ANTHROPIC_API_KEY");
             }
-            eval(Path.of(args.getOptionValues("eval").getFirst()));
+            eval(Path.of(args.getOptionValues("eval").getFirst()), set(args));
         }
         if (args.containsOption("regrade")) {
-            regrade(Path.of(args.getOptionValues("regrade").getFirst()));
+            regrade(Path.of(args.getOptionValues("regrade").getFirst()), set(args));
         }
+    }
+
+    /** {@code --set=heldout} uses eval/heldout.json and writes heldout-*.json; the default set is eval/questions.json. */
+    static String set(ApplicationArguments args) {
+        return args.containsOption("set") ? args.getOptionValues("set").getFirst() : "questions";
+    }
+
+    static String file(String set, String name) {
+        return set.equals("questions") ? name : set + "-" + name;
     }
 
     void export(Path dir) throws IOException {
@@ -95,7 +104,7 @@ public class CommandLine implements ApplicationRunner {
 
         // Java's own ranking for every test question, so the page's JavaScript port can be checked against it.
         List<Map<String, Object>> parity = new ArrayList<>();
-        for (Grader.Question q : questions()) {
+        for (Grader.Question q : questions("questions")) {
             List<Bm25Index.Hit> hits = index.search(q.question(), Bm25Index.TOP_K);
             parity.add(Map.of("id", q.id(), "question", q.question(), "coverage", Bm25Index.coverage(hits),
                     "hits", hits.stream().map(h -> Map.of("id", h.chunk().id(), "score", h.score(), "coverage", h.coverage())).toList()));
@@ -104,17 +113,17 @@ public class CommandLine implements ApplicationRunner {
         System.out.println("exported " + chunks.size() + " chunks and " + parity.size() + " rankings to " + dir);
     }
 
-    void eval(Path dir) throws IOException {
+    void eval(Path dir, String set) throws IOException {
         List<Map<String, Object>> runs = new ArrayList<>();
-        for (Grader.Question q : questions()) {
+        for (Grader.Question q : questions(set)) {
             AskResponse r = service.ask(q.question(), 0.0); // gate off while recording, so every question has an answer
             System.out.println(q.id() + " " + r.status() + " " + r.latencyMs() + "ms");
             runs.add(Map.of("question", q, "response", r));
         }
         Files.createDirectories(dir);
-        Files.writeString(dir.resolve("raw-runs.json"), json.writeValueAsString(Map.of(
+        Files.writeString(dir.resolve(file(set, "raw-runs.json")), json.writeValueAsString(Map.of(
                 "model", model, "recordedAt", Instant.now().truncatedTo(ChronoUnit.SECONDS).toString(), "runs", runs)));
-        regrade(dir);
+        regrade(dir, set);
     }
 
     record RawRun(Grader.Question question, AskResponse response) {
@@ -124,10 +133,10 @@ public class CommandLine implements ApplicationRunner {
     }
 
     /** Grades raw-runs.json against the current answer key and writes runs.json and eval.json. */
-    void regrade(Path dir) throws IOException {
-        RawRuns raw = json.readValue(Files.readString(dir.resolve("raw-runs.json")), RawRuns.class);
+    void regrade(Path dir, String set) throws IOException {
+        RawRuns raw = json.readValue(Files.readString(dir.resolve(file(set, "raw-runs.json"))), RawRuns.class);
         Map<String, Grader.Question> key = new LinkedHashMap<>();
-        for (Grader.Question q : questions()) {
+        for (Grader.Question q : questions(set)) {
             key.put(q.id(), q);
         }
         List<Map<String, Object>> out = new ArrayList<>();
@@ -159,9 +168,11 @@ public class CommandLine implements ApplicationRunner {
         meta.put("model", raw.model());
         meta.put("recordedAt", raw.recordedAt());
         meta.put("threshold", SpecAnswerService.DEFAULT_THRESHOLD);
+        meta.put("thresholdBeforeTuning", 0.5);
+        meta.put("tuningRounds", 1);
         meta.put("note", "Recorded from the Spring Boot service with the gate off, so every question has Claude's answer. "
                 + "The gate is applied afterwards from each question's coverage.");
-        Files.writeString(dir.resolve("runs.json"), json.writeValueAsString(Map.of("meta", meta, "runs", out)));
+        Files.writeString(dir.resolve(file(set, "runs.json")), json.writeValueAsString(Map.of("meta", meta, "runs", out)));
 
         List<Map<String, Object>> sweep = new ArrayList<>();
         for (int i = 0; i <= 20; i++) {
@@ -196,12 +207,12 @@ public class CommandLine implements ApplicationRunner {
         eval.put("medianLatencyMs", medianMs);
         eval.put("defaultThreshold", SpecAnswerService.DEFAULT_THRESHOLD);
         eval.put("sweep", sweep);
-        Files.writeString(dir.resolve("eval.json"), json.writeValueAsString(eval));
+        Files.writeString(dir.resolve(file(set, "eval.json")), json.writeValueAsString(eval));
         System.out.println("graded " + qs.size() + ": " + gradedPass + " pass with the gate off");
     }
 
-    List<Grader.Question> questions() {
-        try (InputStream in = getClass().getClassLoader().getResourceAsStream("eval/questions.json")) {
+    List<Grader.Question> questions(String set) {
+        try (InputStream in = getClass().getClassLoader().getResourceAsStream("eval/" + set + ".json")) {
             return json.readValue(in, new TypeReference<List<Grader.Question>>() {
             });
         } catch (IOException ex) {

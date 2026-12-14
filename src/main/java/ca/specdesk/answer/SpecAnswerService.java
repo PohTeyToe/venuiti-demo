@@ -24,7 +24,9 @@ import ca.specdesk.search.Bm25Index;
 @Service
 public class SpecAnswerService {
 
-    public static final double DEFAULT_THRESHOLD = 0.5;
+    // Was 0.5 before the first run. Moved to 0.35 after one look at the 33 test questions, where 0.5 blocked five
+    // answerable ones (q03, q06, q08, q12, q14). eval/heldout.json was written after that change to test it fresh.
+    public static final double DEFAULT_THRESHOLD = 0.35;
 
     static final String SYSTEM = """
             You answer questions from developers building Canadian e-prescribing and health data exchange software.
