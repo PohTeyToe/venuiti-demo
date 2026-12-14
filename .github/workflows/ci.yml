@@ -1,0 +1,26 @@
+name: ci
+on: [push, pull_request]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+          cache: maven
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Build and test
+        run: mvn -B package
+      - name: Export the index and check the JavaScript port ranks like Java
+        run: |
+          java -jar target/spec-desk-0.1.0.jar --spring.main.web-application-type=none --export=web/data
+          node scripts/parity.mjs
+      - name: Grade the saved runs again and fail if any number changed
+        run: |
+          java -jar target/spec-desk-0.1.0.jar --spring.main.web-application-type=none --regrade=web/data
+          java -jar target/spec-desk-0.1.0.jar --spring.main.web-application-type=none --regrade=web/data --set=heldout
+          git diff --ignore-cr-at-eol --exit-code -- web/data/runs.json web/data/eval.json web/data/heldout-runs.json web/data/heldout-eval.json

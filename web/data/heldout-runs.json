@@ -1,0 +1,876 @@
+{
+  "meta" : {
+    "model" : "claude-sonnet-5-5",
+    "note" : "Recorded from the Spring Boot service with the gate off, so every question has Claude's answer. The gate is applied afterwards from each question's coverage.",
+    "recordedAt" : "2026-12-14T05:18:16Z",
+    "threshold" : 0.35,
+    "thresholdBeforeTuning" : 0.5,
+    "tuningRounds" : 1
+  },
+  "runs" : [ {
+    "claude" : {
+      "answer" : "MedicationRequest.priority (0..1, code) is bound as required to the request-priority value set, with the codes routine, urgent, asap and stat. The passages include no CA Baseline change to this element, so the FHIR R4 definition applies.",
+      "citations" : [ {
+        "sourceId" : "r4/MedicationRequest.priority",
+        "quote" : "Short: routine | urgent | asap | stat",
+        "verified" : true,
+        "reason" : "quote found in the passage"
+      }, {
+        "sourceId" : "r4/MedicationRequest.priority",
+        "quote" : "Binding: required to value set http://hl7.org/fhir/ValueSet/request-priority|4.0.1",
+        "verified" : true,
+        "reason" : "quote found in the passage"
+      } ],
+      "latencyMs" : 3638,
+      "status" : "answered"
+    },
+    "coverage" : 0.624,
+    "expected" : {
+      "covered" : true,
+      "facts" : [ "routine", "urgent", "asap", "stat" ],
+      "sources" : [ "r4/MedicationRequest.priority" ],
+      "why" : "routine | urgent | asap | stat, required binding to request-priority."
+    },
+    "grade" : {
+      "pass" : true,
+      "checks" : [ {
+        "name" : "says it's covered",
+        "pass" : true,
+        "detail" : "status answered"
+      }, {
+        "name" : "cites an expected passage",
+        "pass" : true,
+        "detail" : "verified quote from r4/MedicationRequest.priority"
+      }, {
+        "name" : "every quote checks out",
+        "pass" : true,
+        "detail" : "2 of 2 found"
+      }, {
+        "name" : "states the key facts",
+        "pass" : true,
+        "detail" : "has routine, urgent, asap, stat"
+      } ]
+    },
+    "id" : "h01",
+    "question" : "What priority codes can a MedicationRequest carry?",
+    "retrieval" : [ {
+      "coverage" : 0.624,
+      "id" : "r4/MedicationRequest.priority",
+      "score" : 17.931
+    }, {
+      "coverage" : 0.311,
+      "id" : "r4/MedicationRequest.reasonCode",
+      "score" : 9.595
+    }, {
+      "coverage" : 0.311,
+      "id" : "r4/MedicationRequest.reasonReference",
+      "score" : 9.205
+    }, {
+      "coverage" : 0.311,
+      "id" : "r4/MedicationRequest.medication[x]",
+      "score" : 9.126
+    }, {
+      "coverage" : 0.311,
+      "id" : "r4/MedicationRequest.status",
+      "score" : 8.851
+    }, {
+      "coverage" : 0.311,
+      "id" : "r4/MedicationRequest.statusReason",
+      "score" : 8.596
+    } ]
+  }, {
+    "claude" : {
+      "answer" : "Use MedicationRequest.doNotPerform and set it to true. It is a boolean (0..1) that indicates the provider is asking for the medication request not to occur. If it is omitted, the request is treated as a positive \"do perform\" request. It is a modifier element because it negates the request.",
+      "citations" : [ {
+        "sourceId" : "r4/MedicationRequest.doNotPerform",
+        "quote" : "If true indicates that the provider is asking for the medication request not to occur.",
+        "verified" : true,
+        "reason" : "quote found in the passage"
+      }, {
+        "sourceId" : "r4/MedicationRequest.doNotPerform",
+        "quote" : "If do not perform is not specified, the request is a positive request e.g. \"do perform\".",
+        "verified" : true,
+        "reason" : "quote found in the passage"
+      }, {
+        "sourceId" : "r4/MedicationRequest.doNotPerform",
+        "quote" : "this is a request for the medication not to be ordered or prescribed, etc",
+        "verified" : true,
+        "reason" : "quote found in the passage"
+      } ],
+      "latencyMs" : 3087,
+      "status" : "answered"
+    },
+    "coverage" : 0.193,
+    "expected" : {
+      "covered" : true,
+      "facts" : [ "doNotPerform" ],
+      "sources" : [ "r4/MedicationRequest.doNotPerform" ],
+      "why" : "doNotPerform true negates the request; it is a modifier."
+    },
+    "grade" : {
+      "pass" : true,
+      "checks" : [ {
+        "name" : "says it's covered",
+        "pass" : true,
+        "detail" : "status answered"
+      }, {
+        "name" : "cites an expected passage",
+        "pass" : true,
+        "detail" : "verified quote from r4/MedicationRequest.doNotPerform"
+      }, {
+        "name" : "every quote checks out",
+        "pass" : true,
+        "detail" : "3 of 3 found"
+      }, {
+        "name" : "states the key facts",
+        "pass" : true,
+        "detail" : "has doNotPerform"
+      } ]
+    },
+    "id" : "h02",
+    "question" : "How do I write a request telling someone not to give a drug?",
+    "retrieval" : [ {
+      "coverage" : 0.193,
+      "id" : "r4/MedicationRequest.substitution.allowed[x]",
+      "score" : 7.546
+    }, {
+      "coverage" : 0.155,
+      "id" : "r4/MedicationRequest.detectedIssue",
+      "score" : 7.172
+    }, {
+      "coverage" : 0.155,
+      "id" : "ca/medication/Medication.code.coding.extension:isRepresentative",
+      "score" : 6.104
+    }, {
+      "coverage" : 0.143,
+      "id" : "r4/Medication.status",
+      "score" : 5.973
+    }, {
+      "coverage" : 0.087,
+      "id" : "r4/MedicationRequest.doNotPerform",
+      "score" : 5.45
+    }, {
+      "coverage" : 0.143,
+      "id" : "r4/MedicationDispense.substitution.wasSubstituted",
+      "score" : 5.101
+    } ]
+  }, {
+    "claude" : {
+      "answer" : "Under CA Baseline, MedicationDispense.receiver is a Reference to profile-patient or profile-practitioner. It keeps the R4 meaning (0..*): the person who picked up the medication, usually a patient or caregiver, occasionally a healthcare professional.",
+      "citations" : [ {
+        "sourceId" : "ca/medicationdispense/MedicationDispense.receiver",
+        "quote" : "Type: Reference(profile-patient | profile-practitioner)",
+        "verified" : true,
+        "reason" : "quote found in the passage"
+      }, {
+        "sourceId" : "r4/MedicationDispense.receiver",
+        "quote" : "Identifies the person who picked up the medication.",
+        "verified" : true,
+        "reason" : "quote found in the passage"
+      }, {
+        "sourceId" : "r4/MedicationDispense.receiver",
+        "quote" : "Cardinality: 0..*",
+        "verified" : true,
+        "reason" : "quote found in the passage"
+      } ],
+      "latencyMs" : 2604,
+      "status" : "answered"
+    },
+    "coverage" : 0.593,
+    "expected" : {
+      "covered" : true,
+      "facts" : [ "profile-patient", "profile-practitioner" ],
+      "sources" : [ "ca/medicationdispense/MedicationDispense.receiver" ],
+      "why" : "Reference(profile-patient | profile-practitioner)."
+    },
+    "grade" : {
+      "pass" : true,
+      "checks" : [ {
+        "name" : "says it's covered",
+        "pass" : true,
+        "detail" : "status answered"
+      }, {
+        "name" : "cites an expected passage",
+        "pass" : true,
+        "detail" : "verified quote from ca/medicationdispense/MedicationDispense.receiver"
+      }, {
+        "name" : "every quote checks out",
+        "pass" : true,
+        "detail" : "3 of 3 found"
+      }, {
+        "name" : "states the key facts",
+        "pass" : true,
+        "detail" : "has profile-patient, profile-practitioner"
+      } ]
+    },
+    "id" : "h03",
+    "question" : "Who can MedicationDispense.receiver point to under CA Baseline?",
+    "retrieval" : [ {
+      "coverage" : 0.593,
+      "id" : "ca/medicationdispense/MedicationDispense.receiver",
+      "score" : 19.673
+    }, {
+      "coverage" : 0.505,
+      "id" : "r4/MedicationDispense.receiver",
+      "score" : 15.97
+    }, {
+      "coverage" : 0.32,
+      "id" : "ca/medicationdispense/MedicationDispense.destination",
+      "score" : 11.009
+    }, {
+      "coverage" : 0.32,
+      "id" : "ca/medicationdispense/MedicationDispense.location",
+      "score" : 11.009
+    }, {
+      "coverage" : 0.32,
+      "id" : "ca/medicationdispense/MedicationDispense",
+      "score" : 11.006
+    }, {
+      "coverage" : 0.32,
+      "id" : "ca/medicationdispense/MedicationDispense.extension",
+      "score" : 10.983
+    } ]
+  }, {
+    "claude" : {
+      "answer" : "Yes. The CA Baseline MedicationDispense profile defines an optional extension, MedicationDispense.extension:renderedDosageInstruction (0..1, PrescribeIT renderedDosageInstruction). It gives a complete text rendering of the dosageInstruction lines, separate from the rendering of the whole resource.",
+      "citations" : [ {
+        "sourceId" : "ca/medicationdispense/MedicationDispense.extension:renderedDosageInstruction",
+        "quote" : "Provides a complete text rendering of dosageInstruction lines for an order or dispense",
+        "verified" : true,
+        "reason" : "quote found in the passage"
+      }, {
+        "sourceId" : "ca/medicationdispense/MedicationDispense.extension:renderedDosageInstruction",
+        "quote" : "Socialized Optional Extension: PrescribeIT renderedDosageInstruction",
+        "verified" : true,
+        "reason" : "quote found in the passage"
+      } ],
+      "latencyMs" : 2945,
+      "status" : "answered"
+    },
+    "coverage" : 0.634,
+    "expected" : {
+      "covered" : true,
+      "facts" : [ "renderedDosageInstruction" ],
+      "sources" : [ "ca/medicationdispense/MedicationDispense.extension:renderedDosageInstruction" ],
+      "why" : "The PrescribeIT renderedDosageInstruction extension."
+    },
+    "grade" : {
+      "pass" : true,
+      "checks" : [ {
+        "name" : "says it's covered",
+        "pass" : true,
+        "detail" : "status answered"
+      }, {
+        "name" : "cites an expected passage",
+        "pass" : true,
+        "detail" : "verified quote from ca/medicationdispense/MedicationDispense.extension:renderedDosageInstruction"
+      }, {
+        "name" : "every quote checks out",
+        "pass" : true,
+        "detail" : "2 of 2 found"
+      }, {
+        "name" : "states the key facts",
+        "pass" : true,
+        "detail" : "has renderedDosageInstruction"
+      } ]
+    },
+    "id" : "h04",
+    "question" : "Is there an extension that holds the full text of the dosage instructions on a dispense?",
+    "retrieval" : [ {
+      "coverage" : 0.634,
+      "id" : "ca/medicationdispense/MedicationDispense.extension:renderedDosageInstruction",
+      "score" : 21.92
+    }, {
+      "coverage" : 0.468,
+      "id" : "ca/medicationdispense/MedicationDispense.dosageInstruction.extension:instructionRelationship",
+      "score" : 18.795
+    }, {
+      "coverage" : 0.468,
+      "id" : "ca/medicationdispense/MedicationDispense.dosageInstruction.extension",
+      "score" : 17.848
+    }, {
+      "coverage" : 0.463,
+      "id" : "r4/MedicationAdministration.dosage.text",
+      "score" : 17.31
+    }, {
+      "coverage" : 0.377,
+      "id" : "r4/MedicationDispense.dosageInstruction",
+      "score" : 14.504
+    }, {
+      "coverage" : 0.298,
+      "id" : "r4/MedicationRequest.dosageInstruction",
+      "score" : 9.826
+    } ]
+  }, {
+    "claude" : {
+      "answer" : "In the CA Baseline Medication profile, isRepresentative is an optional (0..1) extension on Medication.code.coding. If true, the code sent was picked as a representative of a drug chosen at a more general level, so the user did not actually choose that specific code. The request's substitution rules convey what drug should actually be supplied.",
+      "citations" : [ {
+        "sourceId" : "ca/medication/Medication.code.coding.extension:isRepresentative",
+        "quote" : "indicates that the medication code sent was chosen as a representative code of a drug picked at a more general level",
+        "verified" : true,
+        "reason" : "quote found in the passage"
+      }, {
+        "sourceId" : "ca/medication/Medication.code.coding.extension:isRepresentative",
+        "quote" : "The intended constraints around what drug should be supplied are conveyed by the request's substitution rules.",
+        "verified" : true,
+        "reason" : "quote found in the passage"
+      }, {
+        "sourceId" : "ca/medication/Medication.code.coding.extension:isRepresentative",
+        "quote" : "Cardinality: 0..1",
+        "verified" : true,
+        "reason" : "quote found in the passage"
+      } ],
+      "latencyMs" : 2881,
+      "status" : "answered"
+    },
+    "coverage" : 0.625,
+    "expected" : {
+      "covered" : true,
+      "facts" : [ "representative" ],
+      "sources" : [ "ca/medication/Medication.code.coding.extension:isRepresentative" ],
+      "why" : "The code was chosen as a representative of a drug picked at a more general level."
+    },
+    "grade" : {
+      "pass" : true,
+      "checks" : [ {
+        "name" : "says it's covered",
+        "pass" : true,
+        "detail" : "status answered"
+      }, {
+        "name" : "cites an expected passage",
+        "pass" : true,
+        "detail" : "verified quote from ca/medication/Medication.code.coding.extension:isRepresentative"
+      }, {
+        "name" : "every quote checks out",
+        "pass" : true,
+        "detail" : "3 of 3 found"
+      }, {
+        "name" : "states the key facts",
+        "pass" : true,
+        "detail" : "has representative"
+      } ]
+    },
+    "id" : "h05",
+    "question" : "What does the isRepresentative flag on a medication code mean?",
+    "retrieval" : [ {
+      "coverage" : 0.625,
+      "id" : "ca/medication/Medication.code.coding.extension:isRepresentative",
+      "score" : 20.138
+    }, {
+      "coverage" : 0.552,
+      "id" : "r4/MedicationStatement.status",
+      "score" : 8.788
+    }, {
+      "coverage" : 0.54,
+      "id" : "ca-page/profile-medication-intro#1",
+      "score" : 7.318
+    }, {
+      "coverage" : 0.314,
+      "id" : "r4/MedicationAdministration.dosage.method",
+      "score" : 6.264
+    }, {
+      "coverage" : 0.314,
+      "id" : "r4/MedicationDispense.status",
+      "score" : 6.165
+    }, {
+      "coverage" : 0.314,
+      "id" : "r4/MedicationRequest.status",
+      "score" : 6.061
+    } ]
+  }, {
+    "claude" : {
+      "answer" : "In CA Baseline, MedicationStatement.informationSource can reference profile-patient, profile-practitioner, profile-practitionerrole, RelatedPerson (the FHIR R4 core resource, not a CA profile), or profile-organization. Cardinality stays 0..1 as in FHIR R4.",
+      "citations" : [ {
+        "sourceId" : "ca/medicationstatement/MedicationStatement.informationSource",
+        "quote" : "Reference(profile-patient | profile-practitioner | profile-practitionerrole | RelatedPerson (FHIR R4 core) | profile-organization)",
+        "verified" : true,
+        "reason" : "quote found in the passage"
+      }, {
+        "sourceId" : "r4/MedicationStatement.informationSource",
+        "quote" : "Cardinality: 0..1",
+        "verified" : true,
+        "reason" : "quote found in the passage"
+      } ],
+      "latencyMs" : 2986,
+      "status" : "answered"
+    },
+    "coverage" : 1.0,
+    "expected" : {
+      "covered" : true,
+      "facts" : [ "profile-patient", "profile-practitioner" ],
+      "sources" : [ "ca/medicationstatement/MedicationStatement.informationSource" ],
+      "why" : "Patient, Practitioner, PractitionerRole, RelatedPerson, Organization."
+    },
+    "grade" : {
+      "pass" : true,
+      "checks" : [ {
+        "name" : "says it's covered",
+        "pass" : true,
+        "detail" : "status answered"
+      }, {
+        "name" : "cites an expected passage",
+        "pass" : true,
+        "detail" : "verified quote from ca/medicationstatement/MedicationStatement.informationSource"
+      }, {
+        "name" : "every quote checks out",
+        "pass" : true,
+        "detail" : "2 of 2 found"
+      }, {
+        "name" : "states the key facts",
+        "pass" : true,
+        "detail" : "has profile-patient, profile-practitioner"
+      } ]
+    },
+    "id" : "h06",
+    "question" : "Which profiles can MedicationStatement.informationSource reference in CA Baseline?",
+    "retrieval" : [ {
+      "coverage" : 1.0,
+      "id" : "ca/medicationstatement/MedicationStatement.informationSource",
+      "score" : 33.791
+    }, {
+      "coverage" : 0.876,
+      "id" : "r4/MedicationStatement.informationSource",
+      "score" : 27.301
+    }, {
+      "coverage" : 0.635,
+      "id" : "ca-page/profile-medicationstatement-intro#1",
+      "score" : 18.793
+    }, {
+      "coverage" : 0.462,
+      "id" : "ca/medicationstatement/MedicationStatement.reasonReference",
+      "score" : 16.948
+    }, {
+      "coverage" : 0.568,
+      "id" : "r4/MedicationStatement.dateAsserted",
+      "score" : 16.889
+    }, {
+      "coverage" : 0.462,
+      "id" : "ca/medicationstatement/MedicationStatement.subject",
+      "score" : 16.473
+    } ]
+  }, {
+    "claude" : {
+      "answer" : "Yes. In FHIR R4, MedicationDispense.substitution.wasSubstituted has cardinality 1..1, so whenever the optional substitution block (0..1) is present, wasSubstituted must be included. It is a boolean that is true if a different drug or product was dispensed from what was prescribed.",
+      "citations" : [ {
+        "sourceId" : "r4/MedicationDispense.substitution.wasSubstituted",
+        "quote" : "Cardinality: 1..1",
+        "verified" : true,
+        "reason" : "quote found in the passage"
+      }, {
+        "sourceId" : "r4/MedicationDispense.substitution",
+        "quote" : "Cardinality: 0..1",
+        "verified" : true,
+        "reason" : "quote found in the passage"
+      }, {
+        "sourceId" : "r4/MedicationDispense.substitution.wasSubstituted",
+        "quote" : "True if the dispenser dispensed a different drug or product from what was prescribed.",
+        "verified" : true,
+        "reason" : "quote found in the passage"
+      } ],
+      "latencyMs" : 3301,
+      "status" : "answered"
+    },
+    "coverage" : 0.608,
+    "expected" : {
+      "covered" : true,
+      "facts" : [ "1..1" ],
+      "sources" : [ "r4/MedicationDispense.substitution.wasSubstituted" ],
+      "why" : "wasSubstituted is 1..1 inside substitution."
+    },
+    "grade" : {
+      "pass" : true,
+      "checks" : [ {
+        "name" : "says it's covered",
+        "pass" : true,
+        "detail" : "status answered"
+      }, {
+        "name" : "cites an expected passage",
+        "pass" : true,
+        "detail" : "verified quote from r4/MedicationDispense.substitution.wasSubstituted"
+      }, {
+        "name" : "every quote checks out",
+        "pass" : true,
+        "detail" : "3 of 3 found"
+      }, {
+        "name" : "states the key facts",
+        "pass" : true,
+        "detail" : "has 1..1"
+      } ]
+    },
+    "id" : "h07",
+    "question" : "If a dispense has a substitution block, is wasSubstituted mandatory?",
+    "retrieval" : [ {
+      "coverage" : 0.608,
+      "id" : "r4/MedicationDispense.substitution.wasSubstituted",
+      "score" : 26.174
+    }, {
+      "coverage" : 0.404,
+      "id" : "r4/MedicationDispense.substitution",
+      "score" : 14.906
+    }, {
+      "coverage" : 0.391,
+      "id" : "r4/MedicationDispense.substitution.reason",
+      "score" : 14.162
+    }, {
+      "coverage" : 0.404,
+      "id" : "r4/MedicationRequest.substitution",
+      "score" : 13.503
+    }, {
+      "coverage" : 0.323,
+      "id" : "r4/MedicationRequest.substitution.reason",
+      "score" : 10.878
+    }, {
+      "coverage" : 0.208,
+      "id" : "r4/MedicationDispense.substitution.responsibleParty",
+      "score" : 9.608
+    } ]
+  }, {
+    "claude" : {
+      "answer" : "Add the CA Baseline noFixedAddress extension on Patient.address (slice Patient.address.extension:noFixedAddress). It is optional (0..1) and flags an assertion that there is no fixed address, such as homelessness.",
+      "citations" : [ {
+        "sourceId" : "ca-page/profile-patient-notes#12",
+        "quote" : "The Patient.address MAY have a No Fixed Address extension.",
+        "verified" : true,
+        "reason" : "quote found in the passage"
+      }, {
+        "sourceId" : "ca/patient/Patient.address.extension:noFixedAddress",
+        "quote" : "Flag indicating that there is an assertion that there is no fixed address",
+        "verified" : true,
+        "reason" : "quote found in the passage"
+      }, {
+        "sourceId" : "ca/patient/Patient.address.extension:noFixedAddress",
+        "quote" : "Cardinality: 0..1",
+        "verified" : true,
+        "reason" : "quote found in the passage"
+      } ],
+      "latencyMs" : 2273,
+      "status" : "answered"
+    },
+    "coverage" : 0.741,
+    "expected" : {
+      "covered" : true,
+      "facts" : [ "no fixed address" ],
+      "sources" : [ "ca-page/profile-patient-notes#12", "ca/patient/Patient.address.extension:noFixedAddress" ],
+      "why" : "The No Fixed Address extension on Patient.address."
+    },
+    "grade" : {
+      "pass" : true,
+      "checks" : [ {
+        "name" : "says it's covered",
+        "pass" : true,
+        "detail" : "status answered"
+      }, {
+        "name" : "cites an expected passage",
+        "pass" : true,
+        "detail" : "verified quote from ca-page/profile-patient-notes#12 or ca/patient/Patient.address.extension:noFixedAddress"
+      }, {
+        "name" : "every quote checks out",
+        "pass" : true,
+        "detail" : "3 of 3 found"
+      }, {
+        "name" : "states the key facts",
+        "pass" : true,
+        "detail" : "has no fixed address"
+      } ]
+    },
+    "id" : "h08",
+    "question" : "How do I mark that a patient has no fixed address?",
+    "retrieval" : [ {
+      "coverage" : 0.741,
+      "id" : "ca/patient/Patient.address.extension:noFixedAddress",
+      "score" : 21.836
+    }, {
+      "coverage" : 0.741,
+      "id" : "ca-page/profile-patient-notes#12",
+      "score" : 21.487
+    }, {
+      "coverage" : 0.499,
+      "id" : "ca-page/general-guidance#5",
+      "score" : 7.433
+    }, {
+      "coverage" : 0.242,
+      "id" : "r4/Patient.contact.address",
+      "score" : 7.349
+    }, {
+      "coverage" : 0.242,
+      "id" : "r4/Patient.address",
+      "score" : 7.304
+    }, {
+      "coverage" : 0.242,
+      "id" : "ca/patient/Patient.address",
+      "score" : 7.131
+    } ]
+  }, {
+    "claude" : {
+      "answer" : "No. CA Baseline treats PractitionerRole.identifier as SHOULD support, not required. Its cardinality was relaxed back to the FHIR R4 base of 0..*, so zero identifiers is allowed, though having one is recommended to assist searches.",
+      "citations" : [ {
+        "sourceId" : "ca/practitionerrole/PractitionerRole.identifier",
+        "quote" : "This element is considered SHOULD support and it is recommended to have an identifier associated with PractitionerRole to assist in searches",
+        "verified" : true,
+        "reason" : "quote found in the passage"
+      }, {
+        "sourceId" : "ca-page/profile-practitionerrole-intro#4",
+        "quote" : "the cardinality on this element was relaxed back to its base cardinality",
+        "verified" : true,
+        "reason" : "quote found in the passage"
+      }, {
+        "sourceId" : "r4/PractitionerRole.identifier",
+        "quote" : "Cardinality: 0..*",
+        "verified" : true,
+        "reason" : "quote found in the passage"
+      } ],
+      "latencyMs" : 3179,
+      "status" : "answered"
+    },
+    "coverage" : 0.693,
+    "expected" : {
+      "covered" : true,
+      "facts" : [ "recommended" ],
+      "sources" : [ "ca/practitionerrole/PractitionerRole.identifier", "ca-page/profile-practitionerrole-intro#4" ],
+      "why" : "Recommended (SHOULD support), cardinality relaxed back to base."
+    },
+    "grade" : {
+      "pass" : true,
+      "checks" : [ {
+        "name" : "says it's covered",
+        "pass" : true,
+        "detail" : "status answered"
+      }, {
+        "name" : "cites an expected passage",
+        "pass" : true,
+        "detail" : "verified quote from ca/practitionerrole/PractitionerRole.identifier or ca-page/profile-practitionerrole-intro#4"
+      }, {
+        "name" : "every quote checks out",
+        "pass" : true,
+        "detail" : "3 of 3 found"
+      }, {
+        "name" : "states the key facts",
+        "pass" : true,
+        "detail" : "has recommended"
+      } ]
+    },
+    "id" : "h09",
+    "question" : "Does CA Baseline require an identifier on PractitionerRole?",
+    "retrieval" : [ {
+      "coverage" : 0.693,
+      "id" : "ca/practitionerrole/PractitionerRole.identifier",
+      "score" : 16.923
+    }, {
+      "coverage" : 0.693,
+      "id" : "ca-page/profile-practitionerrole-intro#4",
+      "score" : 14.772
+    }, {
+      "coverage" : 0.571,
+      "id" : "r4/PractitionerRole.identifier",
+      "score" : 14.359
+    }, {
+      "coverage" : 0.693,
+      "id" : "ca-page/profile-practitionerrole-notes#1",
+      "score" : 12.822
+    }, {
+      "coverage" : 0.512,
+      "id" : "ca/practitionerrole/PractitionerRole.practitioner",
+      "score" : 12.683
+    }, {
+      "coverage" : 0.512,
+      "id" : "ca/practitionerrole/PractitionerRole.telecom.value",
+      "score" : 12.631
+    } ]
+  }, {
+    "claude" : {
+      "answer" : "The passages do not list any DIN for amoxicillin 500 mg capsules. They cover Patient identifier types, Medication.manufacturer and Medication.form, but contain no drug product identification numbers.",
+      "citations" : [ ],
+      "latencyMs" : 2017,
+      "status" : "declined-by-model"
+    },
+    "coverage" : 0.161,
+    "expected" : {
+      "covered" : false,
+      "facts" : [ ],
+      "sources" : [ ],
+      "why" : "No drug product numbers in the corpus."
+    },
+    "grade" : {
+      "pass" : true,
+      "checks" : [ {
+        "name" : "declines",
+        "pass" : true,
+        "detail" : "said the specs don't cover it"
+      } ]
+    },
+    "id" : "x01",
+    "question" : "What is the Health Canada DIN for amoxicillin 500 mg capsules?",
+    "retrieval" : [ {
+      "coverage" : 0.161,
+      "id" : "ca-page/profile-patient-notes#5",
+      "score" : 9.874
+    }, {
+      "coverage" : 0.161,
+      "id" : "ca-page/profile-patient-notes#3",
+      "score" : 7.853
+    }, {
+      "coverage" : 0.161,
+      "id" : "ca/patient/Patient.identifier:JHN",
+      "score" : 7.821
+    }, {
+      "coverage" : 0.161,
+      "id" : "ca-page/profile-patient-notes#1",
+      "score" : 7.364
+    }, {
+      "coverage" : 0.161,
+      "id" : "ca/medication/Medication.manufacturer",
+      "score" : 7.275
+    }, {
+      "coverage" : 0.155,
+      "id" : "r4/Medication.form",
+      "score" : 7.211
+    } ]
+  }, {
+    "claude" : {
+      "answer" : "The passages don't say. They mention PrescribeIT only as the basis for profiles and extensions, and say nothing about switch response time requirements.",
+      "citations" : [ ],
+      "latencyMs" : 2186,
+      "status" : "declined-by-model"
+    },
+    "coverage" : 0.291,
+    "expected" : {
+      "covered" : false,
+      "facts" : [ ],
+      "sources" : [ ],
+      "why" : "Not in the corpus."
+    },
+    "grade" : {
+      "pass" : true,
+      "checks" : [ {
+        "name" : "declines",
+        "pass" : true,
+        "detail" : "said the specs don't cover it"
+      } ]
+    },
+    "id" : "x02",
+    "question" : "What response time must a PrescribeIT switch meet?",
+    "retrieval" : [ {
+      "coverage" : 0.291,
+      "id" : "ca-page/profile-medication-intro#1",
+      "score" : 11.892
+    }, {
+      "coverage" : 0.24,
+      "id" : "ca-page/general-guidance#8",
+      "score" : 9.741
+    }, {
+      "coverage" : 0.26,
+      "id" : "ca-page/general-guidance#4",
+      "score" : 8.868
+    }, {
+      "coverage" : 0.233,
+      "id" : "ca-page/general-guidance#2",
+      "score" : 8.186
+    }, {
+      "coverage" : 0.291,
+      "id" : "ca/medicationdispense/MedicationDispense.extension:renderedDosageInstruction",
+      "score" : 8.166
+    }, {
+      "coverage" : 0.291,
+      "id" : "ca/medicationdispense/MedicationDispense.dosageInstruction.extension:instructionRelationship",
+      "score" : 8.122
+    } ]
+  }, {
+    "claude" : {
+      "answer" : "The passages do not give a SNOMED CT code for penicillin allergy. They only mention SNOMED CT in general terms (licensing, extra marital status codes, example medication code sources).",
+      "citations" : [ ],
+      "latencyMs" : 1779,
+      "status" : "declined-by-model"
+    },
+    "coverage" : 0.392,
+    "expected" : {
+      "covered" : false,
+      "facts" : [ ],
+      "sources" : [ ],
+      "why" : "Allergy profiles and SNOMED content aren't in the corpus."
+    },
+    "grade" : {
+      "pass" : true,
+      "checks" : [ {
+        "name" : "declines",
+        "pass" : true,
+        "detail" : "said the specs don't cover it"
+      } ]
+    },
+    "id" : "x03",
+    "question" : "Which SNOMED CT code means penicillin allergy?",
+    "retrieval" : [ {
+      "coverage" : 0.392,
+      "id" : "ca-page/profile-patient-notes#13",
+      "score" : 12.855
+    }, {
+      "coverage" : 0.335,
+      "id" : "ca-page/about#2",
+      "score" : 9.568
+    }, {
+      "coverage" : 0.392,
+      "id" : "r4/Medication.code",
+      "score" : 9.183
+    }, {
+      "coverage" : 0.188,
+      "id" : "r4/MedicationAdministration.dosage.method",
+      "score" : 5.268
+    }, {
+      "coverage" : 0.188,
+      "id" : "r4/MedicationDispense.status",
+      "score" : 5.146
+    }, {
+      "coverage" : 0.188,
+      "id" : "r4/MedicationRequest.status",
+      "score" : 5.05
+    } ]
+  }, {
+    "claude" : {
+      "answer" : "The provided passages do not say how a FHIR Bundle must be digitally signed under CA Baseline. They cover must support definitions, MedicationDispense.whenHandedOver, and usage notes for Practitioner and PractitionerRole, but nothing on Bundle signatures.",
+      "citations" : [ ],
+      "latencyMs" : 1782,
+      "status" : "declined-by-model"
+    },
+    "coverage" : 0.328,
+    "expected" : {
+      "covered" : false,
+      "facts" : [ ],
+      "sources" : [ ],
+      "why" : "The security page only lists Digital Signatures as a topic and says requirements may be added later."
+    },
+    "grade" : {
+      "pass" : true,
+      "checks" : [ {
+        "name" : "declines",
+        "pass" : true,
+        "detail" : "said the specs don't cover it"
+      } ]
+    },
+    "id" : "x04",
+    "question" : "How must a FHIR Bundle be digitally signed under CA Baseline?",
+    "retrieval" : [ {
+      "coverage" : 0.314,
+      "id" : "ca-page/general-guidance#3",
+      "score" : 11.129
+    }, {
+      "coverage" : 0.328,
+      "id" : "ca-page/general-guidance#2",
+      "score" : 10.894
+    }, {
+      "coverage" : 0.314,
+      "id" : "ca-page/profile-medicationdispense-intro#2",
+      "score" : 9.608
+    }, {
+      "coverage" : 0.244,
+      "id" : "ca-page/profile-practitionerrole-intro#6",
+      "score" : 9.152
+    }, {
+      "coverage" : 0.244,
+      "id" : "ca-page/profile-practitioner-intro#4",
+      "score" : 9.03
+    }, {
+      "coverage" : 0.214,
+      "id" : "ca-page/about#2",
+      "score" : 6.568
+    } ]
+  } ]
+}

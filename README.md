@@ -1,0 +1,64 @@
+# Spec Desk
+
+Live: https://venuiti-demo.vercel.app
+
+A Java service that answers developer questions about the Canadian FHIR profiles with Claude, cites the exact passage, checks every quote against it word for word, and says so when the documents don't cover a question.
+
+I built it from DevStaff Canada's "AI + Java Developer" posting, which asks for LLM features (RAG, prompt engineering, Anthropic and OpenAI APIs) inside a Java Spring Boot backend. Venuiti Healthcare's ePrescribing page says it is "Built on Canada Health Infoway national standards", so the documents here are the CA Baseline FHIR profiles from HL7 Canada and the FHIR R4 core spec they build on. Venuiti, DevStaff and Infoway aren't involved. No logos, no patient data: the corpus is specification text only.
+
+Built by Abdallah Safi with AI agents (Claude Code) as the dev team.
+
+## What it does
+
+`POST /api/ask {"question": "..."}` runs four steps (`SpecAnswerService.java`):
+
+1. **Retrieve.** BM25 over 361 passages picks the top 6. A passage is one element of a CA Baseline profile's differential (only what the Canadian profile changes), one element of an R4 resource's snapshot, or a section of a CA Baseline guidance page.
+2. **Gate.** Coverage is the share of the question's words, weighted so rare words count more, that the best passage contains. Below 0.35 the service declines without calling a model.
+3. **Answer.** Claude (`claude-sonnet-5-5`) gets the passages through Spring AI's `ChatClient` and returns structured output: `covered`, `answer`, and citations as passage id plus an exact quote. The system prompt tells it to decline instead of filling gaps from memory.
+4. **Check.** `CitationChecker` marks a citation verified only if it names a passage Claude was given and the quote appears in that passage (case and spacing aside). An answer with no verified citation comes back as `unsupported`, not as an answer.
+
+Stack: Java 21, Spring Boot 4.2.0, Spring AI 2.1.0 (`spring-ai-starter-model-anthropic`), Jackson 3. No database: the corpus ships inside the jar.
+
+The page (`web/`) is static. It replays the recorded runs, and the retrieval and gate run in your browser on whatever you type. `web/search.js` is a port of `Tokenizer.java` and `Bm25Index.java`; `scripts/parity.mjs` checks that it ranks all 33 test questions exactly like the Java code (33 of 33 match, same ids, same scores). Claude isn't called from the page because a public live call would need a paid API key.
+
+## Results
+
+Everything below is in `web/data/` and comes from the graders in `src/main/java/ca/specdesk/eval/`, not typed by hand.
+
+- **Answer key first.** The 33 test questions (`src/main/resources/eval/questions.json`, 25 the documents answer and 8 they don't) and their expected passages and key facts were committed before the first model run (commit `6f7f665`).
+- **Claude through the service, gate off** (`runs.json`): 32 of 33 pass, first run, no prompt changes. A covered question passes only if Claude says it's covered, at least one verified quote comes from an expected passage, no quote fails its check, and the key facts are in the answer. An uncovered question passes only if Claude declines. The miss is q25: CA Baseline doesn't change `MedicationRequest.dosageInstruction`, so the R4 `0..*` applies, and Claude declined because no Canadian passage confirmed that. It declined all 8 uncovered questions. Every quote in every answer checked out.
+- **The gate, one tuning round.** It was set to 0.5 before the run. At 0.5 it would have blocked 5 answerable questions (q03, q06, q08, q12, q14), so I moved it to 0.35 after that one look. On the same 33 questions that gives 32 correct and skips the model call for 7 of the 8 uncovered ones. That number was tuned on these questions, so it's optimistic.
+- **Held-out set** (`heldout-runs.json`): 13 new questions (9 covered, 4 not) written and committed after the threshold change, run once. Claude passed 13 of 13 with the gate off. With the gate at 0.35 it's 12 of 13: the gate blocked h02, "How do I write a request telling someone not to give a drug?", because none of its words are in `MedicationRequest.doNotPerform`. Word matching misses paraphrases. Embeddings next to BM25 are the fix I'd try next.
+- **Read against the sources.** Each of the 33 answers Claude gave across both sets was also read against its passages for anything false or unsupported, by the AI agent that built this. None found.
+- **Latency:** median 2,390 ms per answered call on the test set. The runs went through a local Anthropic-compatible proxy on my Claude subscription, so there was no API bill. With `ANTHROPIC_API_KEY` set and no base URL, the same code calls api.anthropic.com.
+
+What the gate shows here: Claude declined every uncovered question on its own, so on these sets the gate saved model calls and caught nothing Claude didn't. Its real cost is the paraphrase miss.
+
+## Run it
+
+Java 21 and Maven 3.9.
+
+```bash
+mvn package                                   # build and run the 10 tests
+java -jar target/spec-desk-0.1.0.jar          # API on :8080; with no key, /api/ask returns retrieval and gate only
+ANTHROPIC_API_KEY=sk-ant-... java -jar target/spec-desk-0.1.0.jar   # full path with Claude
+
+curl -s localhost:8080/api/ask -H 'content-type: application/json' \
+  -d '{"question":"In CA Baseline, which profile must MedicationRequest.subject point to?"}'
+
+J="java -jar target/spec-desk-0.1.0.jar --spring.main.web-application-type=none"
+$J --export=web/data                     # index.json and the Java rankings for the parity check
+node scripts/parity.mjs                  # JavaScript port vs Java
+$J --eval=web/data                       # re-record the 33 runs (calls Claude), then grade
+$J --eval=web/data --set=heldout         # the held-out 13
+$J --regrade=web/data                    # grade the saved runs again, no model calls
+bash scripts/fetch-sources.sh            # re-download the pinned spec files
+```
+
+`ANTHROPIC_BASE_URL` points it at another Anthropic-compatible endpoint. `SPECDESK_MODEL` changes the model.
+
+## Real vs not
+
+- Every passage is text from the pinned public files in `src/main/resources/corpus/`: CA Baseline commit `c3c630d` (HL7 Canada, github.com/HL7-Canada/ca-baseline, version 1.0.2) and FHIR R4 4.0.1 (hl7.org/fhir/R4). Both are CC0. Element passages are rendered from the StructureDefinition fields that are present (cardinality, types, binding, short, definition, comment, constraints); nothing is added. Inherited plumbing elements (`id`, `meta`, `extension` and the like) are left out of the R4 side.
+- The answers on the page are recorded real runs of this service, saved exactly as they came back. The page doesn't call Claude.
+- The questions and answer keys are mine. CA Baseline is a baseline, not CA Core+ or PrescribeIT, and it is from 2026-09-04. A real ePrescribing build would answer from the specs a project is certified against.

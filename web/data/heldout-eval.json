@@ -1,0 +1,114 @@
+{
+  "claudePassWithGateOff" : 13,
+  "coveredQuestions" : 9,
+  "defaultThreshold" : 0.35,
+  "medianLatencyMs" : 2881,
+  "notCoveredQuestions" : 4,
+  "questions" : 13,
+  "sweep" : [ {
+    "correct" : 13,
+    "declined" : 4,
+    "threshold" : 0.0,
+    "wrongAnswersShown" : 0
+  }, {
+    "correct" : 13,
+    "declined" : 4,
+    "threshold" : 0.05,
+    "wrongAnswersShown" : 0
+  }, {
+    "correct" : 13,
+    "declined" : 4,
+    "threshold" : 0.1,
+    "wrongAnswersShown" : 0
+  }, {
+    "correct" : 13,
+    "declined" : 4,
+    "threshold" : 0.15,
+    "wrongAnswersShown" : 0
+  }, {
+    "correct" : 12,
+    "declined" : 5,
+    "threshold" : 0.2,
+    "wrongAnswersShown" : 0
+  }, {
+    "correct" : 12,
+    "declined" : 5,
+    "threshold" : 0.25,
+    "wrongAnswersShown" : 0
+  }, {
+    "correct" : 12,
+    "declined" : 5,
+    "threshold" : 0.3,
+    "wrongAnswersShown" : 0
+  }, {
+    "correct" : 12,
+    "declined" : 5,
+    "threshold" : 0.35,
+    "wrongAnswersShown" : 0
+  }, {
+    "correct" : 12,
+    "declined" : 5,
+    "threshold" : 0.4,
+    "wrongAnswersShown" : 0
+  }, {
+    "correct" : 12,
+    "declined" : 5,
+    "threshold" : 0.45,
+    "wrongAnswersShown" : 0
+  }, {
+    "correct" : 12,
+    "declined" : 5,
+    "threshold" : 0.5,
+    "wrongAnswersShown" : 0
+  }, {
+    "correct" : 12,
+    "declined" : 5,
+    "threshold" : 0.55,
+    "wrongAnswersShown" : 0
+  }, {
+    "correct" : 11,
+    "declined" : 6,
+    "threshold" : 0.6,
+    "wrongAnswersShown" : 0
+  }, {
+    "correct" : 7,
+    "declined" : 10,
+    "threshold" : 0.65,
+    "wrongAnswersShown" : 0
+  }, {
+    "correct" : 6,
+    "declined" : 11,
+    "threshold" : 0.7,
+    "wrongAnswersShown" : 0
+  }, {
+    "correct" : 5,
+    "declined" : 12,
+    "threshold" : 0.75,
+    "wrongAnswersShown" : 0
+  }, {
+    "correct" : 5,
+    "declined" : 12,
+    "threshold" : 0.8,
+    "wrongAnswersShown" : 0
+  }, {
+    "correct" : 5,
+    "declined" : 12,
+    "threshold" : 0.85,
+    "wrongAnswersShown" : 0
+  }, {
+    "correct" : 5,
+    "declined" : 12,
+    "threshold" : 0.9,
+    "wrongAnswersShown" : 0
+  }, {
+    "correct" : 5,
+    "declined" : 12,
+    "threshold" : 0.95,
+    "wrongAnswersShown" : 0
+  }, {
+    "correct" : 5,
+    "declined" : 12,
+    "threshold" : 1.0,
+    "wrongAnswersShown" : 0
+  } ]
+}

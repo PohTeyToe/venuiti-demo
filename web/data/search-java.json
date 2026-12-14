@@ -1,0 +1,958 @@
+[ {
+  "coverage" : 0.6663578252959719,
+  "hits" : [ {
+    "coverage" : 0.6182742129745395,
+    "id" : "ca/medicationrequest/MedicationRequest.subject",
+    "score" : 17.40685608915945
+  }, {
+    "coverage" : 0.6324815635658254,
+    "id" : "r4/MedicationRequest.subject",
+    "score" : 15.626567145047225
+  }, {
+    "coverage" : 0.6182742129745395,
+    "id" : "ca-page/profile-medicationrequest-intro#1",
+    "score" : 13.953745846622276
+  }, {
+    "coverage" : 0.6663578252959719,
+    "id" : "r4/MedicationRequest.eventHistory",
+    "score" : 11.914894263123543
+  }, {
+    "coverage" : 0.41047318859673615,
+    "id" : "ca/medicationrequest/MedicationRequest",
+    "score" : 11.88193665089445
+  }, {
+    "coverage" : 0.41047318859673615,
+    "id" : "ca/medicationrequest/MedicationRequest.recorder",
+    "score" : 11.810274510236955
+  } ],
+  "id" : "q01",
+  "question" : "In CA Baseline, which profile must MedicationRequest.subject point to?"
+}, {
+  "coverage" : 0.7682605766840209,
+  "hits" : [ {
+    "coverage" : 0.7682605766840209,
+    "id" : "r4/MedicationRequest.subject",
+    "score" : 14.60379215849263
+  }, {
+    "coverage" : 0.6826112976121476,
+    "id" : "ca/medicationrequest/MedicationRequest.subject",
+    "score" : 13.183458429963784
+  }, {
+    "coverage" : 0.6906657438911714,
+    "id" : "r4/MedicationRequest.insurance",
+    "score" : 11.330371236819305
+  }, {
+    "coverage" : 0.6906657438911714,
+    "id" : "r4/MedicationRequest.priority",
+    "score" : 11.026124030410806
+  }, {
+    "coverage" : 0.7682605766840209,
+    "id" : "r4/MedicationRequest.eventHistory",
+    "score" : 10.72296154183325
+  }, {
+    "coverage" : 0.7324781926414667,
+    "id" : "ca-page/profile-medicationrequest-intro#1",
+    "score" : 10.632771485179934
+  } ],
+  "id" : "q02",
+  "question" : "Is MedicationRequest.subject required in FHIR R4?"
+}, {
+  "coverage" : 0.4504979820091702,
+  "hits" : [ {
+    "coverage" : 0.4504979820091702,
+    "id" : "ca/medicationrequest/MedicationRequest.medication[x]",
+    "score" : 11.278990416244447
+  }, {
+    "coverage" : 0.4504979820091702,
+    "id" : "ca-page/profile-medicationrequest-intro#1",
+    "score" : 10.819304813271625
+  }, {
+    "coverage" : 0.3434425876913204,
+    "id" : "ca/medicationrequest/MedicationRequest.encounter",
+    "score" : 10.333862561126942
+  }, {
+    "coverage" : 0.3434425876913204,
+    "id" : "ca/medicationrequest/MedicationRequest.subject",
+    "score" : 10.333862561126942
+  }, {
+    "coverage" : 0.3434425876913204,
+    "id" : "ca/medicationrequest/MedicationRequest",
+    "score" : 10.322880423370894
+  }, {
+    "coverage" : 0.3434425876913204,
+    "id" : "ca/medicationrequest/MedicationRequest.dispenseRequest.performer",
+    "score" : 10.290743132375972
+  } ],
+  "id" : "q03",
+  "question" : "What binding strength does CA Baseline put on MedicationRequest.medication[x]?"
+}, {
+  "coverage" : 0.5813930349884969,
+  "hits" : [ {
+    "coverage" : 0.5813930349884969,
+    "id" : "ca/medication/Medication.form",
+    "score" : 16.931109467746438
+  }, {
+    "coverage" : 0.44523558717509276,
+    "id" : "ca/medication/Medication.code",
+    "score" : 12.972557782569666
+  }, {
+    "coverage" : 0.3594792876880546,
+    "id" : "r4/MedicationDispense.substitution.type",
+    "score" : 10.412047573043598
+  }, {
+    "coverage" : 0.3278449993517684,
+    "id" : "ca/medicationadministration/MedicationAdministration.medication[x]",
+    "score" : 9.191750861582566
+  }, {
+    "coverage" : 0.3278449993517684,
+    "id" : "ca/medicationdispense/MedicationDispense.medication[x]",
+    "score" : 9.191750861582566
+  }, {
+    "coverage" : 0.3278449993517684,
+    "id" : "ca/medicationrequest/MedicationRequest.medication[x]",
+    "score" : 9.191750861582566
+  } ],
+  "id" : "q04",
+  "question" : "Is the CA Baseline value set for prescription drugs finished, or still a placeholder?"
+}, {
+  "coverage" : 0.49877427648623535,
+  "hits" : [ {
+    "coverage" : 0.49877427648623535,
+    "id" : "r4/MedicationRequest.statusReason",
+    "score" : 19.115577172962396
+  }, {
+    "coverage" : 0.49877427648623535,
+    "id" : "r4/MedicationRequest.status",
+    "score" : 18.16513798299849
+  }, {
+    "coverage" : 0.410558876452195,
+    "id" : "r4/MedicationRequest.dispenseRequest.validityPeriod",
+    "score" : 14.44063723238923
+  }, {
+    "coverage" : 0.3651734577545114,
+    "id" : "r4/MedicationRequest.priority",
+    "score" : 13.970188687405614
+  }, {
+    "coverage" : 0.3651734577545114,
+    "id" : "r4/MedicationRequest.category",
+    "score" : 13.598237295228309
+  }, {
+    "coverage" : 0.3651734577545114,
+    "id" : "r4/MedicationRequest.substitution.reason",
+    "score" : 13.565045868951804
+  } ],
+  "id" : "q05",
+  "question" : "Which value set is MedicationRequest.status bound to in R4, and how strong is the binding?"
+}, {
+  "coverage" : 0.46173547993772657,
+  "hits" : [ {
+    "coverage" : 0.46173547993772657,
+    "id" : "r4/MedicationRequest.intent",
+    "score" : 15.107782918277612
+  }, {
+    "coverage" : 0.46173547993772657,
+    "id" : "r4/MedicationAdministration.request",
+    "score" : 14.689777921337761
+  }, {
+    "coverage" : 0.46173547993772657,
+    "id" : "r4/MedicationRequest.substitution",
+    "score" : 13.196212534223687
+  }, {
+    "coverage" : 0.23416861246386728,
+    "id" : "r4/MedicationRequest.basedOn",
+    "score" : 9.087303949165474
+  }, {
+    "coverage" : 0.23416861246386728,
+    "id" : "r4/MedicationRequest.dispenseRequest.performer",
+    "score" : 8.971471735883998
+  }, {
+    "coverage" : 0.23416861246386728,
+    "id" : "r4/MedicationRequest.dispenseRequest.quantity",
+    "score" : 8.942750475037899
+  } ],
+  "id" : "q06",
+  "question" : "Can a FHIR R4 MedicationRequest leave out intent?"
+}, {
+  "coverage" : 0.7012551053510444,
+  "hits" : [ {
+    "coverage" : 0.7012551053510444,
+    "id" : "r4/MedicationRequest.dispenseRequest.numberOfRepeatsAllowed",
+    "score" : 18.936213384807463
+  }, {
+    "coverage" : 0.2325577455775344,
+    "id" : "r4/MedicationRequest.substitution.allowed[x]",
+    "score" : 9.084946716811865
+  }, {
+    "coverage" : 0.14706214162411155,
+    "id" : "r4/MedicationRequest.priorPrescription",
+    "score" : 5.859184702995537
+  }, {
+    "coverage" : 0.14706214162411155,
+    "id" : "r4/MedicationRequest.dispenseRequest.validityPeriod",
+    "score" : 5.572224782553247
+  }, {
+    "coverage" : 0.17171234413389996,
+    "id" : "ca-page/profile-patient-notes#7",
+    "score" : 5.323441944902609
+  }, {
+    "coverage" : 0.14706214162411155,
+    "id" : "r4/MedicationDispense.authorizingPrescription",
+    "score" : 5.215071016807636
+  } ],
+  "id" : "q07",
+  "question" : "Which element on a prescription says how many refills are allowed?"
+}, {
+  "coverage" : 0.41301967356819824,
+  "hits" : [ {
+    "coverage" : 0.41301967356819824,
+    "id" : "r4/MedicationRequest.dispenseRequest.validityPeriod",
+    "score" : 19.987060350074188
+  }, {
+    "coverage" : 0.18858648291802896,
+    "id" : "r4/Practitioner.qualification.period",
+    "score" : 10.956654531147102
+  }, {
+    "coverage" : 0.18858648291802896,
+    "id" : "r4/Patient.contact.period",
+    "score" : 10.606950224512332
+  }, {
+    "coverage" : 0.3041018563391031,
+    "id" : "r4/Patient.active",
+    "score" : 8.351006142227504
+  }, {
+    "coverage" : 0.2752577266161595,
+    "id" : "r4/MedicationAdministration.status",
+    "score" : 8.169924947753756
+  }, {
+    "coverage" : 0.1609352332817295,
+    "id" : "r4/MedicationStatement.effective[x]",
+    "score" : 7.996863753868122
+  } ],
+  "id" : "q08",
+  "question" : "How do I show the period a prescription is valid for, so it goes stale after a date?"
+}, {
+  "coverage" : 0.6066751137141783,
+  "hits" : [ {
+    "coverage" : 0.6066751137141783,
+    "id" : "r4/MedicationRequest.substitution.allowed[x]",
+    "score" : 22.86189809320978
+  }, {
+    "coverage" : 0.36796081904772,
+    "id" : "r4/MedicationRequest.substitution",
+    "score" : 14.74659973218707
+  }, {
+    "coverage" : 0.45153806038702443,
+    "id" : "r4/MedicationRequest.dispenseRequest.numberOfRepeatsAllowed",
+    "score" : 14.574205473190544
+  }, {
+    "coverage" : 0.27277440813470855,
+    "id" : "r4/MedicationRequest.dispenseRequest.performer",
+    "score" : 12.221135306616006
+  }, {
+    "coverage" : 0.25418356726982727,
+    "id" : "r4/MedicationRequest.detectedIssue",
+    "score" : 11.731594549251598
+  }, {
+    "coverage" : 0.27277440813470855,
+    "id" : "r4/MedicationRequest.dispenseRequest.validityPeriod",
+    "score" : 10.782307158558833
+  } ],
+  "id" : "q09",
+  "question" : "Which MedicationRequest element says whether the prescriber allows a substitute drug?"
+}, {
+  "coverage" : 0.7173150044759536,
+  "hits" : [ {
+    "coverage" : 0.7173150044759536,
+    "id" : "ca/medicationdispense/MedicationDispense.subject",
+    "score" : 17.971670185636775
+  }, {
+    "coverage" : 0.6046632497366122,
+    "id" : "r4/MedicationDispense.subject",
+    "score" : 14.664586004321706
+  }, {
+    "coverage" : 0.4910529497102557,
+    "id" : "ca/medicationdispense/MedicationDispense.destination",
+    "score" : 12.462670641501248
+  }, {
+    "coverage" : 0.4910529497102557,
+    "id" : "ca/medicationdispense/MedicationDispense.location",
+    "score" : 12.462670641501248
+  }, {
+    "coverage" : 0.4910529497102557,
+    "id" : "ca/medicationdispense/MedicationDispense.receiver",
+    "score" : 12.389533867691366
+  }, {
+    "coverage" : 0.4910529497102557,
+    "id" : "ca/medicationdispense/MedicationDispense.partOf",
+    "score" : 12.353384198828852
+  } ],
+  "id" : "q10",
+  "question" : "What does CA Baseline require MedicationDispense.subject to reference?"
+}, {
+  "coverage" : 0.6090416453186969,
+  "hits" : [ {
+    "coverage" : 0.4802881039087241,
+    "id" : "r4/MedicationDispense.whenHandedOver",
+    "score" : 28.440085453091285
+  }, {
+    "coverage" : 0.6090416453186969,
+    "id" : "ca-page/profile-medicationdispense-intro#2",
+    "score" : 24.452948187428007
+  }, {
+    "coverage" : 0.4802881039087241,
+    "id" : "r4/MedicationDispense",
+    "score" : 16.086730847154044
+  }, {
+    "coverage" : 0.2589823345686438,
+    "id" : "ca/medicationdispense/MedicationDispense.medication[x]",
+    "score" : 12.470596528650628
+  }, {
+    "coverage" : 0.1961164691558874,
+    "id" : "ca-page/general-guidance#3",
+    "score" : 12.401791874239876
+  }, {
+    "coverage" : 0.3298624189140067,
+    "id" : "ca-page/general-guidance#9",
+    "score" : 11.999014109824547
+  } ],
+  "id" : "q11",
+  "question" : "Why isn't MedicationDispense.whenHandedOver must support in CA Baseline?"
+}, {
+  "coverage" : 0.3738273698546129,
+  "hits" : [ {
+    "coverage" : 0.3738273698546129,
+    "id" : "ca/medicationdispense/MedicationDispense.extension:quantityRemaining",
+    "score" : 16.301993865708507
+  }, {
+    "coverage" : 0.17515353644118772,
+    "id" : "r4/MedicationDispense.quantity",
+    "score" : 9.514135142135657
+  }, {
+    "coverage" : 0.17515353644118772,
+    "id" : "r4/MedicationRequest.dispenseRequest.initialFill.quantity",
+    "score" : 9.366939842069948
+  }, {
+    "coverage" : 0.33433913471862964,
+    "id" : "r4/MedicationRequest.encounter",
+    "score" : 9.233447484201454
+  }, {
+    "coverage" : 0.17515353644118772,
+    "id" : "r4/MedicationRequest.dispenseRequest.quantity",
+    "score" : 9.098633864794053
+  }, {
+    "coverage" : 0.1591085032030343,
+    "id" : "ca/medicationdispense/MedicationDispense.authorizingPrescription",
+    "score" : 8.43253774784292
+  } ],
+  "id" : "q12",
+  "question" : "Which extension carries the quantity still left on a prescription after a dispense?"
+}, {
+  "coverage" : 0.6539803120855546,
+  "hits" : [ {
+    "coverage" : 0.6539803120855546,
+    "id" : "ca-page/profile-patient-notes#10",
+    "score" : 20.45099845041394
+  }, {
+    "coverage" : 0.5978934733005443,
+    "id" : "ca-page/profile-practitioner-notes#4",
+    "score" : 18.767205263884975
+  }, {
+    "coverage" : 0.3101637835504643,
+    "id" : "ca-page/profile-patient-notes#9",
+    "score" : 10.143683275583015
+  }, {
+    "coverage" : 0.25407694476545406,
+    "id" : "ca-page/profile-practitioner-notes#3",
+    "score" : 8.292298435697166
+  }, {
+    "coverage" : 0.1975979303408027,
+    "id" : "r4/Patient.contact.address",
+    "score" : 7.348640329625754
+  }, {
+    "coverage" : 0.1975979303408027,
+    "id" : "ca/patient/Patient.address.extension:noFixedAddress",
+    "score" : 7.308191932779936
+  } ],
+  "id" : "q13",
+  "question" : "How should a Canadian postal code be formatted in Patient.address?"
+}, {
+  "coverage" : 0.4832480800973895,
+  "hits" : [ {
+    "coverage" : 0.4832480800973895,
+    "id" : "ca-page/profile-patient-notes#5",
+    "score" : 18.853054231381474
+  }, {
+    "coverage" : 0.43739064309130526,
+    "id" : "ca-page/profile-patient-notes#3",
+    "score" : 14.907345753134754
+  }, {
+    "coverage" : 0.31108745721117553,
+    "id" : "ca/patient/Patient.identifier:JHN.extension:versionCode",
+    "score" : 11.146359113993679
+  }, {
+    "coverage" : 0.31108745721117553,
+    "id" : "ca-page/profile-patient-notes#6",
+    "score" : 10.908404586217806
+  }, {
+    "coverage" : 0.37588416873682606,
+    "id" : "ca-page/profile-patient-intro#1",
+    "score" : 10.694139948017536
+  }, {
+    "coverage" : 0.24958098285669636,
+    "id" : "ca/patient/Patient.identifier:JHN",
+    "score" : 9.522477061641585
+  } ],
+  "id" : "q14",
+  "question" : "Why is the health card version code kept apart from the health number?"
+}, {
+  "coverage" : 0.797976059540325,
+  "hits" : [ {
+    "coverage" : 0.7191981228897723,
+    "id" : "ca-page/profile-patient-notes#1",
+    "score" : 22.82777884732989
+  }, {
+    "coverage" : 0.797976059540325,
+    "id" : "ca-page/profile-patient-notes#5",
+    "score" : 21.775330080652118
+  }, {
+    "coverage" : 0.797976059540325,
+    "id" : "ca-page/profile-patient-notes#6",
+    "score" : 21.74725238573881
+  }, {
+    "coverage" : 0.7032370594524723,
+    "id" : "ca/patient/Patient.identifier:JHN",
+    "score" : 21.635694450232307
+  }, {
+    "coverage" : 0.797976059540325,
+    "id" : "ca-page/profile-patient-notes#3",
+    "score" : 21.164114674441574
+  }, {
+    "coverage" : 0.6094341781228783,
+    "id" : "ca/patient/Patient.identifier:JHN.extension:versionCode",
+    "score" : 18.04778976885602
+  } ],
+  "id" : "q15",
+  "question" : "What identifier type code marks a Jurisdictional Health Number on a CA Baseline Patient?"
+}, {
+  "coverage" : 1.0,
+  "hits" : [ {
+    "coverage" : 0.6513910490469539,
+    "id" : "ca-page/general-guidance#3",
+    "score" : 12.401791874239876
+  }, {
+    "coverage" : 0.6513910490469539,
+    "id" : "ca-page/general-guidance#2",
+    "score" : 11.785333163404934
+  }, {
+    "coverage" : 0.6513910490469539,
+    "id" : "ca-page/general-guidance#4",
+    "score" : 10.80445445520815
+  }, {
+    "coverage" : 0.6513910490469539,
+    "id" : "ca-page/general-guidance#6",
+    "score" : 10.1286666733243
+  }, {
+    "coverage" : 1.0,
+    "id" : "ca-page/general-guidance#5",
+    "score" : 8.6923102386253
+  }, {
+    "coverage" : 0.6513910490469539,
+    "id" : "ca-page/general-guidance#9",
+    "score" : 8.65810056159322
+  } ],
+  "id" : "q16",
+  "question" : "What does Must Support mean in CA Baseline?"
+}, {
+  "coverage" : 1.0,
+  "hits" : [ {
+    "coverage" : 1.0,
+    "id" : "ca/medicationrequest/MedicationRequest.requester",
+    "score" : 20.368035561958216
+  }, {
+    "coverage" : 1.0,
+    "id" : "ca-page/profile-medicationrequest-intro#1",
+    "score" : 16.888345484475163
+  }, {
+    "coverage" : 0.7920845445782884,
+    "id" : "r4/MedicationRequest.requester",
+    "score" : 15.000627768126893
+  }, {
+    "coverage" : 0.6311175617030783,
+    "id" : "ca/medicationrequest/MedicationRequest.reasonReference",
+    "score" : 13.725725077563624
+  }, {
+    "coverage" : 0.6311175617030783,
+    "id" : "ca/medicationrequest/MedicationRequest.recorder",
+    "score" : 13.243344434043834
+  }, {
+    "coverage" : 0.6311175617030783,
+    "id" : "ca/medicationrequest/MedicationRequest.encounter",
+    "score" : 13.185548883576612
+  } ],
+  "id" : "q17",
+  "question" : "In CA Baseline, which profiles can MedicationRequest.requester reference?"
+}, {
+  "coverage" : 0.6250376078441258,
+  "hits" : [ {
+    "coverage" : 0.6250376078441258,
+    "id" : "ca-page/index#6",
+    "score" : 16.436869343352978
+  }, {
+    "coverage" : 0.45332339511974695,
+    "id" : "ca-page/index#5",
+    "score" : 12.730825920609663
+  }, {
+    "coverage" : 0.46626848986692443,
+    "id" : "ca-page/profile-practitionerrole-intro#2",
+    "score" : 12.123338277188061
+  }, {
+    "coverage" : 0.4275431102446727,
+    "id" : "ca-page/index#2",
+    "score" : 11.523636562207114
+  }, {
+    "coverage" : 0.4690175065923571,
+    "id" : "ca-page/general-guidance#2",
+    "score" : 11.510144474068618
+  }, {
+    "coverage" : 0.43182623510719775,
+    "id" : "ca-page/index#1",
+    "score" : 10.835268581663133
+  } ],
+  "id" : "q18",
+  "question" : "How is a national baseline guide like CA Baseline different from a national core guide like US Core?"
+}, {
+  "coverage" : 0.6299362601507112,
+  "hits" : [ {
+    "coverage" : 0.6299362601507112,
+    "id" : "ca-page/profile-practitionerrole-intro#5",
+    "score" : 22.4144949206299
+  }, {
+    "coverage" : 0.41636257595681775,
+    "id" : "r4/PractitionerRole.specialty",
+    "score" : 18.498058592051876
+  }, {
+    "coverage" : 0.41636257595681775,
+    "id" : "ca/practitionerrole/PractitionerRole.specialty",
+    "score" : 18.039181572174392
+  }, {
+    "coverage" : 0.41636257595681775,
+    "id" : "ca-page/profile-practitionerrole-notes#4",
+    "score" : 16.931956260273456
+  }, {
+    "coverage" : 0.41636257595681775,
+    "id" : "ca-page/profile-practitionerrole-intro#2",
+    "score" : 13.690439446995217
+  }, {
+    "coverage" : 0.3553402849213504,
+    "id" : "r4/PractitionerRole",
+    "score" : 12.214112095467662
+  } ],
+  "id" : "q19",
+  "question" : "Why was the PractitionerRole rule requiring code or specialty removed?"
+}, {
+  "coverage" : 0.8795545963121489,
+  "hits" : [ {
+    "coverage" : 0.8795545963121489,
+    "id" : "ca-page/profile-patient-notes#2",
+    "score" : 28.06466859153813
+  }, {
+    "coverage" : 0.7774731189441755,
+    "id" : "ca-page/profile-patient-notes#5",
+    "score" : 21.771047576055246
+  }, {
+    "coverage" : 0.6570277152563244,
+    "id" : "ca/patient/Patient.identifier:JHN.system",
+    "score" : 19.413958955225915
+  }, {
+    "coverage" : 0.5082735747149504,
+    "id" : "ca-page/profile-patient-notes#3",
+    "score" : 16.423117027793992
+  }, {
+    "coverage" : 0.5082735747149504,
+    "id" : "ca-page/profile-patient-notes#4",
+    "score" : 15.16835277300693
+  }, {
+    "coverage" : 0.4336148978865536,
+    "id" : "ca-page/profile-patient-notes#1",
+    "score" : 12.30318877894353
+  } ],
+  "id" : "q20",
+  "question" : "What naming system URI identifies a Canadian passport number?"
+}, {
+  "coverage" : 0.6675941130901286,
+  "hits" : [ {
+    "coverage" : 0.6675941130901286,
+    "id" : "r4/MedicationRequest.status",
+    "score" : 17.810595097815238
+  }, {
+    "coverage" : 0.4586022691346861,
+    "id" : "r4/MedicationRequest.statusReason",
+    "score" : 13.283161953430268
+  }, {
+    "coverage" : 0.4726470568915516,
+    "id" : "r4/MedicationRequest.doNotPerform",
+    "score" : 12.423623918223196
+  }, {
+    "coverage" : 0.4684505140564043,
+    "id" : "r4/MedicationDispense.status",
+    "score" : 12.257455085879364
+  }, {
+    "coverage" : 0.4684505140564043,
+    "id" : "r4/MedicationStatement.status",
+    "score" : 11.97637320654585
+  }, {
+    "coverage" : 0.4684505140564043,
+    "id" : "r4/MedicationAdministration.status",
+    "score" : 11.966519911189712
+  } ],
+  "id" : "q21",
+  "question" : "Why is MedicationRequest.status flagged as a modifier element?"
+}, {
+  "coverage" : 0.8776625362753936,
+  "hits" : [ {
+    "coverage" : 0.8776625362753936,
+    "id" : "ca/medicationdispense/MedicationDispense.authorizingPrescription",
+    "score" : 33.57496389012731
+  }, {
+    "coverage" : 0.8048892526143332,
+    "id" : "r4/MedicationDispense.authorizingPrescription",
+    "score" : 28.77111775153248
+  }, {
+    "coverage" : 0.3172212957050812,
+    "id" : "ca/medicationdispense/MedicationDispense.destination",
+    "score" : 12.462670641501248
+  }, {
+    "coverage" : 0.3172212957050812,
+    "id" : "ca/medicationdispense/MedicationDispense.location",
+    "score" : 12.462670641501248
+  }, {
+    "coverage" : 0.3172212957050812,
+    "id" : "ca/medicationdispense/MedicationDispense.receiver",
+    "score" : 12.389533867691366
+  }, {
+    "coverage" : 0.3172212957050812,
+    "id" : "ca/medicationdispense/MedicationDispense.partOf",
+    "score" : 12.353384198828852
+  } ],
+  "id" : "q22",
+  "question" : "In CA Baseline, what must MedicationDispense.authorizingPrescription reference?"
+}, {
+  "coverage" : 0.7568976278112356,
+  "hits" : [ {
+    "coverage" : 0.7568976278112356,
+    "id" : "ca/patient/Patient.address.extension:noFixedAddress",
+    "score" : 13.73351728381593
+  }, {
+    "coverage" : 0.5281137780797222,
+    "id" : "ca-page/profile-patient-notes#12",
+    "score" : 10.734816931488286
+  }, {
+    "coverage" : 0.46236051749923096,
+    "id" : "ca/patient/Patient.name",
+    "score" : 9.858228820575512
+  }, {
+    "coverage" : 0.46236051749923096,
+    "id" : "ca/patient/Patient.name.family",
+    "score" : 9.857464013749182
+  }, {
+    "coverage" : 0.46236051749923096,
+    "id" : "ca/patient/Patient.name.given",
+    "score" : 9.857464013749182
+  }, {
+    "coverage" : 0.7054628896879954,
+    "id" : "ca/patient/Patient.extension:ethnicity",
+    "score" : 9.714069857945795
+  } ],
+  "id" : "q23",
+  "question" : "What does a CA Baseline Patient need when it has no name?"
+}, {
+  "coverage" : 0.8889190982410192,
+  "hits" : [ {
+    "coverage" : 0.8889190982410192,
+    "id" : "ca/medication/Medication.code",
+    "score" : 14.313726521366332
+  }, {
+    "coverage" : 0.6643356132167182,
+    "id" : "ca/medication/Medication.code.coding.extension:isRepresentative",
+    "score" : 14.1787245398598
+  }, {
+    "coverage" : 0.4659102942494103,
+    "id" : "ca/medication/Medication.code.coding.code",
+    "score" : 12.922246156090319
+  }, {
+    "coverage" : 0.4659102942494103,
+    "id" : "ca/medication/Medication.code.coding",
+    "score" : 12.840205155749238
+  }, {
+    "coverage" : 0.4659102942494103,
+    "id" : "ca/medication/Medication.code.coding.system",
+    "score" : 12.636452033333489
+  }, {
+    "coverage" : 0.47581330023044577,
+    "id" : "ca/medication/Medication.code.extension",
+    "score" : 11.330281182825244
+  } ],
+  "id" : "q24",
+  "question" : "Why does CA Baseline use an open slice on Medication.code.coding?"
+}, {
+  "coverage" : 0.7219231492698035,
+  "hits" : [ {
+    "coverage" : 0.7219231492698035,
+    "id" : "r4/MedicationRequest.dosageInstruction",
+    "score" : 23.212769992879732
+  }, {
+    "coverage" : 0.6409895417900439,
+    "id" : "ca/medicationdispense/MedicationDispense.dosageInstruction.extension:instructionRelationship",
+    "score" : 23.073425799948893
+  }, {
+    "coverage" : 0.6207431514294715,
+    "id" : "ca/medicationdispense/MedicationDispense.dosageInstruction.extension",
+    "score" : 22.14916869964713
+  }, {
+    "coverage" : 0.6409895417900439,
+    "id" : "ca/medicationdispense/MedicationDispense.extension:renderedDosageInstruction",
+    "score" : 19.6862899845924
+  }, {
+    "coverage" : 0.5640378201399024,
+    "id" : "r4/MedicationDispense.dosageInstruction",
+    "score" : 19.586468282659176
+  }, {
+    "coverage" : 0.36291269105984736,
+    "id" : "r4/MedicationAdministration.dosage.text",
+    "score" : 12.211936246552396
+  } ],
+  "id" : "q25",
+  "question" : "What cardinality does MedicationRequest.dosageInstruction have under CA Baseline?"
+}, {
+  "coverage" : 0.3542645677517429,
+  "hits" : [ {
+    "coverage" : 0.3542645677517429,
+    "id" : "ca-page/profile-medication-intro#1",
+    "score" : 14.468007275158893
+  }, {
+    "coverage" : 0.29118743063119445,
+    "id" : "ca/medicationdispense/MedicationDispense.extension:renderedDosageInstruction",
+    "score" : 8.166480722610164
+  }, {
+    "coverage" : 0.29118743063119445,
+    "id" : "ca/medicationdispense/MedicationDispense.dosageInstruction.extension:instructionRelationship",
+    "score" : 8.122092774692538
+  }, {
+    "coverage" : 0.19849844460072427,
+    "id" : "r4/MedicationDispense.authorizingPrescription",
+    "score" : 7.678072859696794
+  }, {
+    "coverage" : 0.29118743063119445,
+    "id" : "ca/medicationdispense/MedicationDispense.extension:quantityRemaining",
+    "score" : 7.586061835744266
+  }, {
+    "coverage" : 0.19849844460072427,
+    "id" : "r4/MedicationAdministration",
+    "score" : 5.390719023533538
+  } ],
+  "id" : "n01",
+  "question" : "Which PrescribeIT message events are used to cancel a prescription?"
+}, {
+  "coverage" : 0.31509108111576434,
+  "hits" : [ {
+    "coverage" : 0.3123506545198919,
+    "id" : "r4/MedicationDispense.substitution.type",
+    "score" : 12.094562471837984
+  }, {
+    "coverage" : 0.28812583850173734,
+    "id" : "r4/Medication.status",
+    "score" : 11.739984841996813
+  }, {
+    "coverage" : 0.31509108111576434,
+    "id" : "ca-page/profile-patient-notes#4",
+    "score" : 10.58427590894526
+  }, {
+    "coverage" : 0.2457850182490741,
+    "id" : "ca-page/profile-patient-notes#6",
+    "score" : 10.512917205512377
+  }, {
+    "coverage" : 0.21680370030823182,
+    "id" : "r4/MedicationDispense.detectedIssue",
+    "score" : 8.679166160013345
+  }, {
+    "coverage" : 0.21680370030823182,
+    "id" : "r4/MedicationRequest.detectedIssue",
+    "score" : 8.679166160013345
+  } ],
+  "id" : "n02",
+  "question" : "What HL7 v3 interaction ID does Ontario's drug repository use for a new prescription?"
+}, {
+  "coverage" : 0.2305760307255968,
+  "hits" : [ {
+    "coverage" : 0.2305760307255968,
+    "id" : "r4/MedicationDispense.substitution.type",
+    "score" : 7.01318242207828
+  }, {
+    "coverage" : 0.2305760307255968,
+    "id" : "ca/medication/Medication.form",
+    "score" : 6.15116591559695
+  }, {
+    "coverage" : 0.10675474458665357,
+    "id" : "r4/MedicationRequest.priorPrescription",
+    "score" : 5.366855602232956
+  }, {
+    "coverage" : 0.10675474458665357,
+    "id" : "r4/MedicationRequest.dispenseRequest.validityPeriod",
+    "score" : 5.173567573376929
+  }, {
+    "coverage" : 0.10675474458665357,
+    "id" : "ca/medicationdispense/MedicationDispense.authorizingPrescription",
+    "score" : 5.141366060451129
+  }, {
+    "coverage" : 0.10675474458665357,
+    "id" : "ca/medicationrequest/MedicationRequest.priorPrescription",
+    "score" : 5.141366060451129
+  } ],
+  "id" : "n03",
+  "question" : "Which drugs need a triplicate prescription pad in Alberta?"
+}, {
+  "coverage" : 0.24389285082428344,
+  "hits" : [ {
+    "coverage" : 0.24121413439451975,
+    "id" : "ca-page/general-guidance#2",
+    "score" : 8.81360293701388
+  }, {
+    "coverage" : 0.21246850416036525,
+    "id" : "r4/Patient.active",
+    "score" : 7.984183869639086
+  }, {
+    "coverage" : 0.24389285082428344,
+    "id" : "r4/MedicationDispense.type",
+    "score" : 7.957826357899343
+  }, {
+    "coverage" : 0.2111576515363209,
+    "id" : "ca-page/profile-medicationdispense-intro#2",
+    "score" : 6.882376495908542
+  }, {
+    "coverage" : 0.2240356220718144,
+    "id" : "r4/Medication.status",
+    "score" : 6.842395435994734
+  }, {
+    "coverage" : 0.14592023496628742,
+    "id" : "ca-page/profile-patient-notes#6",
+    "score" : 6.5124454634312245
+  } ],
+  "id" : "n04",
+  "question" : "How many years must a pharmacy keep dispensing records in Ontario?"
+}, {
+  "coverage" : 0.2872655538142505,
+  "hits" : [ {
+    "coverage" : 0.09030549722604622,
+    "id" : "r4/MedicationRequest.dispenseRequest.initialFill.quantity",
+    "score" : 6.382954143589574
+  }, {
+    "coverage" : 0.09030549722604622,
+    "id" : "ca/medicationdispense/MedicationDispense.extension:quantityRemaining",
+    "score" : 6.259151472498371
+  }, {
+    "coverage" : 0.09030549722604622,
+    "id" : "r4/MedicationDispense.quantity",
+    "score" : 6.1871498165995575
+  }, {
+    "coverage" : 0.09030549722604622,
+    "id" : "r4/MedicationRequest.dispenseRequest.quantity",
+    "score" : 6.04710748479021
+  }, {
+    "coverage" : 0.2872655538142505,
+    "id" : "ca-page/profile-patient-notes#4",
+    "score" : 5.994705369309774
+  }, {
+    "coverage" : 0.09030549722604622,
+    "id" : "r4/MedicationRequest.dispenseRequest.expectedSupplyDuration",
+    "score" : 4.728144227135498
+  } ],
+  "id" : "n05",
+  "question" : "What is the largest opioid quantity a prescriber can write in British Columbia?"
+}, {
+  "coverage" : 0.2231766419311104,
+  "hits" : [ {
+    "coverage" : 0.2231766419311104,
+    "id" : "ca-page/general-guidance#6",
+    "score" : 11.96756261596971
+  }, {
+    "coverage" : 0.2231766419311104,
+    "id" : "ca-page/general-guidance#8",
+    "score" : 10.517052219312468
+  }, {
+    "coverage" : 0.2231766419311104,
+    "id" : "ca-page/general-guidance#9",
+    "score" : 9.994870270421671
+  }, {
+    "coverage" : 0.14056388549154622,
+    "id" : "ca-page/profile-practitionerrole-intro#4",
+    "score" : 6.0906296660444355
+  }, {
+    "coverage" : 0.10142896268874513,
+    "id" : "r4/MedicationAdministration.identifier",
+    "score" : 5.47028549948112
+  }, {
+    "coverage" : 0.10142896268874513,
+    "id" : "r4/MedicationDispense.identifier",
+    "score" : 5.47028549948112
+  } ],
+  "id" : "n06",
+  "question" : "Which OAuth scopes does a CA:FeX FHIR server require?"
+}, {
+  "coverage" : 0.20456602909814434,
+  "hits" : [ {
+    "coverage" : 0.17214791207935273,
+    "id" : "ca-page/general-guidance#1",
+    "score" : 6.845046557396825
+  }, {
+    "coverage" : 0.17214791207935273,
+    "id" : "ca-page/general-guidance#7",
+    "score" : 5.927535262995971
+  }, {
+    "coverage" : 0.20456602909814434,
+    "id" : "r4/Medication.ingredient.strength",
+    "score" : 5.667885494661952
+  }, {
+    "coverage" : 0.12697750271711283,
+    "id" : "ca-page/profile-patient-notes#4",
+    "score" : 5.51109301737206
+  }, {
+    "coverage" : 0.17214791207935273,
+    "id" : "ca-page/index#6",
+    "score" : 5.3994547417454815
+  }, {
+    "coverage" : 0.12697750271711283,
+    "id" : "ca-page/profile-patient-notes#3",
+    "score" : 4.884965397228766
+  } ],
+  "id" : "n07",
+  "question" : "How much does Infoway charge for conformance testing?"
+}, {
+  "coverage" : 0.2757905288003598,
+  "hits" : [ {
+    "coverage" : 0.2757905288003598,
+    "id" : "ca-page/profile-patient-notes#6",
+    "score" : 8.36339272206467
+  }, {
+    "coverage" : 0.1936690489280854,
+    "id" : "r4/MedicationRequest.dispenseRequest",
+    "score" : 7.7509307421899845
+  }, {
+    "coverage" : 0.15795426985712602,
+    "id" : "ca/patient/Patient.identifier:JHN.type",
+    "score" : 6.833994409045573
+  }, {
+    "coverage" : 0.15795426985712602,
+    "id" : "r4/Practitioner.qualification.code",
+    "score" : 6.288883975550287
+  }, {
+    "coverage" : 0.16334365423110053,
+    "id" : "r4/Patient.maritalStatus",
+    "score" : 6.235638551087469
+  }, {
+    "coverage" : 0.12134018527271835,
+    "id" : "r4/MedicationRequest.intent",
+    "score" : 6.193593217887641
+  } ],
+  "id" : "n08",
+  "question" : "Which fields does an HL7 v2 RDE pharmacy order message carry?"
+} ]

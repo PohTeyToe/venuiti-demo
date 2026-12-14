@@ -40,7 +40,8 @@ public class CommandLine implements ApplicationRunner {
     private final Bm25Index index;
     private final SpecAnswerService service;
     private final String model;
-    private final JsonMapper json = JsonMapper.builder().enable(SerializationFeature.INDENT_OUTPUT).build();
+    private final JsonMapper json = JsonMapper.builder()
+            .enable(SerializationFeature.INDENT_OUTPUT).enable(SerializationFeature.ORDER_MAP_ENTRIES_BY_KEYS).build();
 
     public CommandLine(Bm25Index index, SpecAnswerService service, @Value("${spring.ai.anthropic.chat.model}") String model) {
         this.index = index;
@@ -100,7 +101,8 @@ public class CommandLine implements ApplicationRunner {
         out.put("meta", meta);
         out.put("chunks", chunks);
         out.put("df", index.df());
-        Files.writeString(dir.resolve("index.json"), JsonMapper.builder().build().writeValueAsString(out));
+        Files.writeString(dir.resolve("index.json"),
+                JsonMapper.builder().enable(SerializationFeature.ORDER_MAP_ENTRIES_BY_KEYS).build().writeValueAsString(out));
 
         // Java's own ranking for every test question, so the page's JavaScript port can be checked against it.
         List<Map<String, Object>> parity = new ArrayList<>();

@@ -1,0 +1,1009 @@
+{
+  "runs" : [ {
+    "question" : {
+      "id" : "h01",
+      "question" : "What priority codes can a MedicationRequest carry?",
+      "covered" : true,
+      "sources" : [ "r4/MedicationRequest.priority" ],
+      "facts" : [ "routine", "urgent", "asap", "stat" ],
+      "why" : "routine | urgent | asap | stat, required binding to request-priority."
+    },
+    "response" : {
+      "question" : "What priority codes can a MedicationRequest carry?",
+      "status" : "answered",
+      "coverage" : 0.624,
+      "threshold" : 0.0,
+      "sources" : [ {
+        "id" : "r4/MedicationRequest.priority",
+        "kind" : "r4-element",
+        "title" : "FHIR R4 MedicationRequest: MedicationRequest.priority",
+        "url" : "https://hl7.org/fhir/R4/medicationrequest-definitions.html#MedicationRequest.priority",
+        "score" : 17.931,
+        "coverage" : 0.624,
+        "text" : "FHIR R4 (4.0.1) core MedicationRequest element MedicationRequest.priority.\nCardinality: 0..1\nType: code\nIn summary view: true\nShort: routine | urgent | asap | stat\nDefinition: Indicates how quickly the Medication Request should be addressed with respect to other requests.\nBinding: required to value set http://hl7.org/fhir/ValueSet/request-priority|4.0.1\nBinding description: Identifies the level of importance to be assigned to actioning the request."
+      }, {
+        "id" : "r4/MedicationRequest.reasonCode",
+        "kind" : "r4-element",
+        "title" : "FHIR R4 MedicationRequest: MedicationRequest.reasonCode",
+        "url" : "https://hl7.org/fhir/R4/medicationrequest-definitions.html#MedicationRequest.reasonCode",
+        "score" : 9.595,
+        "coverage" : 0.311,
+        "text" : "FHIR R4 (4.0.1) core MedicationRequest element MedicationRequest.reasonCode.\nCardinality: 0..*\nType: CodeableConcept\nShort: Reason or indication for ordering or not ordering the medication\nDefinition: The reason or the indication for ordering or not ordering the medication.\nComment: This could be a diagnosis code. If a full condition record exists or additional detail is needed, use reasonReference.\nBinding: example to value set http://hl7.org/fhir/ValueSet/condition-code\nBinding description: A coded concept indicating why the medication was ordered."
+      }, {
+        "id" : "r4/MedicationRequest.reasonReference",
+        "kind" : "r4-element",
+        "title" : "FHIR R4 MedicationRequest: MedicationRequest.reasonReference",
+        "url" : "https://hl7.org/fhir/R4/medicationrequest-definitions.html#MedicationRequest.reasonReference",
+        "score" : 9.205,
+        "coverage" : 0.311,
+        "text" : "FHIR R4 (4.0.1) core MedicationRequest element MedicationRequest.reasonReference.\nCardinality: 0..*\nType: Reference(Condition (FHIR R4 core) | Observation (FHIR R4 core))\nShort: Condition or observation that supports why the prescription is being written\nDefinition: Condition or observation that supports why the medication was ordered.\nComment: This is a reference to a condition or observation that is the reason for the medication order.  If only a code exists, use reasonCode."
+      }, {
+        "id" : "r4/MedicationRequest.medication[x]",
+        "kind" : "r4-element",
+        "title" : "FHIR R4 MedicationRequest: MedicationRequest.medication[x]",
+        "url" : "https://hl7.org/fhir/R4/medicationrequest-definitions.html#MedicationRequest.medication[x]",
+        "score" : 9.126,
+        "coverage" : 0.311,
+        "text" : "FHIR R4 (4.0.1) core MedicationRequest element MedicationRequest.medication[x].\nCardinality: 1..1\nType: CodeableConcept, Reference(Medication (FHIR R4 core))\nIn summary view: true\nShort: Medication to be taken\nDefinition: Identifies the medication being requested. This is a link to a resource that represents the medication which may be the details of the medication or simply an attribute carrying a code that identifies the medication from a known list of medications.\nComment: If only a code is specified, then it needs to be a code for a specific product. If more information is required, then the use of the Medication resource is recommended.  For example, if you require form or lot number or if the medication is compounded or extemporaneously prepared, then you must reference the Medication resource.\nBinding: example to value set http://hl7.org/fhir/ValueSet/medication-codes\nBinding description: A coded concept identifying substance or product that can be ordered."
+      }, {
+        "id" : "r4/MedicationRequest.status",
+        "kind" : "r4-element",
+        "title" : "FHIR R4 MedicationRequest: MedicationRequest.status",
+        "url" : "https://hl7.org/fhir/R4/medicationrequest-definitions.html#MedicationRequest.status",
+        "score" : 8.851,
+        "coverage" : 0.311,
+        "text" : "FHIR R4 (4.0.1) core MedicationRequest element MedicationRequest.status.\nCardinality: 1..1\nType: code\nIs modifier: true (This element is labeled as a modifier because it is a status element that contains status entered-in-error which means that the resource should not be treated as valid)\nIn summary view: true\nShort: active | on-hold | cancelled | completed | entered-in-error | stopped | draft | unknown\nDefinition: A code specifying the current state of the order.  Generally, this will be active or completed state.\nComment: This element is labeled as a modifier because the status contains codes that mark the resource as not currently valid.\nBinding: required to value set http://hl7.org/fhir/ValueSet/medicationrequest-status|4.0.1\nBinding description: A coded concept specifying the state of the prescribing event. Describes the lifecycle of the prescription."
+      }, {
+        "id" : "r4/MedicationRequest.statusReason",
+        "kind" : "r4-element",
+        "title" : "FHIR R4 MedicationRequest: MedicationRequest.statusReason",
+        "url" : "https://hl7.org/fhir/R4/medicationrequest-definitions.html#MedicationRequest.statusReason",
+        "score" : 8.596,
+        "coverage" : 0.311,
+        "text" : "FHIR R4 (4.0.1) core MedicationRequest element MedicationRequest.statusReason.\nCardinality: 0..1\nType: CodeableConcept\nShort: Reason for current status\nDefinition: Captures the reason for the current state of the MedicationRequest.\nComment: This is generally only used for \"exception\" statuses such as \"suspended\" or \"cancelled\". The reason why the MedicationRequest was created at all is captured in reasonCode, not here.\nBinding: example to value set http://hl7.org/fhir/ValueSet/medicationrequest-status-reason\nBinding description: Identifies the reasons for a given status."
+      } ],
+      "answer" : "MedicationRequest.priority (0..1, code) is bound as required to the request-priority value set, with the codes routine, urgent, asap and stat. The passages include no CA Baseline change to this element, so the FHIR R4 definition applies.",
+      "citations" : [ {
+        "sourceId" : "r4/MedicationRequest.priority",
+        "quote" : "Short: routine | urgent | asap | stat",
+        "verified" : true,
+        "reason" : "quote found in the passage"
+      }, {
+        "sourceId" : "r4/MedicationRequest.priority",
+        "quote" : "Binding: required to value set http://hl7.org/fhir/ValueSet/request-priority|4.0.1",
+        "verified" : true,
+        "reason" : "quote found in the passage"
+      } ],
+      "model" : "claude-sonnet-5-5",
+      "latencyMs" : 3638
+    }
+  }, {
+    "question" : {
+      "id" : "h02",
+      "question" : "How do I write a request telling someone not to give a drug?",
+      "covered" : true,
+      "sources" : [ "r4/MedicationRequest.doNotPerform" ],
+      "facts" : [ "doNotPerform" ],
+      "why" : "doNotPerform true negates the request; it is a modifier."
+    },
+    "response" : {
+      "question" : "How do I write a request telling someone not to give a drug?",
+      "status" : "answered",
+      "coverage" : 0.193,
+      "threshold" : 0.0,
+      "sources" : [ {
+        "id" : "r4/MedicationRequest.substitution.allowed[x]",
+        "kind" : "r4-element",
+        "title" : "FHIR R4 MedicationRequest: MedicationRequest.substitution.allowed[x]",
+        "url" : "https://hl7.org/fhir/R4/medicationrequest-definitions.html#MedicationRequest.substitution.allowed[x]",
+        "score" : 7.546,
+        "coverage" : 0.193,
+        "text" : "FHIR R4 (4.0.1) core MedicationRequest element MedicationRequest.substitution.allowed[x].\nCardinality: 1..1\nType: boolean, CodeableConcept\nShort: Whether substitution is allowed or not\nDefinition: True if the prescriber allows a different drug to be dispensed from what was prescribed.\nComment: This element is labeled as a modifier because whether substitution is allow or not, it cannot be ignored.\nBinding: example to value set http://terminology.hl7.org/ValueSet/v3-ActSubstanceAdminSubstitutionCode\nBinding description: Identifies the type of substitution allowed."
+      }, {
+        "id" : "r4/MedicationRequest.detectedIssue",
+        "kind" : "r4-element",
+        "title" : "FHIR R4 MedicationRequest: MedicationRequest.detectedIssue",
+        "url" : "https://hl7.org/fhir/R4/medicationrequest-definitions.html#MedicationRequest.detectedIssue",
+        "score" : 7.172,
+        "coverage" : 0.155,
+        "text" : "FHIR R4 (4.0.1) core MedicationRequest element MedicationRequest.detectedIssue.\nCardinality: 0..*\nType: Reference(DetectedIssue (FHIR R4 core))\nShort: Clinical Issue with action\nDefinition: Indicates an actual or potential clinical issue with or between one or more active or proposed clinical actions for a patient; e.g. Drug-drug interaction, duplicate therapy, dosage alert etc.\nComment: This element can include a detected issue that has been identified either by a decision support system or by a clinician and may include information on the steps that were taken to address the issue."
+      }, {
+        "id" : "ca/medication/Medication.code.coding.extension:isRepresentative",
+        "kind" : "ca-element",
+        "title" : "CA Baseline Medication: Medication.code.coding.extension:isRepresentative",
+        "url" : "https://github.com/HL7-Canada/ca-baseline/blob/c3c630dc1c94e5c0d002cd123d2e4afabb101ae6/input/resources/structuredefinition-profile-medication.json",
+        "score" : 6.104,
+        "coverage" : 0.155,
+        "text" : "CA Baseline profile-medication (version 1.0.2) constrains Medication.code.coding.extension:isRepresentative.\nCardinality: 0..1\nSlice name: isRepresentative\nType: Extension\nShort: Socialized Optional Extension: Code is Representative\nDefinition: If set to true, indicates that the medication code sent was chosen as a representative code of a drug picked at a more general level. I.e. The user didn't actually choose this specific code. The intended constraints around what drug should be supplied are conveyed by the request's substitution rules."
+      }, {
+        "id" : "r4/Medication.status",
+        "kind" : "r4-element",
+        "title" : "FHIR R4 Medication: Medication.status",
+        "url" : "https://hl7.org/fhir/R4/medication-definitions.html#Medication.status",
+        "score" : 5.973,
+        "coverage" : 0.143,
+        "text" : "FHIR R4 (4.0.1) core Medication element Medication.status.\nCardinality: 0..1\nType: code\nIs modifier: true (This element changes the interpretation of all descriptive attributes.)\nIn summary view: true\nShort: active | inactive | entered-in-error\nDefinition: A code to indicate if the medication is in active use.\nComment: This status is intended to identify if the medication in a local system is in active use within a drug database or inventory.  For example, a pharmacy system may create a new drug file record for a compounded product \"ABC Hospital Special Cream\" with an active status.  At some point in the future, it may be determined that the drug record was created with an error and the status is changed to \"entered in error\".   This status is not intended to specify if a medication is part of a particular formulary.  It is possible that the drug record may be referenced by multiple formularies or catalogues and each of those entries would have a separate status.\nBinding: required to value set http://hl7.org/fhir/ValueSet/medication-status|4.0.1\nBinding description: A coded concept defining if the medication is in active use."
+      }, {
+        "id" : "r4/MedicationRequest.doNotPerform",
+        "kind" : "r4-element",
+        "title" : "FHIR R4 MedicationRequest: MedicationRequest.doNotPerform",
+        "url" : "https://hl7.org/fhir/R4/medicationrequest-definitions.html#MedicationRequest.doNotPerform",
+        "score" : 5.45,
+        "coverage" : 0.087,
+        "text" : "FHIR R4 (4.0.1) core MedicationRequest element MedicationRequest.doNotPerform.\nCardinality: 0..1\nType: boolean\nIs modifier: true (This element is labeled as a modifier because this element negates the request to occur (ie, this is a request for the medication not to be ordered or prescribed, etc))\nIn summary view: true\nShort: True if request is prohibiting action\nDefinition: If true indicates that the provider is asking for the medication request not to occur.\nComment: If do not perform is not specified, the request is a positive request e.g. \"do perform\"."
+      }, {
+        "id" : "r4/MedicationDispense.substitution.wasSubstituted",
+        "kind" : "r4-element",
+        "title" : "FHIR R4 MedicationDispense: MedicationDispense.substitution.wasSubstituted",
+        "url" : "https://hl7.org/fhir/R4/medicationdispense-definitions.html#MedicationDispense.substitution.wasSubstituted",
+        "score" : 5.101,
+        "coverage" : 0.143,
+        "text" : "FHIR R4 (4.0.1) core MedicationDispense element MedicationDispense.substitution.wasSubstituted.\nCardinality: 1..1\nType: boolean\nShort: Whether a substitution was or was not performed on the dispense\nDefinition: True if the dispenser dispensed a different drug or product from what was prescribed."
+      } ],
+      "answer" : "Use MedicationRequest.doNotPerform and set it to true. It is a boolean (0..1) that indicates the provider is asking for the medication request not to occur. If it is omitted, the request is treated as a positive \"do perform\" request. It is a modifier element because it negates the request.",
+      "citations" : [ {
+        "sourceId" : "r4/MedicationRequest.doNotPerform",
+        "quote" : "If true indicates that the provider is asking for the medication request not to occur.",
+        "verified" : true,
+        "reason" : "quote found in the passage"
+      }, {
+        "sourceId" : "r4/MedicationRequest.doNotPerform",
+        "quote" : "If do not perform is not specified, the request is a positive request e.g. \"do perform\".",
+        "verified" : true,
+        "reason" : "quote found in the passage"
+      }, {
+        "sourceId" : "r4/MedicationRequest.doNotPerform",
+        "quote" : "this is a request for the medication not to be ordered or prescribed, etc",
+        "verified" : true,
+        "reason" : "quote found in the passage"
+      } ],
+      "model" : "claude-sonnet-5-5",
+      "latencyMs" : 3087
+    }
+  }, {
+    "question" : {
+      "id" : "h03",
+      "question" : "Who can MedicationDispense.receiver point to under CA Baseline?",
+      "covered" : true,
+      "sources" : [ "ca/medicationdispense/MedicationDispense.receiver" ],
+      "facts" : [ "profile-patient", "profile-practitioner" ],
+      "why" : "Reference(profile-patient | profile-practitioner)."
+    },
+    "response" : {
+      "question" : "Who can MedicationDispense.receiver point to under CA Baseline?",
+      "status" : "answered",
+      "coverage" : 0.593,
+      "threshold" : 0.0,
+      "sources" : [ {
+        "id" : "ca/medicationdispense/MedicationDispense.receiver",
+        "kind" : "ca-element",
+        "title" : "CA Baseline MedicationDispense: MedicationDispense.receiver",
+        "url" : "https://github.com/HL7-Canada/ca-baseline/blob/c3c630dc1c94e5c0d002cd123d2e4afabb101ae6/input/resources/structuredefinition-profile-medicationdispense.json",
+        "score" : 19.673,
+        "coverage" : 0.593,
+        "text" : "CA Baseline profile-medicationdispense (version 1.0.2) constrains MedicationDispense.receiver.\nType: Reference(profile-patient | profile-practitioner)"
+      }, {
+        "id" : "r4/MedicationDispense.receiver",
+        "kind" : "r4-element",
+        "title" : "FHIR R4 MedicationDispense: MedicationDispense.receiver",
+        "url" : "https://hl7.org/fhir/R4/medicationdispense-definitions.html#MedicationDispense.receiver",
+        "score" : 15.97,
+        "coverage" : 0.505,
+        "text" : "FHIR R4 (4.0.1) core MedicationDispense element MedicationDispense.receiver.\nCardinality: 0..*\nType: Reference(Patient (FHIR R4 core) | Practitioner (FHIR R4 core))\nShort: Who collected the medication\nDefinition: Identifies the person who picked up the medication.  This will usually be a patient or their caregiver, but some cases exist where it can be a healthcare professional."
+      }, {
+        "id" : "ca/medicationdispense/MedicationDispense.destination",
+        "kind" : "ca-element",
+        "title" : "CA Baseline MedicationDispense: MedicationDispense.destination",
+        "url" : "https://github.com/HL7-Canada/ca-baseline/blob/c3c630dc1c94e5c0d002cd123d2e4afabb101ae6/input/resources/structuredefinition-profile-medicationdispense.json",
+        "score" : 11.009,
+        "coverage" : 0.32,
+        "text" : "CA Baseline profile-medicationdispense (version 1.0.2) constrains MedicationDispense.destination.\nType: Reference(profile-location)"
+      }, {
+        "id" : "ca/medicationdispense/MedicationDispense.location",
+        "kind" : "ca-element",
+        "title" : "CA Baseline MedicationDispense: MedicationDispense.location",
+        "url" : "https://github.com/HL7-Canada/ca-baseline/blob/c3c630dc1c94e5c0d002cd123d2e4afabb101ae6/input/resources/structuredefinition-profile-medicationdispense.json",
+        "score" : 11.009,
+        "coverage" : 0.32,
+        "text" : "CA Baseline profile-medicationdispense (version 1.0.2) constrains MedicationDispense.location.\nType: Reference(profile-location)"
+      }, {
+        "id" : "ca/medicationdispense/MedicationDispense",
+        "kind" : "ca-element",
+        "title" : "CA Baseline MedicationDispense: MedicationDispense",
+        "url" : "https://github.com/HL7-Canada/ca-baseline/blob/c3c630dc1c94e5c0d002cd123d2e4afabb101ae6/input/resources/structuredefinition-profile-medicationdispense.json",
+        "score" : 11.006,
+        "coverage" : 0.32,
+        "text" : "CA Baseline profile-medicationdispense (version 1.0.2) constrains MedicationDispense.\nProfile description: Proposed constraints and extensions on the MedicationDispense resource.  Generated as a first step toward creating a set of Canadian Baseline FHIR profiles.\nShort: MedicationDispense Profile\nDefinition: The Canadian Baseline MedicationDispense Profile is based upon the core FHIR MedicationDispense Resource"
+      }, {
+        "id" : "ca/medicationdispense/MedicationDispense.extension",
+        "kind" : "ca-element",
+        "title" : "CA Baseline MedicationDispense: MedicationDispense.extension",
+        "url" : "https://github.com/HL7-Canada/ca-baseline/blob/c3c630dc1c94e5c0d002cd123d2e4afabb101ae6/input/resources/structuredefinition-profile-medicationdispense.json",
+        "score" : 10.983,
+        "coverage" : 0.32,
+        "text" : "CA Baseline profile-medicationdispense (version 1.0.2) constrains MedicationDispense.extension.\nSliced by: value on url (rules: open)"
+      } ],
+      "answer" : "Under CA Baseline, MedicationDispense.receiver is a Reference to profile-patient or profile-practitioner. It keeps the R4 meaning (0..*): the person who picked up the medication, usually a patient or caregiver, occasionally a healthcare professional.",
+      "citations" : [ {
+        "sourceId" : "ca/medicationdispense/MedicationDispense.receiver",
+        "quote" : "Type: Reference(profile-patient | profile-practitioner)",
+        "verified" : true,
+        "reason" : "quote found in the passage"
+      }, {
+        "sourceId" : "r4/MedicationDispense.receiver",
+        "quote" : "Identifies the person who picked up the medication.",
+        "verified" : true,
+        "reason" : "quote found in the passage"
+      }, {
+        "sourceId" : "r4/MedicationDispense.receiver",
+        "quote" : "Cardinality: 0..*",
+        "verified" : true,
+        "reason" : "quote found in the passage"
+      } ],
+      "model" : "claude-sonnet-5-5",
+      "latencyMs" : 2604
+    }
+  }, {
+    "question" : {
+      "id" : "h04",
+      "question" : "Is there an extension that holds the full text of the dosage instructions on a dispense?",
+      "covered" : true,
+      "sources" : [ "ca/medicationdispense/MedicationDispense.extension:renderedDosageInstruction" ],
+      "facts" : [ "renderedDosageInstruction" ],
+      "why" : "The PrescribeIT renderedDosageInstruction extension."
+    },
+    "response" : {
+      "question" : "Is there an extension that holds the full text of the dosage instructions on a dispense?",
+      "status" : "answered",
+      "coverage" : 0.634,
+      "threshold" : 0.0,
+      "sources" : [ {
+        "id" : "ca/medicationdispense/MedicationDispense.extension:renderedDosageInstruction",
+        "kind" : "ca-element",
+        "title" : "CA Baseline MedicationDispense: MedicationDispense.extension:renderedDosageInstruction",
+        "url" : "https://github.com/HL7-Canada/ca-baseline/blob/c3c630dc1c94e5c0d002cd123d2e4afabb101ae6/input/resources/structuredefinition-profile-medicationdispense.json",
+        "score" : 21.92,
+        "coverage" : 0.634,
+        "text" : "CA Baseline profile-medicationdispense (version 1.0.2) constrains MedicationDispense.extension:renderedDosageInstruction.\nCardinality: 0..1\nSlice name: renderedDosageInstruction\nType: Extension\nShort: Socialized Optional Extension: PrescribeIT renderedDosageInstruction\nDefinition: Provides a complete text rendering of dosageInstruction lines for an order or dispense (separate from the rendering of the overall resource instance)"
+      }, {
+        "id" : "ca/medicationdispense/MedicationDispense.dosageInstruction.extension:instructionRelationship",
+        "kind" : "ca-element",
+        "title" : "CA Baseline MedicationDispense: MedicationDispense.dosageInstruction.extension:instructionRelationship",
+        "url" : "https://github.com/HL7-Canada/ca-baseline/blob/c3c630dc1c94e5c0d002cd123d2e4afabb101ae6/input/resources/structuredefinition-profile-medicationdispense.json",
+        "score" : 18.795,
+        "coverage" : 0.468,
+        "text" : "CA Baseline profile-medicationdispense (version 1.0.2) constrains MedicationDispense.dosageInstruction.extension:instructionRelationship.\nCardinality: 0..1\nSlice name: instructionRelationship\nType: Extension\nShort: Socialized Optional Extension: PrescribeIT dosageInstruction Relationship\nDefinition: Indicates how the timing of this dosage instruction relates to the preceding dosage instruction. Specifically, is it concurrent (AND) or sequential (THEN)."
+      }, {
+        "id" : "ca/medicationdispense/MedicationDispense.dosageInstruction.extension",
+        "kind" : "ca-element",
+        "title" : "CA Baseline MedicationDispense: MedicationDispense.dosageInstruction.extension",
+        "url" : "https://github.com/HL7-Canada/ca-baseline/blob/c3c630dc1c94e5c0d002cd123d2e4afabb101ae6/input/resources/structuredefinition-profile-medicationdispense.json",
+        "score" : 17.848,
+        "coverage" : 0.468,
+        "text" : "CA Baseline profile-medicationdispense (version 1.0.2) constrains MedicationDispense.dosageInstruction.extension.\nSliced by: value on url (rules: open)"
+      }, {
+        "id" : "r4/MedicationAdministration.dosage.text",
+        "kind" : "r4-element",
+        "title" : "FHIR R4 MedicationAdministration: MedicationAdministration.dosage.text",
+        "url" : "https://hl7.org/fhir/R4/medicationadministration-definitions.html#MedicationAdministration.dosage.text",
+        "score" : 17.31,
+        "coverage" : 0.463,
+        "text" : "FHIR R4 (4.0.1) core MedicationAdministration element MedicationAdministration.dosage.text.\nCardinality: 0..1\nType: string\nShort: Free text dosage instructions e.g. SIG\nDefinition: Free text dosage can be used for cases where the dosage administered is too complex to code. When coded dosage is present, the free text dosage may still be present for display to humans.\r\rThe dosage instructions should reflect the dosage of the medication that was administered."
+      }, {
+        "id" : "r4/MedicationDispense.dosageInstruction",
+        "kind" : "r4-element",
+        "title" : "FHIR R4 MedicationDispense: MedicationDispense.dosageInstruction",
+        "url" : "https://hl7.org/fhir/R4/medicationdispense-definitions.html#MedicationDispense.dosageInstruction",
+        "score" : 14.504,
+        "coverage" : 0.377,
+        "text" : "FHIR R4 (4.0.1) core MedicationDispense element MedicationDispense.dosageInstruction.\nCardinality: 0..*\nType: Dosage\nShort: How the medication is to be used by the patient or administered by the caregiver\nDefinition: Indicates how the medication is to be used by the patient.\nComment: When the dose or rate is intended to change over the entire administration period (e.g. Tapering dose prescriptions), multiple instances of dosage instructions will need to be supplied to convey the different doses/rates.\rThe pharmacist reviews the medication order prior to dispense and updates the dosageInstruction based on the actual product being dispensed."
+      }, {
+        "id" : "r4/MedicationRequest.dosageInstruction",
+        "kind" : "r4-element",
+        "title" : "FHIR R4 MedicationRequest: MedicationRequest.dosageInstruction",
+        "url" : "https://hl7.org/fhir/R4/medicationrequest-definitions.html#MedicationRequest.dosageInstruction",
+        "score" : 9.826,
+        "coverage" : 0.298,
+        "text" : "FHIR R4 (4.0.1) core MedicationRequest element MedicationRequest.dosageInstruction.\nCardinality: 0..*\nType: Dosage\nShort: How the medication should be taken\nDefinition: Indicates how the medication is to be used by the patient.\nComment: There are examples where a medication request may include the option of an oral dose or an Intravenous or Intramuscular dose.  For example, \"Ondansetron 8mg orally or IV twice a day as needed for nausea\" or \"Compazine® (prochlorperazine) 5-10mg PO or 25mg PR bid prn nausea or vomiting\".  In these cases, two medication requests would be created that could be grouped together.  The decision on which dose and route of administration to use is based on the patient's condition at the time the dose is needed."
+      } ],
+      "answer" : "Yes. The CA Baseline MedicationDispense profile defines an optional extension, MedicationDispense.extension:renderedDosageInstruction (0..1, PrescribeIT renderedDosageInstruction). It gives a complete text rendering of the dosageInstruction lines, separate from the rendering of the whole resource.",
+      "citations" : [ {
+        "sourceId" : "ca/medicationdispense/MedicationDispense.extension:renderedDosageInstruction",
+        "quote" : "Provides a complete text rendering of dosageInstruction lines for an order or dispense",
+        "verified" : true,
+        "reason" : "quote found in the passage"
+      }, {
+        "sourceId" : "ca/medicationdispense/MedicationDispense.extension:renderedDosageInstruction",
+        "quote" : "Socialized Optional Extension: PrescribeIT renderedDosageInstruction",
+        "verified" : true,
+        "reason" : "quote found in the passage"
+      } ],
+      "model" : "claude-sonnet-5-5",
+      "latencyMs" : 2945
+    }
+  }, {
+    "question" : {
+      "id" : "h05",
+      "question" : "What does the isRepresentative flag on a medication code mean?",
+      "covered" : true,
+      "sources" : [ "ca/medication/Medication.code.coding.extension:isRepresentative" ],
+      "facts" : [ "representative" ],
+      "why" : "The code was chosen as a representative of a drug picked at a more general level."
+    },
+    "response" : {
+      "question" : "What does the isRepresentative flag on a medication code mean?",
+      "status" : "answered",
+      "coverage" : 0.625,
+      "threshold" : 0.0,
+      "sources" : [ {
+        "id" : "ca/medication/Medication.code.coding.extension:isRepresentative",
+        "kind" : "ca-element",
+        "title" : "CA Baseline Medication: Medication.code.coding.extension:isRepresentative",
+        "url" : "https://github.com/HL7-Canada/ca-baseline/blob/c3c630dc1c94e5c0d002cd123d2e4afabb101ae6/input/resources/structuredefinition-profile-medication.json",
+        "score" : 20.138,
+        "coverage" : 0.625,
+        "text" : "CA Baseline profile-medication (version 1.0.2) constrains Medication.code.coding.extension:isRepresentative.\nCardinality: 0..1\nSlice name: isRepresentative\nType: Extension\nShort: Socialized Optional Extension: Code is Representative\nDefinition: If set to true, indicates that the medication code sent was chosen as a representative code of a drug picked at a more general level. I.e. The user didn't actually choose this specific code. The intended constraints around what drug should be supplied are conveyed by the request's substitution rules."
+      }, {
+        "id" : "r4/MedicationStatement.status",
+        "kind" : "r4-element",
+        "title" : "FHIR R4 MedicationStatement: MedicationStatement.status",
+        "url" : "https://hl7.org/fhir/R4/medicationstatement-definitions.html#MedicationStatement.status",
+        "score" : 8.788,
+        "coverage" : 0.552,
+        "text" : "FHIR R4 (4.0.1) core MedicationStatement element MedicationStatement.status.\nCardinality: 1..1\nType: code\nIs modifier: true (This element is labelled as a modifier because it is a status element that contains status entered-in-error which means that the resource should not be treated as valid)\nIn summary view: true\nShort: active | completed | entered-in-error | intended | stopped | on-hold | unknown | not-taken\nDefinition: A code representing the patient or other source's judgment about the state of the medication used that this statement is about.  Generally, this will be active or completed.\nComment: MedicationStatement is a statement at a point in time.  The status is only representative at the point when it was asserted.  The value set for MedicationStatement.status contains codes that assert the status of the use of the medication by the patient (for example, stopped or on hold) as well as codes that assert the status of the medication statement itself (for example, entered in error).\r\rThis element is labeled as a modifier because the status contains codes that mark the resource as not currently valid.\nBinding: required to value set http://hl7.org/fhir/ValueSet/medication-statement-status|4.0.1\nBinding description: A coded concept indicating the current status of a MedicationStatement."
+      }, {
+        "id" : "ca-page/profile-medication-intro#1",
+        "kind" : "ca-page",
+        "title" : "CA Baseline page profile-medication-intro: profile-medication-intro",
+        "url" : "https://github.com/HL7-Canada/ca-baseline/blob/c3c630dc1c94e5c0d002cd123d2e4afabb101ae6/input/pagecontent/StructureDefinition-profile-medication-intro.md",
+        "score" : 7.318,
+        "coverage" : 0.54,
+        "text" : "This profile was generated from HL7 StructureDefinition on 2019-03-28 and constrained during a review of US Core against Canadian sources.  RxNorm is not used in Canada and the list of medicinal products available differs from the US, therefore PrescribeIT Medication Profile was used as a basis for this profile - with some significant differences due to structural differences between versions of FHIR.\n\nKey differences from USCoreR4 Medication:\n- RxNorm is not used in Canada, replaced with a Canadian list of MedicationForm\n\nKey differences from PrescribeIT Medication Profile:\n- Medication.id left with FHIR defaults\n- Medication.product element has been deleted from FHIR, used Medication.form, Medication.ingredient, Medication.amount instead of equiv. elements in Medication.product\n\n**Note:**\n- medicationStrength, isRepresentative, and isActive extensions socialized in this profile and come from the PrescribeIT 2.0 specification\n- Medication.ingredient.item[x] is currently restricted in a manner consistent with the PrescribeIT Medication profile.  **<< Question for Implementors: Is this preferable to providing references to other Medication (and potentially Substance) resources?**\n- ON DHDR and HL7 v3 AdministerableMedicine appear to approach similar things differently than below."
+      }, {
+        "id" : "r4/MedicationAdministration.dosage.method",
+        "kind" : "r4-element",
+        "title" : "FHIR R4 MedicationAdministration: MedicationAdministration.dosage.method",
+        "url" : "https://hl7.org/fhir/R4/medicationadministration-definitions.html#MedicationAdministration.dosage.method",
+        "score" : 6.264,
+        "coverage" : 0.314,
+        "text" : "FHIR R4 (4.0.1) core MedicationAdministration element MedicationAdministration.dosage.method.\nCardinality: 0..1\nType: CodeableConcept\nShort: How drug was administered\nDefinition: A coded value indicating the method by which the medication is intended to be or was introduced into or on the body.  This attribute will most often NOT be populated.  It is most commonly used for injections.  For example, Slow Push, Deep IV.\nComment: One of the reasons this attribute is not used often, is that the method is often pre-coordinated with the route and/or form of administration.  This means the codes used in route or form may pre-coordinate the method in the route code or the form code.  The implementation decision about what coding system to use for route or form code will determine how frequently the method code will be populated e.g. if route or form code pre-coordinate method code, then this attribute will not be populated often; if there is no pre-coordination then method code may  be used frequently.\nBinding: example to value set http://hl7.org/fhir/ValueSet/administration-method-codes\nBinding description: A coded concept describing the technique by which the medicine is administered."
+      }, {
+        "id" : "r4/MedicationDispense.status",
+        "kind" : "r4-element",
+        "title" : "FHIR R4 MedicationDispense: MedicationDispense.status",
+        "url" : "https://hl7.org/fhir/R4/medicationdispense-definitions.html#MedicationDispense.status",
+        "score" : 6.165,
+        "coverage" : 0.314,
+        "text" : "FHIR R4 (4.0.1) core MedicationDispense element MedicationDispense.status.\nCardinality: 1..1\nType: code\nIs modifier: true (This element is labelled as a modifier because it is a status element that contains status entered-in-error which means that the resource should not be treated as valid)\nIn summary view: true\nShort: preparation | in-progress | cancelled | on-hold | completed | entered-in-error | stopped | declined | unknown\nDefinition: A code specifying the state of the set of dispense events.\nComment: This element is labeled as a modifier because the status contains codes that mark the resource as not currently valid.\nBinding: required to value set http://hl7.org/fhir/ValueSet/medicationdispense-status|4.0.1\nBinding description: A coded concept specifying the state of the dispense event."
+      }, {
+        "id" : "r4/MedicationRequest.status",
+        "kind" : "r4-element",
+        "title" : "FHIR R4 MedicationRequest: MedicationRequest.status",
+        "url" : "https://hl7.org/fhir/R4/medicationrequest-definitions.html#MedicationRequest.status",
+        "score" : 6.061,
+        "coverage" : 0.314,
+        "text" : "FHIR R4 (4.0.1) core MedicationRequest element MedicationRequest.status.\nCardinality: 1..1\nType: code\nIs modifier: true (This element is labeled as a modifier because it is a status element that contains status entered-in-error which means that the resource should not be treated as valid)\nIn summary view: true\nShort: active | on-hold | cancelled | completed | entered-in-error | stopped | draft | unknown\nDefinition: A code specifying the current state of the order.  Generally, this will be active or completed state.\nComment: This element is labeled as a modifier because the status contains codes that mark the resource as not currently valid.\nBinding: required to value set http://hl7.org/fhir/ValueSet/medicationrequest-status|4.0.1\nBinding description: A coded concept specifying the state of the prescribing event. Describes the lifecycle of the prescription."
+      } ],
+      "answer" : "In the CA Baseline Medication profile, isRepresentative is an optional (0..1) extension on Medication.code.coding. If true, the code sent was picked as a representative of a drug chosen at a more general level, so the user did not actually choose that specific code. The request's substitution rules convey what drug should actually be supplied.",
+      "citations" : [ {
+        "sourceId" : "ca/medication/Medication.code.coding.extension:isRepresentative",
+        "quote" : "indicates that the medication code sent was chosen as a representative code of a drug picked at a more general level",
+        "verified" : true,
+        "reason" : "quote found in the passage"
+      }, {
+        "sourceId" : "ca/medication/Medication.code.coding.extension:isRepresentative",
+        "quote" : "The intended constraints around what drug should be supplied are conveyed by the request's substitution rules.",
+        "verified" : true,
+        "reason" : "quote found in the passage"
+      }, {
+        "sourceId" : "ca/medication/Medication.code.coding.extension:isRepresentative",
+        "quote" : "Cardinality: 0..1",
+        "verified" : true,
+        "reason" : "quote found in the passage"
+      } ],
+      "model" : "claude-sonnet-5-5",
+      "latencyMs" : 2881
+    }
+  }, {
+    "question" : {
+      "id" : "h06",
+      "question" : "Which profiles can MedicationStatement.informationSource reference in CA Baseline?",
+      "covered" : true,
+      "sources" : [ "ca/medicationstatement/MedicationStatement.informationSource" ],
+      "facts" : [ "profile-patient", "profile-practitioner" ],
+      "why" : "Patient, Practitioner, PractitionerRole, RelatedPerson, Organization."
+    },
+    "response" : {
+      "question" : "Which profiles can MedicationStatement.informationSource reference in CA Baseline?",
+      "status" : "answered",
+      "coverage" : 1.0,
+      "threshold" : 0.0,
+      "sources" : [ {
+        "id" : "ca/medicationstatement/MedicationStatement.informationSource",
+        "kind" : "ca-element",
+        "title" : "CA Baseline MedicationStatement: MedicationStatement.informationSource",
+        "url" : "https://github.com/HL7-Canada/ca-baseline/blob/c3c630dc1c94e5c0d002cd123d2e4afabb101ae6/input/resources/structuredefinition-profile-medicationstatement.json",
+        "score" : 33.791,
+        "coverage" : 1.0,
+        "text" : "CA Baseline profile-medicationstatement (version 1.0.2) constrains MedicationStatement.informationSource.\nType: Reference(profile-patient | profile-practitioner | profile-practitionerrole | RelatedPerson (FHIR R4 core) | profile-organization)"
+      }, {
+        "id" : "r4/MedicationStatement.informationSource",
+        "kind" : "r4-element",
+        "title" : "FHIR R4 MedicationStatement: MedicationStatement.informationSource",
+        "url" : "https://hl7.org/fhir/R4/medicationstatement-definitions.html#MedicationStatement.informationSource",
+        "score" : 27.301,
+        "coverage" : 0.876,
+        "text" : "FHIR R4 (4.0.1) core MedicationStatement element MedicationStatement.informationSource.\nCardinality: 0..1\nType: Reference(Patient (FHIR R4 core) | Practitioner (FHIR R4 core) | PractitionerRole (FHIR R4 core) | RelatedPerson (FHIR R4 core) | Organization (FHIR R4 core))\nShort: Person or organization that provided the information about the taking of this medication\nDefinition: The person or organization that provided the information about the taking of this medication. Note: Use derivedFrom when a MedicationStatement is derived from other resources, e.g. Claim or MedicationRequest."
+      }, {
+        "id" : "ca-page/profile-medicationstatement-intro#1",
+        "kind" : "ca-page",
+        "title" : "CA Baseline page profile-medicationstatement-intro: profile-medicationstatement-intro",
+        "url" : "https://github.com/HL7-Canada/ca-baseline/blob/c3c630dc1c94e5c0d002cd123d2e4afabb101ae6/input/pagecontent/StructureDefinition-profile-medicationstatement-intro.md",
+        "score" : 18.793,
+        "coverage" : 0.635,
+        "text" : "This profile was generated from HL7 StructureDefinition on 2019-03-28 and constrained during a review of US Core against Canadian sources.\n\nKey differences from USCoreR4 MedicationStatement:\n- MedicationStatement.medication updated:\n- CodeableConcept binding to ValueSet-prescriptionmedicinalproduct\n- Reference to profile-medication\n- MedicationStatement.subject reference updated to profile-patient"
+      }, {
+        "id" : "ca/medicationstatement/MedicationStatement.reasonReference",
+        "kind" : "ca-element",
+        "title" : "CA Baseline MedicationStatement: MedicationStatement.reasonReference",
+        "url" : "https://github.com/HL7-Canada/ca-baseline/blob/c3c630dc1c94e5c0d002cd123d2e4afabb101ae6/input/resources/structuredefinition-profile-medicationstatement.json",
+        "score" : 16.948,
+        "coverage" : 0.462,
+        "text" : "CA Baseline profile-medicationstatement (version 1.0.2) constrains MedicationStatement.reasonReference.\nType: Reference(profile-condition | profile-observation | profile-diagnosticreport | profile-diagnosticreportnote)"
+      }, {
+        "id" : "r4/MedicationStatement.dateAsserted",
+        "kind" : "r4-element",
+        "title" : "FHIR R4 MedicationStatement: MedicationStatement.dateAsserted",
+        "url" : "https://hl7.org/fhir/R4/medicationstatement-definitions.html#MedicationStatement.dateAsserted",
+        "score" : 16.889,
+        "coverage" : 0.568,
+        "text" : "FHIR R4 (4.0.1) core MedicationStatement element MedicationStatement.dateAsserted.\nCardinality: 0..1\nType: dateTime\nIn summary view: true\nShort: When the statement was asserted?\nDefinition: The date when the medication statement was asserted by the information source."
+      }, {
+        "id" : "ca/medicationstatement/MedicationStatement.subject",
+        "kind" : "ca-element",
+        "title" : "CA Baseline MedicationStatement: MedicationStatement.subject",
+        "url" : "https://github.com/HL7-Canada/ca-baseline/blob/c3c630dc1c94e5c0d002cd123d2e4afabb101ae6/input/resources/structuredefinition-profile-medicationstatement.json",
+        "score" : 16.473,
+        "coverage" : 0.462,
+        "text" : "CA Baseline profile-medicationstatement (version 1.0.2) constrains MedicationStatement.subject.\nType: Reference(profile-patient)"
+      } ],
+      "answer" : "In CA Baseline, MedicationStatement.informationSource can reference profile-patient, profile-practitioner, profile-practitionerrole, RelatedPerson (the FHIR R4 core resource, not a CA profile), or profile-organization. Cardinality stays 0..1 as in FHIR R4.",
+      "citations" : [ {
+        "sourceId" : "ca/medicationstatement/MedicationStatement.informationSource",
+        "quote" : "Reference(profile-patient | profile-practitioner | profile-practitionerrole | RelatedPerson (FHIR R4 core) | profile-organization)",
+        "verified" : true,
+        "reason" : "quote found in the passage"
+      }, {
+        "sourceId" : "r4/MedicationStatement.informationSource",
+        "quote" : "Cardinality: 0..1",
+        "verified" : true,
+        "reason" : "quote found in the passage"
+      } ],
+      "model" : "claude-sonnet-5-5",
+      "latencyMs" : 2986
+    }
+  }, {
+    "question" : {
+      "id" : "h07",
+      "question" : "If a dispense has a substitution block, is wasSubstituted mandatory?",
+      "covered" : true,
+      "sources" : [ "r4/MedicationDispense.substitution.wasSubstituted" ],
+      "facts" : [ "1..1" ],
+      "why" : "wasSubstituted is 1..1 inside substitution."
+    },
+    "response" : {
+      "question" : "If a dispense has a substitution block, is wasSubstituted mandatory?",
+      "status" : "answered",
+      "coverage" : 0.608,
+      "threshold" : 0.0,
+      "sources" : [ {
+        "id" : "r4/MedicationDispense.substitution.wasSubstituted",
+        "kind" : "r4-element",
+        "title" : "FHIR R4 MedicationDispense: MedicationDispense.substitution.wasSubstituted",
+        "url" : "https://hl7.org/fhir/R4/medicationdispense-definitions.html#MedicationDispense.substitution.wasSubstituted",
+        "score" : 26.174,
+        "coverage" : 0.608,
+        "text" : "FHIR R4 (4.0.1) core MedicationDispense element MedicationDispense.substitution.wasSubstituted.\nCardinality: 1..1\nType: boolean\nShort: Whether a substitution was or was not performed on the dispense\nDefinition: True if the dispenser dispensed a different drug or product from what was prescribed."
+      }, {
+        "id" : "r4/MedicationDispense.substitution",
+        "kind" : "r4-element",
+        "title" : "FHIR R4 MedicationDispense: MedicationDispense.substitution",
+        "url" : "https://hl7.org/fhir/R4/medicationdispense-definitions.html#MedicationDispense.substitution",
+        "score" : 14.906,
+        "coverage" : 0.404,
+        "text" : "FHIR R4 (4.0.1) core MedicationDispense element MedicationDispense.substitution.\nCardinality: 0..1\nType: BackboneElement\nShort: Whether a substitution was performed on the dispense\nDefinition: Indicates whether or not substitution was made as part of the dispense.  In some cases, substitution will be expected but does not happen, in other cases substitution is not expected but does happen.  This block explains what substitution did or did not happen and why.  If nothing is specified, substitution was not done."
+      }, {
+        "id" : "r4/MedicationDispense.substitution.reason",
+        "kind" : "r4-element",
+        "title" : "FHIR R4 MedicationDispense: MedicationDispense.substitution.reason",
+        "url" : "https://hl7.org/fhir/R4/medicationdispense-definitions.html#MedicationDispense.substitution.reason",
+        "score" : 14.162,
+        "coverage" : 0.391,
+        "text" : "FHIR R4 (4.0.1) core MedicationDispense element MedicationDispense.substitution.reason.\nCardinality: 0..*\nType: CodeableConcept\nShort: Why was substitution made\nDefinition: Indicates the reason for the substitution (or lack of substitution) from what was prescribed.\nBinding: example to value set http://terminology.hl7.org/ValueSet/v3-SubstanceAdminSubstitutionReason\nBinding description: A coded concept describing the reason that a different medication should (or should not) be substituted from what was prescribed."
+      }, {
+        "id" : "r4/MedicationRequest.substitution",
+        "kind" : "r4-element",
+        "title" : "FHIR R4 MedicationRequest: MedicationRequest.substitution",
+        "url" : "https://hl7.org/fhir/R4/medicationrequest-definitions.html#MedicationRequest.substitution",
+        "score" : 13.503,
+        "coverage" : 0.404,
+        "text" : "FHIR R4 (4.0.1) core MedicationRequest element MedicationRequest.substitution.\nCardinality: 0..1\nType: BackboneElement\nShort: Any restrictions on medication substitution\nDefinition: Indicates whether or not substitution can or should be part of the dispense. In some cases, substitution must happen, in other cases substitution must not happen. This block explains the prescriber's intent. If nothing is specified substitution may be done."
+      }, {
+        "id" : "r4/MedicationRequest.substitution.reason",
+        "kind" : "r4-element",
+        "title" : "FHIR R4 MedicationRequest: MedicationRequest.substitution.reason",
+        "url" : "https://hl7.org/fhir/R4/medicationrequest-definitions.html#MedicationRequest.substitution.reason",
+        "score" : 10.878,
+        "coverage" : 0.323,
+        "text" : "FHIR R4 (4.0.1) core MedicationRequest element MedicationRequest.substitution.reason.\nCardinality: 0..1\nType: CodeableConcept\nShort: Why should (not) substitution be made\nDefinition: Indicates the reason for the substitution, or why substitution must or must not be performed.\nBinding: example to value set http://terminology.hl7.org/ValueSet/v3-SubstanceAdminSubstitutionReason\nBinding description: A coded concept describing the reason that a different medication should (or should not) be substituted from what was prescribed."
+      }, {
+        "id" : "r4/MedicationDispense.substitution.responsibleParty",
+        "kind" : "r4-element",
+        "title" : "FHIR R4 MedicationDispense: MedicationDispense.substitution.responsibleParty",
+        "url" : "https://hl7.org/fhir/R4/medicationdispense-definitions.html#MedicationDispense.substitution.responsibleParty",
+        "score" : 9.608,
+        "coverage" : 0.208,
+        "text" : "FHIR R4 (4.0.1) core MedicationDispense element MedicationDispense.substitution.responsibleParty.\nCardinality: 0..*\nType: Reference(Practitioner (FHIR R4 core) | PractitionerRole (FHIR R4 core))\nShort: Who is responsible for the substitution\nDefinition: The person or organization that has primary responsibility for the substitution."
+      } ],
+      "answer" : "Yes. In FHIR R4, MedicationDispense.substitution.wasSubstituted has cardinality 1..1, so whenever the optional substitution block (0..1) is present, wasSubstituted must be included. It is a boolean that is true if a different drug or product was dispensed from what was prescribed.",
+      "citations" : [ {
+        "sourceId" : "r4/MedicationDispense.substitution.wasSubstituted",
+        "quote" : "Cardinality: 1..1",
+        "verified" : true,
+        "reason" : "quote found in the passage"
+      }, {
+        "sourceId" : "r4/MedicationDispense.substitution",
+        "quote" : "Cardinality: 0..1",
+        "verified" : true,
+        "reason" : "quote found in the passage"
+      }, {
+        "sourceId" : "r4/MedicationDispense.substitution.wasSubstituted",
+        "quote" : "True if the dispenser dispensed a different drug or product from what was prescribed.",
+        "verified" : true,
+        "reason" : "quote found in the passage"
+      } ],
+      "model" : "claude-sonnet-5-5",
+      "latencyMs" : 3301
+    }
+  }, {
+    "question" : {
+      "id" : "h08",
+      "question" : "How do I mark that a patient has no fixed address?",
+      "covered" : true,
+      "sources" : [ "ca-page/profile-patient-notes#12", "ca/patient/Patient.address.extension:noFixedAddress" ],
+      "facts" : [ "no fixed address" ],
+      "why" : "The No Fixed Address extension on Patient.address."
+    },
+    "response" : {
+      "question" : "How do I mark that a patient has no fixed address?",
+      "status" : "answered",
+      "coverage" : 0.741,
+      "threshold" : 0.0,
+      "sources" : [ {
+        "id" : "ca/patient/Patient.address.extension:noFixedAddress",
+        "kind" : "ca-element",
+        "title" : "CA Baseline Patient: Patient.address.extension:noFixedAddress",
+        "url" : "https://github.com/HL7-Canada/ca-baseline/blob/c3c630dc1c94e5c0d002cd123d2e4afabb101ae6/input/resources/structuredefinition-profile-patient.json",
+        "score" : 21.836,
+        "coverage" : 0.741,
+        "text" : "CA Baseline profile-patient (version 1.0.2) constrains Patient.address.extension:noFixedAddress.\nCardinality: 0..1\nSlice name: noFixedAddress\nType: Extension\nShort: No Fixed Address indicator\nDefinition: Flag indicating that there is an assertion that there is no fixed address"
+      }, {
+        "id" : "ca-page/profile-patient-notes#12",
+        "kind" : "ca-page",
+        "title" : "CA Baseline page profile-patient-notes: No Fixed Address",
+        "url" : "https://github.com/HL7-Canada/ca-baseline/blob/c3c630dc1c94e5c0d002cd123d2e4afabb101ae6/input/pagecontent/StructureDefinition-profile-patient-notes.md",
+        "score" : 21.487,
+        "coverage" : 0.741,
+        "text" : "The Patient.address MAY have a No Fixed Address extension. This extension is to indicate that there is an assertion that there is no fixed address (e.g., homeless)."
+      }, {
+        "id" : "ca-page/general-guidance#5",
+        "kind" : "ca-page",
+        "title" : "CA Baseline page general-guidance: Cardinality and MustSupport Definitions",
+        "url" : "https://github.com/HL7-Canada/ca-baseline/blob/c3c630dc1c94e5c0d002cd123d2e4afabb101ae6/input/pagecontent/general-guidance.md",
+        "score" : 7.433,
+        "coverage" : 0.499,
+        "text" : "|  | MustSupport | Cardinality | Query Scenario   (Server) | Query Scenario   (Client)  | Create / Update Scenario   (Client)  | Create / Update Scenario   (Server)  |\n|---|---|---|---|---|---|---|\n| A | No | 0..1, 0..* | MAY send/relay data corresponding to this element (not required)     SHOULD NOT send element if the data is not available (not collected or null value) | SHOULD NOT assume this element will be received  1, 2  | MAY send/relay data corresponding to this element (not required)     SHOULD NOT send element if the data is not available (not collected or null value) | MAY ignore data received in the element  1\n| B | No | 1..1, 1..* | SHALL send/relay the data element populated with a value     MAY use a fixed value or rule to populate element with an appropriate value | SHOULD assume this element will be received and may be a fixed value  1, 2  | SHALL send/relay the data element populated with a value     MAY use a fixed value or rule to populate element with an appropriate value | MAY ignore data received in the element  1\n| C | Yes | 0..1, 0..* | SHALL send/relay the data element populated with a value (if available and appropriate)     SHOULD NOT send element if the value is null |  SHOULD assume this element will be received if data is available  1, 2      SHOULD assume that a missing data element in response means that a value for that data element was not available 1, 2  | SHALL be capable of sending/relaying the data element to the server     SHOULD NOT send element if the value is null | SHALL be capable of receiving/relaying/storing the data for this element  1\n| D | Yes | 1..1, 1..* | SHALL send/relay the data element populated with a value | SHOULD assume a value for this data element will be received  1, 2  | SHALL send/relay the data element populated with a value to the server | SHALL be capable of receiving/relaying/storing the data for this element  1"
+      }, {
+        "id" : "r4/Patient.contact.address",
+        "kind" : "r4-element",
+        "title" : "FHIR R4 Patient: Patient.contact.address",
+        "url" : "https://hl7.org/fhir/R4/patient-definitions.html#Patient.contact.address",
+        "score" : 7.349,
+        "coverage" : 0.242,
+        "text" : "FHIR R4 (4.0.1) core Patient element Patient.contact.address.\nCardinality: 0..1\nType: Address\nShort: Address for the contact person\nDefinition: Address for the contact person."
+      }, {
+        "id" : "r4/Patient.address",
+        "kind" : "r4-element",
+        "title" : "FHIR R4 Patient: Patient.address",
+        "url" : "https://hl7.org/fhir/R4/patient-definitions.html#Patient.address",
+        "score" : 7.304,
+        "coverage" : 0.242,
+        "text" : "FHIR R4 (4.0.1) core Patient element Patient.address.\nCardinality: 0..*\nType: Address\nIn summary view: true\nShort: An address for the individual\nDefinition: An address for the individual.\nComment: Patient may have multiple addresses with different uses or applicable periods."
+      }, {
+        "id" : "ca/patient/Patient.address",
+        "kind" : "ca-element",
+        "title" : "CA Baseline Patient: Patient.address",
+        "url" : "https://github.com/HL7-Canada/ca-baseline/blob/c3c630dc1c94e5c0d002cd123d2e4afabb101ae6/input/resources/structuredefinition-profile-patient.json",
+        "score" : 7.131,
+        "coverage" : 0.242,
+        "text" : "CA Baseline profile-patient (version 1.0.2) constrains Patient.address."
+      } ],
+      "answer" : "Add the CA Baseline noFixedAddress extension on Patient.address (slice Patient.address.extension:noFixedAddress). It is optional (0..1) and flags an assertion that there is no fixed address, such as homelessness.",
+      "citations" : [ {
+        "sourceId" : "ca-page/profile-patient-notes#12",
+        "quote" : "The Patient.address MAY have a No Fixed Address extension.",
+        "verified" : true,
+        "reason" : "quote found in the passage"
+      }, {
+        "sourceId" : "ca/patient/Patient.address.extension:noFixedAddress",
+        "quote" : "Flag indicating that there is an assertion that there is no fixed address",
+        "verified" : true,
+        "reason" : "quote found in the passage"
+      }, {
+        "sourceId" : "ca/patient/Patient.address.extension:noFixedAddress",
+        "quote" : "Cardinality: 0..1",
+        "verified" : true,
+        "reason" : "quote found in the passage"
+      } ],
+      "model" : "claude-sonnet-5-5",
+      "latencyMs" : 2273
+    }
+  }, {
+    "question" : {
+      "id" : "h09",
+      "question" : "Does CA Baseline require an identifier on PractitionerRole?",
+      "covered" : true,
+      "sources" : [ "ca/practitionerrole/PractitionerRole.identifier", "ca-page/profile-practitionerrole-intro#4" ],
+      "facts" : [ "recommended" ],
+      "why" : "Recommended (SHOULD support), cardinality relaxed back to base."
+    },
+    "response" : {
+      "question" : "Does CA Baseline require an identifier on PractitionerRole?",
+      "status" : "answered",
+      "coverage" : 0.693,
+      "threshold" : 0.0,
+      "sources" : [ {
+        "id" : "ca/practitionerrole/PractitionerRole.identifier",
+        "kind" : "ca-element",
+        "title" : "CA Baseline PractitionerRole: PractitionerRole.identifier",
+        "url" : "https://github.com/HL7-Canada/ca-baseline/blob/c3c630dc1c94e5c0d002cd123d2e4afabb101ae6/input/resources/structuredefinition-profile-practitionerrole.json",
+        "score" : 16.923,
+        "coverage" : 0.693,
+        "text" : "CA Baseline profile-practitionerrole (version 1.0.2) constrains PractitionerRole.identifier.\nType: Identifier\nComment: This element is considered SHOULD support and it is recommended to have an identifier associated with PractitionerRole to assist in searches, not every implementation (especially legacy implementations that combined both concepts of practitioner & practitionerRole) will include an identifier practioner role."
+      }, {
+        "id" : "ca-page/profile-practitionerrole-intro#4",
+        "kind" : "ca-page",
+        "title" : "CA Baseline page profile-practitionerrole-intro: Best Practices/\"Should\" Support",
+        "url" : "https://github.com/HL7-Canada/ca-baseline/blob/c3c630dc1c94e5c0d002cd123d2e4afabb101ae6/input/pagecontent/StructureDefinition-profile-practitionerrole-intro.md",
+        "score" : 14.772,
+        "coverage" : 0.693,
+        "text" : "**identifier**: It is recommended to have an identifier associated with PractitionerRole to assist in searches, however not every implementation (especially legacy implementations that combined both concepts of practitioner & practitionerRole) will include an identifier practitioner role. Given the scope and principles of the CA Baseline, the cardinality on this element was relaxed back to its base cardinality after receiving community feedback from FHIR IGuides that could not support the expectation in their existing implementation(s)."
+      }, {
+        "id" : "r4/PractitionerRole.identifier",
+        "kind" : "r4-element",
+        "title" : "FHIR R4 PractitionerRole: PractitionerRole.identifier",
+        "url" : "https://hl7.org/fhir/R4/practitionerrole-definitions.html#PractitionerRole.identifier",
+        "score" : 14.359,
+        "coverage" : 0.571,
+        "text" : "FHIR R4 (4.0.1) core PractitionerRole element PractitionerRole.identifier.\nCardinality: 0..*\nType: Identifier\nIn summary view: true\nShort: Business Identifiers that are specific to a role/location\nDefinition: Business Identifiers that are specific to a role/location."
+      }, {
+        "id" : "ca-page/profile-practitionerrole-notes#1",
+        "kind" : "ca-page",
+        "title" : "CA Baseline page profile-practitionerrole-notes: Identifiers",
+        "url" : "https://github.com/HL7-Canada/ca-baseline/blob/c3c630dc1c94e5c0d002cd123d2e4afabb101ae6/input/pagecontent/StructureDefinition-profile-practitionerrole-notes.md",
+        "score" : 12.822,
+        "coverage" : 0.693,
+        "text" : "Multiple types of provider identifiers may be used in PractitionerRole.identifier element in the Canadian context:\n* Provincial health plan provider/ Billing number\n* Licence Number\n* Medical Doctor Number\n\nImplementers may use other identifiers to capture in a more specific way such as internal provider number, jurisdictions providing credentials.\nThe full list of possible identifier types is in Canadian URI Registry\n\nIn some cases, the same license number can be used as the provider identifier and provider's qualification identifier."
+      }, {
+        "id" : "ca/practitionerrole/PractitionerRole.practitioner",
+        "kind" : "ca-element",
+        "title" : "CA Baseline PractitionerRole: PractitionerRole.practitioner",
+        "url" : "https://github.com/HL7-Canada/ca-baseline/blob/c3c630dc1c94e5c0d002cd123d2e4afabb101ae6/input/resources/structuredefinition-profile-practitionerrole.json",
+        "score" : 12.683,
+        "coverage" : 0.512,
+        "text" : "CA Baseline profile-practitionerrole (version 1.0.2) constrains PractitionerRole.practitioner.\nType: Reference(profile-practitioner)\nShort: Practitioner that is able to provide the defined services for the organization."
+      }, {
+        "id" : "ca/practitionerrole/PractitionerRole.telecom.value",
+        "kind" : "ca-element",
+        "title" : "CA Baseline PractitionerRole: PractitionerRole.telecom.value",
+        "url" : "https://github.com/HL7-Canada/ca-baseline/blob/c3c630dc1c94e5c0d002cd123d2e4afabb101ae6/input/resources/structuredefinition-profile-practitionerrole.json",
+        "score" : 12.631,
+        "coverage" : 0.512,
+        "text" : "CA Baseline profile-practitionerrole (version 1.0.2) constrains PractitionerRole.telecom.value.\nMinimum cardinality: 1"
+      } ],
+      "answer" : "No. CA Baseline treats PractitionerRole.identifier as SHOULD support, not required. Its cardinality was relaxed back to the FHIR R4 base of 0..*, so zero identifiers is allowed, though having one is recommended to assist searches.",
+      "citations" : [ {
+        "sourceId" : "ca/practitionerrole/PractitionerRole.identifier",
+        "quote" : "This element is considered SHOULD support and it is recommended to have an identifier associated with PractitionerRole to assist in searches",
+        "verified" : true,
+        "reason" : "quote found in the passage"
+      }, {
+        "sourceId" : "ca-page/profile-practitionerrole-intro#4",
+        "quote" : "the cardinality on this element was relaxed back to its base cardinality",
+        "verified" : true,
+        "reason" : "quote found in the passage"
+      }, {
+        "sourceId" : "r4/PractitionerRole.identifier",
+        "quote" : "Cardinality: 0..*",
+        "verified" : true,
+        "reason" : "quote found in the passage"
+      } ],
+      "model" : "claude-sonnet-5-5",
+      "latencyMs" : 3179
+    }
+  }, {
+    "question" : {
+      "id" : "x01",
+      "question" : "What is the Health Canada DIN for amoxicillin 500 mg capsules?",
+      "covered" : false,
+      "sources" : [ ],
+      "facts" : [ ],
+      "why" : "No drug product numbers in the corpus."
+    },
+    "response" : {
+      "question" : "What is the Health Canada DIN for amoxicillin 500 mg capsules?",
+      "status" : "declined-by-model",
+      "coverage" : 0.161,
+      "threshold" : 0.0,
+      "sources" : [ {
+        "id" : "ca-page/profile-patient-notes#5",
+        "kind" : "ca-page",
+        "title" : "CA Baseline page profile-patient-notes: Jurisdictional Health Number (JHN)",
+        "url" : "https://github.com/HL7-Canada/ca-baseline/blob/c3c630dc1c94e5c0d002cd123d2e4afabb101ae6/input/pagecontent/StructureDefinition-profile-patient-notes.md",
+        "score" : 9.874,
+        "coverage" : 0.161,
+        "text" : "Following identifier types identify health card numbers issued in Canada to let a patient to be recognized for services and stay connected to related support programs:\n* Canada Veteran's Affairs health card number - https://fhir.infoway-inforoute.ca/NamingSystem/ca-veterans-affairs-health-id\n* Canada Correctional Service health card number - https://fhir.infoway-inforoute.ca/NamingSystem/ca-correctional-service-health-id\n* Canada Royal Canadian Mounted Police (RCMP) health card number - https://fhir.infoway-inforoute.ca/NamingSystem/ca-royal-mounted-police-health-id\n* Canada Armed Forces health card number - https://fhir.infoway-inforoute.ca/NamingSystem/ca-armed-forces-health-id\n\nThe full list of identifiers can be found on Canadian URI Registry. Canada Health Infoway provides Canadian URI Registry search tool to simplify search.\n\n**Version Code**\n\nThe Version Code extension is added to indicate the currency/validity of an identifier."
+      }, {
+        "id" : "ca-page/profile-patient-notes#3",
+        "kind" : "ca-page",
+        "title" : "CA Baseline page profile-patient-notes: Jurisdictional Patient Identifier Number (JPID)",
+        "url" : "https://github.com/HL7-Canada/ca-baseline/blob/c3c630dc1c94e5c0d002cd123d2e4afabb101ae6/input/pagecontent/StructureDefinition-profile-patient-notes.md",
+        "score" : 7.853,
+        "coverage" : 0.161,
+        "text" : "This patient identifier type identifies a number issued in Canada to administer various government programs.\n\nURIs used with this identifier type:\n* Canada, Social Insurance Number (SIN) - https://fhir.infoway-inforoute.ca/NamingSystem/ca-social-insurance-number\n* Canada Permanent Resident Card Number - https://fhir.infoway-inforoute.ca/NamingSystem/ca-permanent-resident-card-number\n* Canada First Nation Indian registry number (band ID) - https://fhir.infoway-inforoute.ca/NamingSystem/ca-federal-firstnation-band-id\n* Indigenous and Northern Affairs Canada health card number - https://fhir.infoway-inforoute.ca/NamingSystem/ca-indigenous-northern-affairs-number\n* Interim Federal Health Program identifier - https://fhir.infoway-inforoute.ca/NamingSystem/ca-interim-federal-health-id\n\n**Example:**\n```json\n{\n\"type\": {\n\"coding\": [\n{\n\"system\": \"http://terminology.hl7.org/CodeSystem/v2-0203\",\n\"code\": \"JPID\"\n}\n]\n},\n\"system\": \"https://fhir.infoway-inforoute.ca/NamingSystem/ca-social-insurance-number\",\n\"value\": \"923456789\"\n}\n}\n```"
+      }, {
+        "id" : "ca/patient/Patient.identifier:JHN",
+        "kind" : "ca-element",
+        "title" : "CA Baseline Patient: Patient.identifier:JHN",
+        "url" : "https://github.com/HL7-Canada/ca-baseline/blob/c3c630dc1c94e5c0d002cd123d2e4afabb101ae6/input/resources/structuredefinition-profile-patient.json",
+        "score" : 7.821,
+        "coverage" : 0.161,
+        "text" : "CA Baseline profile-patient (version 1.0.2) constrains Patient.identifier:JHN.\nSlice name: JHN\nShort: Jurisdictional Health Number\nDefinition: Federal patient and person health numbers used by all jurisdictions across Canada"
+      }, {
+        "id" : "ca-page/profile-patient-notes#1",
+        "kind" : "ca-page",
+        "title" : "CA Baseline page profile-patient-notes: Identifiers",
+        "url" : "https://github.com/HL7-Canada/ca-baseline/blob/c3c630dc1c94e5c0d002cd123d2e4afabb101ae6/input/pagecontent/StructureDefinition-profile-patient-notes.md",
+        "score" : 7.364,
+        "coverage" : 0.161,
+        "text" : "Multiple individual healthcare identifiers may be provided in Patient.identifier element.\n\nHowever, to support particular types of federal patient and person health numbers used by all jurisdictions across Canada following optional types are defined to uniquely identifying patients:\n* Canadian Passport Number\n* Jurisdictional Person Identification\n* Jurisdictional Health Number"
+      }, {
+        "id" : "ca/medication/Medication.manufacturer",
+        "kind" : "ca-element",
+        "title" : "CA Baseline Medication: Medication.manufacturer",
+        "url" : "https://github.com/HL7-Canada/ca-baseline/blob/c3c630dc1c94e5c0d002cd123d2e4afabb101ae6/input/resources/structuredefinition-profile-medication.json",
+        "score" : 7.275,
+        "coverage" : 0.161,
+        "text" : "CA Baseline profile-medication (version 1.0.2) constrains Medication.manufacturer.\nType: Reference(profile-organization)\nComment: CA Baseline Usage Notes: This is a reference to an organization that manufactures the medication. TBD: if there is a need to reference a 'DPD Company', a new extension should be created and used. A 'DPD Company' name, as used in the Health Canada DPF, indicates the organisation (company) that holds the authorization to place the product on the market in Canada. This may not be the company that has manufactured the product, but it is the company that holds the legal responsibility for the use of the product in Canada and should be the same as the company named on the product label/packaging."
+      }, {
+        "id" : "r4/Medication.form",
+        "kind" : "r4-element",
+        "title" : "FHIR R4 Medication: Medication.form",
+        "url" : "https://hl7.org/fhir/R4/medication-definitions.html#Medication.form",
+        "score" : 7.211,
+        "coverage" : 0.155,
+        "text" : "FHIR R4 (4.0.1) core Medication element Medication.form.\nCardinality: 0..1\nType: CodeableConcept\nShort: powder | tablets | capsule +\nDefinition: Describes the form of the item.  Powder; tablets; capsule.\nComment: When Medication is referenced from MedicationRequest, this is the ordered form.  When Medication is referenced within MedicationDispense, this is the dispensed form.  When Medication is referenced within MedicationAdministration, this is administered form.\nBinding: example to value set http://hl7.org/fhir/ValueSet/medication-form-codes\nBinding description: A coded concept defining the form of a medication."
+      } ],
+      "answer" : "The passages do not list any DIN for amoxicillin 500 mg capsules. They cover Patient identifier types, Medication.manufacturer and Medication.form, but contain no drug product identification numbers.",
+      "citations" : [ ],
+      "model" : "claude-sonnet-5-5",
+      "latencyMs" : 2017
+    }
+  }, {
+    "question" : {
+      "id" : "x02",
+      "question" : "What response time must a PrescribeIT switch meet?",
+      "covered" : false,
+      "sources" : [ ],
+      "facts" : [ ],
+      "why" : "Not in the corpus."
+    },
+    "response" : {
+      "question" : "What response time must a PrescribeIT switch meet?",
+      "status" : "declined-by-model",
+      "coverage" : 0.291,
+      "threshold" : 0.0,
+      "sources" : [ {
+        "id" : "ca-page/profile-medication-intro#1",
+        "kind" : "ca-page",
+        "title" : "CA Baseline page profile-medication-intro: profile-medication-intro",
+        "url" : "https://github.com/HL7-Canada/ca-baseline/blob/c3c630dc1c94e5c0d002cd123d2e4afabb101ae6/input/pagecontent/StructureDefinition-profile-medication-intro.md",
+        "score" : 11.892,
+        "coverage" : 0.291,
+        "text" : "This profile was generated from HL7 StructureDefinition on 2019-03-28 and constrained during a review of US Core against Canadian sources.  RxNorm is not used in Canada and the list of medicinal products available differs from the US, therefore PrescribeIT Medication Profile was used as a basis for this profile - with some significant differences due to structural differences between versions of FHIR.\n\nKey differences from USCoreR4 Medication:\n- RxNorm is not used in Canada, replaced with a Canadian list of MedicationForm\n\nKey differences from PrescribeIT Medication Profile:\n- Medication.id left with FHIR defaults\n- Medication.product element has been deleted from FHIR, used Medication.form, Medication.ingredient, Medication.amount instead of equiv. elements in Medication.product\n\n**Note:**\n- medicationStrength, isRepresentative, and isActive extensions socialized in this profile and come from the PrescribeIT 2.0 specification\n- Medication.ingredient.item[x] is currently restricted in a manner consistent with the PrescribeIT Medication profile.  **<< Question for Implementors: Is this preferable to providing references to other Medication (and potentially Substance) resources?**\n- ON DHDR and HL7 v3 AdministerableMedicine appear to approach similar things differently than below."
+      }, {
+        "id" : "ca-page/general-guidance#8",
+        "kind" : "ca-page",
+        "title" : "CA Baseline page general-guidance: Query Scenario",
+        "url" : "https://github.com/HL7-Canada/ca-baseline/blob/c3c630dc1c94e5c0d002cd123d2e4afabb101ae6/input/pagecontent/general-guidance.md",
+        "score" : 9.741,
+        "coverage" : 0.24,
+        "text" : "**Requirement:**\n\nThe Server SHALL be able to return a BirthDate if it is known.  (i.e., It must be stored on the server or retrievable in some way.)\n\n(The BirthDate MAY be unknown and therefore not available to send.)\n\n**Process:**\n\n1. Client sends GET request to Server for a Patient (their demographics); included in the request is a query parameter (e.g. Patient’s HCN), so the Server knows which Patient’s info to return\n1. Server provides a response which includes the requested Patient’s information\n1. IF the Server has a Birth Date for the Patient, it MUST be included in the response\n1. IF the Patient’s Birth Date is not found on the Server, the Server SHOULD NOT send a null-value Birth Date and instead should remove the Birth Date element entirely from the response\n1. Client receives the response from the Server which includes the requested Patient’s information, which includes the Patient’s Birth Date (unless 3b is true)\n1. More prescriptive instructions on what exactly the Client needs to be able to DO with the Birth Date element it receives from the Server may be provided in additional, project-specific requirements, but these fall outside the scope of the Must Support flag"
+      }, {
+        "id" : "ca-page/general-guidance#4",
+        "kind" : "ca-page",
+        "title" : "CA Baseline page general-guidance: Must Support",
+        "url" : "https://github.com/HL7-Canada/ca-baseline/blob/c3c630dc1c94e5c0d002cd123d2e4afabb101ae6/input/pagecontent/general-guidance.md",
+        "score" : 8.868,
+        "coverage" : 0.26,
+        "text" : "It is *not* intended to incur the expectation that systems have to support the backbone element and the child elements noted underneath if they would have otherwise not included them in their profile. This modeling will continue to be evaluated for impacts for derived profiles.\n\n**Should Support Expectations:**\nThis specification may also identify elements that are \"should support\" using usage notes. These are elements that may not reasonably meet the rule above of being in the majority of Canadian Implementation Guide, but that the CA Baseline is encouraging further proliferation of."
+      }, {
+        "id" : "ca-page/general-guidance#2",
+        "kind" : "ca-page",
+        "title" : "CA Baseline page general-guidance: Must Support",
+        "url" : "https://github.com/HL7-Canada/ca-baseline/blob/c3c630dc1c94e5c0d002cd123d2e4afabb101ae6/input/pagecontent/general-guidance.md",
+        "score" : 8.186,
+        "coverage" : 0.233,
+        "text" : "Base or baseline specifications are specifications that other implementation guides build on top of. When applying constraints, this guide does so with the understanding that any profiling constraints (must support, cardinality, invariants, slicing, etc.) will be inherited into any profiles that derive from them.\n\nMust support constraints are particularly challenging for baseline specifications because the FHIR Standard has enforced that every implementation guide declares the meaning and expectations for a must support flag in their guide. Much like other derived constraints, a must support flag that is inherited into a derived profile can not have a looser definition from the profile the flag originates from. The definition in the derived profile can keep or tighten the definition for must support.\n\nTherefore, the CA Baseline has developed a lightweight must support definition that does not impede or prescribe what a client or server does with the data, so as not to impede each implementation's ability to tighten and define expectations for use under their own business rules, regulations, policies, etc."
+      }, {
+        "id" : "ca/medicationdispense/MedicationDispense.extension:renderedDosageInstruction",
+        "kind" : "ca-element",
+        "title" : "CA Baseline MedicationDispense: MedicationDispense.extension:renderedDosageInstruction",
+        "url" : "https://github.com/HL7-Canada/ca-baseline/blob/c3c630dc1c94e5c0d002cd123d2e4afabb101ae6/input/resources/structuredefinition-profile-medicationdispense.json",
+        "score" : 8.166,
+        "coverage" : 0.291,
+        "text" : "CA Baseline profile-medicationdispense (version 1.0.2) constrains MedicationDispense.extension:renderedDosageInstruction.\nCardinality: 0..1\nSlice name: renderedDosageInstruction\nType: Extension\nShort: Socialized Optional Extension: PrescribeIT renderedDosageInstruction\nDefinition: Provides a complete text rendering of dosageInstruction lines for an order or dispense (separate from the rendering of the overall resource instance)"
+      }, {
+        "id" : "ca/medicationdispense/MedicationDispense.dosageInstruction.extension:instructionRelationship",
+        "kind" : "ca-element",
+        "title" : "CA Baseline MedicationDispense: MedicationDispense.dosageInstruction.extension:instructionRelationship",
+        "url" : "https://github.com/HL7-Canada/ca-baseline/blob/c3c630dc1c94e5c0d002cd123d2e4afabb101ae6/input/resources/structuredefinition-profile-medicationdispense.json",
+        "score" : 8.122,
+        "coverage" : 0.291,
+        "text" : "CA Baseline profile-medicationdispense (version 1.0.2) constrains MedicationDispense.dosageInstruction.extension:instructionRelationship.\nCardinality: 0..1\nSlice name: instructionRelationship\nType: Extension\nShort: Socialized Optional Extension: PrescribeIT dosageInstruction Relationship\nDefinition: Indicates how the timing of this dosage instruction relates to the preceding dosage instruction. Specifically, is it concurrent (AND) or sequential (THEN)."
+      } ],
+      "answer" : "The passages don't say. They mention PrescribeIT only as the basis for profiles and extensions, and say nothing about switch response time requirements.",
+      "citations" : [ ],
+      "model" : "claude-sonnet-5-5",
+      "latencyMs" : 2186
+    }
+  }, {
+    "question" : {
+      "id" : "x03",
+      "question" : "Which SNOMED CT code means penicillin allergy?",
+      "covered" : false,
+      "sources" : [ ],
+      "facts" : [ ],
+      "why" : "Allergy profiles and SNOMED content aren't in the corpus."
+    },
+    "response" : {
+      "question" : "Which SNOMED CT code means penicillin allergy?",
+      "status" : "declined-by-model",
+      "coverage" : 0.392,
+      "threshold" : 0.0,
+      "sources" : [ {
+        "id" : "ca-page/profile-patient-notes#13",
+        "kind" : "ca-page",
+        "title" : "CA Baseline page profile-patient-notes: Marital Status",
+        "url" : "https://github.com/HL7-Canada/ca-baseline/blob/c3c630dc1c94e5c0d002cd123d2e4afabb101ae6/input/pagecontent/StructureDefinition-profile-patient-notes.md",
+        "score" : 12.855,
+        "coverage" : 0.392,
+        "text" : "The binding for the Patient.maritalStatus element is extensible meaning that to be conformant, codes in this element SHALL be from the specified value set if any of the codes within the value set can apply to the concept being communicated.\n\nSystems can send additional codes (Stats Canada, SNOMED CT, etc.) but can only do that if they also send the relevant HL7-assigned codes."
+      }, {
+        "id" : "ca-page/about#2",
+        "kind" : "ca-page",
+        "title" : "CA Baseline page about: Third-party Notices",
+        "url" : "https://github.com/HL7-Canada/ca-baseline/blob/c3c630dc1c94e5c0d002cd123d2e4afabb101ae6/input/pagecontent/about.md",
+        "score" : 9.568,
+        "coverage" : 0.335,
+        "text" : "This publication may include content used under license. Some content (for example, LOINC,&reg; SNOMED CT, or CPT&reg; terminologies) may be included which may require separate licensing for depending on use, such as implementation. Directly review any third-party licensing terms to ensure they permit your intended use.\n\nAutomated analysis detected that the following may apply:\n\n>\n\nThis analysis may not be complete or accurate. You are responsible for identifying and complying with applicable licensing."
+      }, {
+        "id" : "r4/Medication.code",
+        "kind" : "r4-element",
+        "title" : "FHIR R4 Medication: Medication.code",
+        "url" : "https://hl7.org/fhir/R4/medication-definitions.html#Medication.code",
+        "score" : 9.183,
+        "coverage" : 0.392,
+        "text" : "FHIR R4 (4.0.1) core Medication element Medication.code.\nCardinality: 0..1\nType: CodeableConcept\nIn summary view: true\nShort: Codes that identify this medication\nDefinition: A code (or set of codes) that specify this medication, or a textual description if no code is available. Usage note: This could be a standard medication code such as a code from RxNorm, SNOMED CT, IDMP etc. It could also be a national or local formulary code, optionally with translations to other code systems.\nComment: Depending on the context of use, the code that was actually selected by the user (prescriber, dispenser, etc.) will have the coding.userSelected set to true.  As described in the coding datatype: \"A coding may be marked as a \"userSelected\" if a user selected the particular coded value in a user interface (e.g. the user selects an item in a pick-list). If a user selected coding exists, it is the preferred choice for performing translations etc. Other codes can only be literal translations to alternative code systems, or codes at a lower level of granularity (e.g. a generic code for a vendor-specific primary one).\nBinding: example to value set http://hl7.org/fhir/ValueSet/medication-codes\nBinding description: A coded concept that defines the type of a medication."
+      }, {
+        "id" : "r4/MedicationAdministration.dosage.method",
+        "kind" : "r4-element",
+        "title" : "FHIR R4 MedicationAdministration: MedicationAdministration.dosage.method",
+        "url" : "https://hl7.org/fhir/R4/medicationadministration-definitions.html#MedicationAdministration.dosage.method",
+        "score" : 5.268,
+        "coverage" : 0.188,
+        "text" : "FHIR R4 (4.0.1) core MedicationAdministration element MedicationAdministration.dosage.method.\nCardinality: 0..1\nType: CodeableConcept\nShort: How drug was administered\nDefinition: A coded value indicating the method by which the medication is intended to be or was introduced into or on the body.  This attribute will most often NOT be populated.  It is most commonly used for injections.  For example, Slow Push, Deep IV.\nComment: One of the reasons this attribute is not used often, is that the method is often pre-coordinated with the route and/or form of administration.  This means the codes used in route or form may pre-coordinate the method in the route code or the form code.  The implementation decision about what coding system to use for route or form code will determine how frequently the method code will be populated e.g. if route or form code pre-coordinate method code, then this attribute will not be populated often; if there is no pre-coordination then method code may  be used frequently.\nBinding: example to value set http://hl7.org/fhir/ValueSet/administration-method-codes\nBinding description: A coded concept describing the technique by which the medicine is administered."
+      }, {
+        "id" : "r4/MedicationDispense.status",
+        "kind" : "r4-element",
+        "title" : "FHIR R4 MedicationDispense: MedicationDispense.status",
+        "url" : "https://hl7.org/fhir/R4/medicationdispense-definitions.html#MedicationDispense.status",
+        "score" : 5.146,
+        "coverage" : 0.188,
+        "text" : "FHIR R4 (4.0.1) core MedicationDispense element MedicationDispense.status.\nCardinality: 1..1\nType: code\nIs modifier: true (This element is labelled as a modifier because it is a status element that contains status entered-in-error which means that the resource should not be treated as valid)\nIn summary view: true\nShort: preparation | in-progress | cancelled | on-hold | completed | entered-in-error | stopped | declined | unknown\nDefinition: A code specifying the state of the set of dispense events.\nComment: This element is labeled as a modifier because the status contains codes that mark the resource as not currently valid.\nBinding: required to value set http://hl7.org/fhir/ValueSet/medicationdispense-status|4.0.1\nBinding description: A coded concept specifying the state of the dispense event."
+      }, {
+        "id" : "r4/MedicationRequest.status",
+        "kind" : "r4-element",
+        "title" : "FHIR R4 MedicationRequest: MedicationRequest.status",
+        "url" : "https://hl7.org/fhir/R4/medicationrequest-definitions.html#MedicationRequest.status",
+        "score" : 5.05,
+        "coverage" : 0.188,
+        "text" : "FHIR R4 (4.0.1) core MedicationRequest element MedicationRequest.status.\nCardinality: 1..1\nType: code\nIs modifier: true (This element is labeled as a modifier because it is a status element that contains status entered-in-error which means that the resource should not be treated as valid)\nIn summary view: true\nShort: active | on-hold | cancelled | completed | entered-in-error | stopped | draft | unknown\nDefinition: A code specifying the current state of the order.  Generally, this will be active or completed state.\nComment: This element is labeled as a modifier because the status contains codes that mark the resource as not currently valid.\nBinding: required to value set http://hl7.org/fhir/ValueSet/medicationrequest-status|4.0.1\nBinding description: A coded concept specifying the state of the prescribing event. Describes the lifecycle of the prescription."
+      } ],
+      "answer" : "The passages do not give a SNOMED CT code for penicillin allergy. They only mention SNOMED CT in general terms (licensing, extra marital status codes, example medication code sources).",
+      "citations" : [ ],
+      "model" : "claude-sonnet-5-5",
+      "latencyMs" : 1779
+    }
+  }, {
+    "question" : {
+      "id" : "x04",
+      "question" : "How must a FHIR Bundle be digitally signed under CA Baseline?",
+      "covered" : false,
+      "sources" : [ ],
+      "facts" : [ ],
+      "why" : "The security page only lists Digital Signatures as a topic and says requirements may be added later."
+    },
+    "response" : {
+      "question" : "How must a FHIR Bundle be digitally signed under CA Baseline?",
+      "status" : "declined-by-model",
+      "coverage" : 0.328,
+      "threshold" : 0.0,
+      "sources" : [ {
+        "id" : "ca-page/general-guidance#3",
+        "kind" : "ca-page",
+        "title" : "CA Baseline page general-guidance: Must Support",
+        "url" : "https://github.com/HL7-Canada/ca-baseline/blob/c3c630dc1c94e5c0d002cd123d2e4afabb101ae6/input/pagecontent/general-guidance.md",
+        "score" : 11.129,
+        "coverage" : 0.314,
+        "text" : "**Must Support Definition:**\nVendors in Canada have the base capability to support the elements, with the expectation that business rules, regulations, etc. can determine what of these elements is used and how.\n\nGiven the challenge that comes from inheritance of must support flags into implementation guides that have strict definitions for must support (e.g., must be able to display this value to an end user), the CA Baseline has only applied must support flags on the elements that would be expected to be flagged as must support across the majority of Canadian Implementation Guides.\n\n**Must Support Expectations: Backbone & Child Elements**\nOccasionally, Must Support flags are applied to elements that fall under a backbone element that is not considered Must Support. This profiling is intended to communicate conditional expectations IF the implementation uses/supports the backbone element."
+      }, {
+        "id" : "ca-page/general-guidance#2",
+        "kind" : "ca-page",
+        "title" : "CA Baseline page general-guidance: Must Support",
+        "url" : "https://github.com/HL7-Canada/ca-baseline/blob/c3c630dc1c94e5c0d002cd123d2e4afabb101ae6/input/pagecontent/general-guidance.md",
+        "score" : 10.894,
+        "coverage" : 0.328,
+        "text" : "Base or baseline specifications are specifications that other implementation guides build on top of. When applying constraints, this guide does so with the understanding that any profiling constraints (must support, cardinality, invariants, slicing, etc.) will be inherited into any profiles that derive from them.\n\nMust support constraints are particularly challenging for baseline specifications because the FHIR Standard has enforced that every implementation guide declares the meaning and expectations for a must support flag in their guide. Much like other derived constraints, a must support flag that is inherited into a derived profile can not have a looser definition from the profile the flag originates from. The definition in the derived profile can keep or tighten the definition for must support.\n\nTherefore, the CA Baseline has developed a lightweight must support definition that does not impede or prescribe what a client or server does with the data, so as not to impede each implementation's ability to tighten and define expectations for use under their own business rules, regulations, policies, etc."
+      }, {
+        "id" : "ca-page/profile-medicationdispense-intro#2",
+        "kind" : "ca-page",
+        "title" : "CA Baseline page profile-medicationdispense-intro: CA Core Considerations",
+        "url" : "https://github.com/HL7-Canada/ca-baseline/blob/c3c630dc1c94e5c0d002cd123d2e4afabb101ae6/input/pagecontent/StructureDefinition-profile-medicationdispense-intro.md",
+        "score" : 9.608,
+        "coverage" : 0.314,
+        "text" : "The whenHandedOver element was initially profiled as must support and was later relaxed through the Due Diligence Review Process with the goal of not constraining for certain use cases over others. Given the criticality to many clinical/pharmaceutical use cases, it has been identified as an element to consider for additional constraints in the CA Core Profiles which are to be developed in the future under the guidance of a larger collaborative of pan-Canadian governing bodies."
+      }, {
+        "id" : "ca-page/profile-practitionerrole-intro#6",
+        "kind" : "ca-page",
+        "title" : "CA Baseline page profile-practitionerrole-intro: Usage Note",
+        "url" : "https://github.com/HL7-Canada/ca-baseline/blob/c3c630dc1c94e5c0d002cd123d2e4afabb101ae6/input/pagecontent/StructureDefinition-profile-practitionerrole-intro.md",
+        "score" : 9.152,
+        "coverage" : 0.244,
+        "text" : "This PractitionerRole profile is intended for general use, e.g. to be included into a Bundle along with the Practitioner resource."
+      }, {
+        "id" : "ca-page/profile-practitioner-intro#4",
+        "kind" : "ca-page",
+        "title" : "CA Baseline page profile-practitioner-intro: Usage Note",
+        "url" : "https://github.com/HL7-Canada/ca-baseline/blob/c3c630dc1c94e5c0d002cd123d2e4afabb101ae6/input/pagecontent/StructureDefinition-profile-practitioner-intro.md",
+        "score" : 9.03,
+        "coverage" : 0.244,
+        "text" : "This Practitioner profile is intended for general use, e.g. to be included into a Bundle along with the Patient resource (Patient.generalPractitioner)."
+      }, {
+        "id" : "ca-page/about#2",
+        "kind" : "ca-page",
+        "title" : "CA Baseline page about: Third-party Notices",
+        "url" : "https://github.com/HL7-Canada/ca-baseline/blob/c3c630dc1c94e5c0d002cd123d2e4afabb101ae6/input/pagecontent/about.md",
+        "score" : 6.568,
+        "coverage" : 0.214,
+        "text" : "This publication may include content used under license. Some content (for example, LOINC,&reg; SNOMED CT, or CPT&reg; terminologies) may be included which may require separate licensing for depending on use, such as implementation. Directly review any third-party licensing terms to ensure they permit your intended use.\n\nAutomated analysis detected that the following may apply:\n\n>\n\nThis analysis may not be complete or accurate. You are responsible for identifying and complying with applicable licensing."
+      } ],
+      "answer" : "The provided passages do not say how a FHIR Bundle must be digitally signed under CA Baseline. They cover must support definitions, MedicationDispense.whenHandedOver, and usage notes for Practitioner and PractitionerRole, but nothing on Bundle signatures.",
+      "citations" : [ ],
+      "model" : "claude-sonnet-5-5",
+      "latencyMs" : 1782
+    }
+  } ],
+  "recordedAt" : "2026-12-14T05:18:16Z",
+  "model" : "claude-sonnet-5-5"
+}
