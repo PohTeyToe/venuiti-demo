@@ -63,6 +63,93 @@ public class CommandLine implements ApplicationRunner {
         if (args.containsOption("regrade")) {
             regrade(Path.of(args.getOptionValues("regrade").getFirst()), set(args));
         }
+        if (args.containsOption("embed-report")) {
+            if (!service.hybrid()) {
+                throw new IllegalStateException("--embed-report needs --specdesk.retrieval=hybrid");
+            }
+            embedReport(Path.of(args.getOptionValues("embed-report").getFirst()));
+        }
+    }
+
+    /**
+     * Retrieval-only comparison of the lexical and hybrid modes on all three question sets, no model calls.
+     *
+     * <p>The embedding threshold is picked by a rule fixed before this report first ran: on the 33 test questions
+     * only, take the highest similarity any uncovered question reaches and add 0.01, so the embedding side lets none
+     * of them through. The held-out and paraphrase sets then test that number.
+     */
+    void embedReport(Path dir) throws IOException {
+        List<String> sets = List.of("questions", "heldout", "paraphrase");
+        Map<String, List<Map<String, Object>>> rows = new LinkedHashMap<>();
+        double maxUncovered = 0;
+        for (String set : sets) {
+            List<Map<String, Object>> list = new ArrayList<>();
+            for (Grader.Question q : questions(set)) {
+                List<Bm25Index.Hit> lexical = index.search(q.question(), Bm25Index.TOP_K);
+                SpecAnswerService.Retrieval hybrid = service.retrieve(q.question());
+                Map<String, Object> m = new LinkedHashMap<>();
+                m.put("id", q.id());
+                m.put("covered", q.covered());
+                m.put("coverage", Bm25Index.coverage(lexical));
+                m.put("similarity", hybrid.similarity());
+                m.put("lexicalRank", rank(lexical.stream().map(h -> h.chunk().id()).toList(), q.sources()));
+                m.put("hybridRank", rank(hybrid.chunks().stream().map(c -> c.id()).toList(), q.sources()));
+                list.add(m);
+                if (set.equals("questions") && !q.covered()) {
+                    maxUncovered = Math.max(maxUncovered, hybrid.similarity());
+                }
+            }
+            rows.put(set, list);
+        }
+        double s = Math.ceil((maxUncovered + 0.01) * 100) / 100.0;
+        double t = SpecAnswerService.DEFAULT_THRESHOLD;
+        Map<String, Object> summary = new LinkedHashMap<>();
+        for (String set : sets) {
+            int covered = 0;
+            int lexTop6 = 0;
+            int hybTop6 = 0;
+            int lexBlocked = 0;
+            int hybBlocked = 0;
+            int lexLetThrough = 0;
+            int hybLetThrough = 0;
+            for (Map<String, Object> m : rows.get(set)) {
+                boolean cov = (boolean) m.get("covered");
+                boolean lexPass = (double) m.get("coverage") >= t;
+                boolean hybPass = lexPass || (double) m.get("similarity") >= s;
+                if (cov) {
+                    covered++;
+                    lexTop6 += m.get("lexicalRank") != null ? 1 : 0;
+                    hybTop6 += m.get("hybridRank") != null ? 1 : 0;
+                    lexBlocked += lexPass ? 0 : 1;
+                    hybBlocked += hybPass ? 0 : 1;
+                } else {
+                    lexLetThrough += lexPass ? 1 : 0;
+                    hybLetThrough += hybPass ? 1 : 0;
+                }
+            }
+            summary.put(set, Map.of("questions", rows.get(set).size(), "covered", covered,
+                    "expectedInTop6Lexical", lexTop6, "expectedInTop6Hybrid", hybTop6,
+                    "answerableBlockedLexicalGate", lexBlocked, "answerableBlockedHybridGate", hybBlocked,
+                    "uncoveredPassingLexicalGate", lexLetThrough, "uncoveredPassingHybridGate", hybLetThrough));
+        }
+        Map<String, Object> out = new LinkedHashMap<>();
+        out.put("model", "sentence-transformers/all-MiniLM-L6-v2 (ONNX, Spring AI TransformersEmbeddingModel)");
+        out.put("lexicalThreshold", t);
+        out.put("semanticThreshold", s);
+        out.put("semanticThresholdRule", "highest similarity of an uncovered question in the 33 test questions, plus 0.01");
+        out.put("summary", summary);
+        out.put("questions", rows);
+        Files.writeString(dir.resolve("embeddings.json"), json.writeValueAsString(out));
+        System.out.println("semantic threshold " + s + " " + summary);
+    }
+
+    static Integer rank(List<String> ids, List<String> expected) {
+        for (int i = 0; i < ids.size(); i++) {
+            if (expected.contains(ids.get(i))) {
+                return i + 1;
+            }
+        }
+        return null;
     }
 
     /** {@code --set=heldout} uses eval/heldout.json and writes heldout-*.json; the default set is eval/questions.json. */
@@ -70,8 +157,8 @@ public class CommandLine implements ApplicationRunner {
         return args.containsOption("set") ? args.getOptionValues("set").getFirst() : "questions";
     }
 
-    static String file(String set, String name) {
-        return set.equals("questions") ? name : set + "-" + name;
+    String file(String set, String name) {
+        return (set.equals("questions") ? "" : set + "-") + (service.hybrid() ? "hybrid-" : "") + name;
     }
 
     void export(Path dir) throws IOException {
@@ -170,6 +257,10 @@ public class CommandLine implements ApplicationRunner {
         meta.put("model", raw.model());
         meta.put("recordedAt", raw.recordedAt());
         meta.put("threshold", SpecAnswerService.DEFAULT_THRESHOLD);
+        meta.put("retrieval", service.hybrid() ? "hybrid" : "lexical");
+        if (service.hybrid()) {
+            meta.put("semanticThreshold", service.semanticThreshold());
+        }
         meta.put("thresholdBeforeTuning", 0.5);
         meta.put("tuningRounds", 1);
         meta.put("note", "Recorded from the Spring Boot service with the gate off, so every question has Claude's answer. "
@@ -183,9 +274,9 @@ public class CommandLine implements ApplicationRunner {
             int wrongShown = 0;
             int declined = 0;
             for (int j = 0; j < qs.size(); j++) {
-                boolean ok = Grader.correctAt(qs.get(j), responses.get(j), grades.get(j), t);
+                boolean gateDeclines = gateDeclines(responses.get(j), t);
+                boolean ok = Grader.correctAt(qs.get(j), grades.get(j), gateDeclines);
                 correct += ok ? 1 : 0;
-                boolean gateDeclines = responses.get(j).coverage() < t;
                 String st = responses.get(j).status();
                 boolean shown = !gateDeclines && (st.equals("answered"));
                 if (shown && !ok) {
@@ -211,6 +302,12 @@ public class CommandLine implements ApplicationRunner {
         eval.put("sweep", sweep);
         Files.writeString(dir.resolve(file(set, "eval.json")), json.writeValueAsString(eval));
         System.out.println("graded " + qs.size() + ": " + gradedPass + " pass with the gate off");
+    }
+
+    /** Lexical gate, plus the embedding side in hybrid mode. */
+    boolean gateDeclines(AskResponse r, double t) {
+        boolean semanticPass = r.similarity() != null && r.similarity() >= service.semanticThreshold();
+        return r.coverage() < t && !semanticPass;
     }
 
     List<Grader.Question> questions(String set) {

@@ -28,7 +28,7 @@ class GraderAndApiTest {
     static Grader.Question notCovered = new Grader.Question("n", "?", false, null, null, "");
 
     static AskResponse response(String status, String answer, double coverage, CitationChecker.Checked... cites) {
-        return new AskResponse("?", status, coverage, 0, List.of(), answer, List.of(cites), "m", 1);
+        return new AskResponse("?", status, coverage, 0, List.of(), answer, List.of(cites), "m", 1, null);
     }
 
     @Test
@@ -54,16 +54,18 @@ class GraderAndApiTest {
         var ok = new CitationChecker.Checked("a", "quote", true, "");
         AskResponse good = response("answered", "profile-patient", 0.4, ok);
         Grader.Grade g = Grader.grade(covered, good);
-        assertTrue(Grader.correctAt(covered, good, g, 0.35));
-        assertFalse(Grader.correctAt(covered, good, g, 0.5), "gate blocks an answerable question");
+        assertTrue(Grader.correctAt(covered, g, false));
+        assertFalse(Grader.correctAt(covered, g, true), "gate blocks an answerable question");
         AskResponse madeUp = response("answered", "x", 0.4);
-        assertTrue(Grader.correctAt(notCovered, madeUp, Grader.grade(notCovered, madeUp), 0.5), "gate saves it");
+        assertTrue(Grader.correctAt(notCovered, Grader.grade(notCovered, madeUp), true), "gate saves it");
+        assertFalse(Grader.correctAt(notCovered, Grader.grade(notCovered, madeUp), false), "made-up answer shown");
     }
 
     @Test
     void apiAnswersFromRetrievalWhenNoModelKeyIsSet() throws Exception {
         ChatClient.Builder builder = ChatClient.builder(org.mockito.Mockito.mock(ChatModel.class));
-        SpecAnswerService service = new SpecAnswerService(CoreTest.INDEX, builder, "", "test-model");
+        SpecAnswerService service = new SpecAnswerService(CoreTest.INDEX, new org.springframework.beans.factory.support.StaticListableBeanFactory()
+                .getBeanProvider(ca.specdesk.search.SemanticIndex.class), builder, "", "test-model", 1.0);
         MockMvc mvc = MockMvcBuilders.standaloneSetup(new AskController(service)).build();
         mvc.perform(post("/api/ask").contentType(MediaType.APPLICATION_JSON)
                 .content("{\"question\":\"In CA Baseline, which profile must MedicationRequest.subject point to?\"}"))

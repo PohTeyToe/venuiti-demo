@@ -60,9 +60,8 @@ public final class Grader {
         return new Grade(checks.stream().allMatch(Check::pass), checks);
     }
 
-    /** Whether the system's final behaviour on this question was right when the gate sits at {@code threshold}. */
-    public static boolean correctAt(Question q, AskResponse r, Grade g, double threshold) {
-        boolean gateDeclines = r.coverage() < threshold;
+    /** Whether the system's final behaviour on this question was right, given whether the gate declined it. */
+    public static boolean correctAt(Question q, Grade g, boolean gateDeclines) {
         if (!q.covered()) {
             return gateDeclines || g.pass();
         }
