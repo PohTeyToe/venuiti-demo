@@ -134,20 +134,16 @@ AnswerDraft draft = chat.prompt()
         .call()
         .entity(AnswerDraft.class);
 List&lt;Checked&gt; checked = CitationChecker.check(draft.citations(), given);
-if (!draft.covered()) {
-    status = "declined-by-model";
-} else if (checked.stream().noneMatch(Checked::verified)) {
-    status = "unsupported";
-} else {
-    status = "answered";
-}</code></pre>
+// status(...): declined-by-model if Claude says the passages don't cover it,
+// unsupported if there are no citations or any one quote fails, else answered
+return new AskResponse(question, status(draft.covered(), checked), ...);</code></pre>
       </figure>
     </div>
 
     <div class="measured">
       <h3>Measured</h3>
       <dl class="facts" id="facts"></dl>
-      <p class="note">The answer key (<a href="https://github.com/PohTeyToe/venuiti-demo/blob/main/src/main/resources/eval/questions.json">src/main/resources/eval/questions.json</a>) says which questions the specs cover and which passages and facts a right answer needs. It was written and committed before the first run.</p>
+      <p class="note">The answer key (<a href="https://github.com/PohTeyToe/venuiti-demo/blob/main/src/main/resources/eval/questions.json">src/main/resources/eval/questions.json</a>) says which questions the specs cover and which passages and key terms a passing answer needs. It was written and committed before the first run.</p>
       <p id="tuning-note"></p>
     </div>
 

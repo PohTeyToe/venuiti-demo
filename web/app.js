@@ -96,11 +96,11 @@ function outcome(run, t) {
 }
 
 const OUTCOMES = {
-  answered: "Right answer shown",
+  answered: "Shown, passed the grade",
   declined: "Rightly declined",
   blocked: "Answerable, blocked by the gate",
   missed: "Answerable, Claude declined",
-  wrong: "Wrong answer shown",
+  wrong: "Shown, failed the grade",
 };
 
 // ---------- shared meter (coverage against the gate) ----------
@@ -661,9 +661,9 @@ function makeGate() {
     const n = state.runs.length;
     stats.replaceChildren(
       ...[
-        ["Right outcomes", `${counts.answered + counts.declined} of ${n}`, "o-answered"],
+        ["Passed the grade", `${counts.answered + counts.declined} of ${n}`, "o-answered"],
         ["Answerable questions the gate blocks", counts.blocked, "o-blocked"],
-        ["Wrong answers shown", counts.wrong, "o-wrong"],
+        ["Shown but failed the grade", counts.wrong, "o-wrong"],
         ["Model calls skipped", `${skipped} of ${n}`, ""],
       ].map(([k, v, cls]) => el("div", { class: `stat ${cls}` }, el("dt", { text: k }), el("dd", { text: String(v) }))),
     );
@@ -678,8 +678,8 @@ function makeGate() {
   const uncovered = state.runs.filter((r) => !r.expected.covered).length;
   $("#gate-note").textContent =
     wrongAtZero === 0
-      ? `Claude declined ${declinedUncovered} of the ${uncovered} uncovered questions on its own and showed no wrong answer, so on this set raising the gate only saves model calls and can only block answers.`
-      : `With the gate fully open, ${wrongAtZero} wrong answers would be shown.`;
+      ? `Claude declined ${declinedUncovered} of the ${uncovered} uncovered questions on its own and showed no answer that failed the grade, so on this set raising the gate only saves model calls and can only block answers.`
+      : `With the gate fully open, ${wrongAtZero} answers that failed the grade would be shown.`;
   new ResizeObserver(layout).observe(plot);
 }
 
