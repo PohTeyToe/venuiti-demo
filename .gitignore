@@ -1,0 +1,10 @@
+target/
+.env
+.env.*
+*.log
+BRIEF.md
+REVIEW.md
+review/
+web/data/raw-runs.json.bak
+.vercel
+node_modules/
