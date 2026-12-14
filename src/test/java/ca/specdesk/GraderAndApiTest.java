@@ -66,7 +66,7 @@ class GraderAndApiTest {
         SpecAnswerService service = new SpecAnswerService(CoreTest.INDEX, builder, "", "test-model");
         MockMvc mvc = MockMvcBuilders.standaloneSetup(new AskController(service)).build();
         mvc.perform(post("/api/ask").contentType(MediaType.APPLICATION_JSON)
-                .content("{\"question\":\"Which profile must MedicationRequest.subject point to?\"}"))
+                .content("{\"question\":\"In CA Baseline, which profile must MedicationRequest.subject point to?\"}"))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.status").value("retrieval-only"))
                 .andExpect(jsonPath("$.sources[0].id").value("ca/medicationrequest/MedicationRequest.subject"));
