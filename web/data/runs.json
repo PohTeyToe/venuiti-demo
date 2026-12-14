@@ -3,6 +3,7 @@
     "model" : "claude-sonnet-5-5",
     "note" : "Recorded from the Spring Boot service with the gate off, so every question has Claude's answer. The gate is applied afterwards from each question's coverage.",
     "recordedAt" : "2026-12-14T05:13:58Z",
+    "retrieval" : "lexical",
     "threshold" : 0.35,
     "thresholdBeforeTuning" : 0.5,
     "tuningRounds" : 1
