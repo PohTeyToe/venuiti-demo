@@ -30,8 +30,8 @@ import ca.specdesk.search.SemanticIndex;
 @Service
 public class SpecAnswerService {
 
-    // Was 0.5 before the first run. Moved to 0.35 after one look at the 33 test questions, where 0.5 blocked five
-    // answerable ones (q03, q06, q08, q12, q14). eval/heldout.json was written after that change to test it fresh.
+    // Was 0.5 before the first run. Moved to 0.35 after one look at the 33 test questions, where 0.5 blocked six
+    // answerable ones (q03, q05, q06, q08, q12, q14). eval/heldout.json was written after that change to test it fresh.
     public static final double DEFAULT_THRESHOLD = 0.35;
 
     static final String SYSTEM = """
