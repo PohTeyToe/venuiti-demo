@@ -1,0 +1,435 @@
+{
+  "lexicalThreshold" : 0.35,
+  "model" : "sentence-transformers/all-MiniLM-L6-v2 (ONNX, Spring AI TransformersEmbeddingModel)",
+  "questions" : {
+    "heldout" : [ {
+      "coverage" : 0.6241786790389008,
+      "covered" : true,
+      "hybridRank" : 1,
+      "id" : "h01",
+      "lexicalRank" : 1,
+      "similarity" : 0.6721299557466558
+    }, {
+      "coverage" : 0.19312290541084975,
+      "covered" : true,
+      "hybridRank" : 3,
+      "id" : "h02",
+      "lexicalRank" : 5,
+      "similarity" : 0.4437294740998801
+    }, {
+      "coverage" : 0.5934234319871367,
+      "covered" : true,
+      "hybridRank" : 1,
+      "id" : "h03",
+      "lexicalRank" : 1,
+      "similarity" : 0.7197789455354754
+    }, {
+      "coverage" : 0.634032525913808,
+      "covered" : true,
+      "hybridRank" : 1,
+      "id" : "h04",
+      "lexicalRank" : 1,
+      "similarity" : 0.5700520801362812
+    }, {
+      "coverage" : 0.6245411329456961,
+      "covered" : true,
+      "hybridRank" : 1,
+      "id" : "h05",
+      "lexicalRank" : 1,
+      "similarity" : 0.6674368771844233
+    }, {
+      "coverage" : 1.0,
+      "covered" : true,
+      "hybridRank" : 1,
+      "id" : "h06",
+      "lexicalRank" : 1,
+      "similarity" : 0.83295092056802
+    }, {
+      "coverage" : 0.6075699802030854,
+      "covered" : true,
+      "hybridRank" : 2,
+      "id" : "h07",
+      "lexicalRank" : 1,
+      "similarity" : 0.6113108630274653
+    }, {
+      "coverage" : 0.7412168953552764,
+      "covered" : true,
+      "hybridRank" : 1,
+      "id" : "h08",
+      "lexicalRank" : 1,
+      "similarity" : 0.6968647889760234
+    }, {
+      "coverage" : 0.6933722269833574,
+      "covered" : true,
+      "hybridRank" : 1,
+      "id" : "h09",
+      "lexicalRank" : 1,
+      "similarity" : 0.810342553398366
+    }, {
+      "coverage" : 0.16141062809156728,
+      "covered" : false,
+      "hybridRank" : null,
+      "id" : "x01",
+      "lexicalRank" : null,
+      "similarity" : 0.5205573622576481
+    }, {
+      "coverage" : 0.2908327912666927,
+      "covered" : false,
+      "hybridRank" : null,
+      "id" : "x02",
+      "lexicalRank" : null,
+      "similarity" : 0.3742242384572691
+    }, {
+      "coverage" : 0.392160259863737,
+      "covered" : false,
+      "hybridRank" : null,
+      "id" : "x03",
+      "lexicalRank" : null,
+      "similarity" : 0.40326827065260373
+    }, {
+      "coverage" : 0.3279384708208091,
+      "covered" : false,
+      "hybridRank" : null,
+      "id" : "x04",
+      "lexicalRank" : null,
+      "similarity" : 0.6015268347475441
+    } ],
+    "paraphrase" : [ {
+      "coverage" : 0.797545698429723,
+      "covered" : true,
+      "hybridRank" : 1,
+      "id" : "p01",
+      "lexicalRank" : 1,
+      "similarity" : 0.4641612761670409
+    }, {
+      "coverage" : 0.576480576285999,
+      "covered" : true,
+      "hybridRank" : null,
+      "id" : "p02",
+      "lexicalRank" : 4,
+      "similarity" : 0.4820855970206857
+    }, {
+      "coverage" : 0.3704636659143015,
+      "covered" : true,
+      "hybridRank" : 1,
+      "id" : "p03",
+      "lexicalRank" : 1,
+      "similarity" : 0.5634145004670176
+    }, {
+      "coverage" : 0.5874856087248823,
+      "covered" : true,
+      "hybridRank" : 1,
+      "id" : "p04",
+      "lexicalRank" : 1,
+      "similarity" : 0.40443506219599196
+    }, {
+      "coverage" : 0.3660407364309834,
+      "covered" : true,
+      "hybridRank" : 3,
+      "id" : "p05",
+      "lexicalRank" : null,
+      "similarity" : 0.38972301091179845
+    }, {
+      "coverage" : 0.301595286867259,
+      "covered" : true,
+      "hybridRank" : null,
+      "id" : "p06",
+      "lexicalRank" : null,
+      "similarity" : 0.520030947499688
+    }, {
+      "coverage" : 0.22500604430069704,
+      "covered" : true,
+      "hybridRank" : null,
+      "id" : "p07",
+      "lexicalRank" : 3,
+      "similarity" : 0.43338021871355126
+    }, {
+      "coverage" : 0.236177455231227,
+      "covered" : false,
+      "hybridRank" : null,
+      "id" : "y01",
+      "lexicalRank" : null,
+      "similarity" : 0.38760658416012317
+    }, {
+      "coverage" : 0.27148143760927956,
+      "covered" : false,
+      "hybridRank" : null,
+      "id" : "y02",
+      "lexicalRank" : null,
+      "similarity" : 0.4254962978705734
+    }, {
+      "coverage" : 0.3148877025559769,
+      "covered" : false,
+      "hybridRank" : null,
+      "id" : "y03",
+      "lexicalRank" : null,
+      "similarity" : 0.3414878463829216
+    } ],
+    "questions" : [ {
+      "coverage" : 0.6663578252959719,
+      "covered" : true,
+      "hybridRank" : 1,
+      "id" : "q01",
+      "lexicalRank" : 1,
+      "similarity" : 0.8340819442635106
+    }, {
+      "coverage" : 0.7682605766840209,
+      "covered" : true,
+      "hybridRank" : 1,
+      "id" : "q02",
+      "lexicalRank" : 1,
+      "similarity" : 0.7796161817702654
+    }, {
+      "coverage" : 0.4504979820091702,
+      "covered" : true,
+      "hybridRank" : 1,
+      "id" : "q03",
+      "lexicalRank" : 1,
+      "similarity" : 0.7177475769291085
+    }, {
+      "coverage" : 0.5813930349884969,
+      "covered" : true,
+      "hybridRank" : 2,
+      "id" : "q04",
+      "lexicalRank" : 2,
+      "similarity" : 0.7269132630787053
+    }, {
+      "coverage" : 0.49877427648623535,
+      "covered" : true,
+      "hybridRank" : 3,
+      "id" : "q05",
+      "lexicalRank" : 2,
+      "similarity" : 0.6769007160057063
+    }, {
+      "coverage" : 0.46173547993772657,
+      "covered" : true,
+      "hybridRank" : null,
+      "id" : "q06",
+      "lexicalRank" : 1,
+      "similarity" : 0.718866937493635
+    }, {
+      "coverage" : 0.7012551053510444,
+      "covered" : true,
+      "hybridRank" : 1,
+      "id" : "q07",
+      "lexicalRank" : 1,
+      "similarity" : 0.6274881503147729
+    }, {
+      "coverage" : 0.41301967356819824,
+      "covered" : true,
+      "hybridRank" : 1,
+      "id" : "q08",
+      "lexicalRank" : 1,
+      "similarity" : 0.5772906586066242
+    }, {
+      "coverage" : 0.6066751137141783,
+      "covered" : true,
+      "hybridRank" : 1,
+      "id" : "q09",
+      "lexicalRank" : 1,
+      "similarity" : 0.7229218049028733
+    }, {
+      "coverage" : 0.7173150044759536,
+      "covered" : true,
+      "hybridRank" : 1,
+      "id" : "q10",
+      "lexicalRank" : 1,
+      "similarity" : 0.7698763683688434
+    }, {
+      "coverage" : 0.6090416453186969,
+      "covered" : true,
+      "hybridRank" : 1,
+      "id" : "q11",
+      "lexicalRank" : 2,
+      "similarity" : 0.8153122280928908
+    }, {
+      "coverage" : 0.3738273698546129,
+      "covered" : true,
+      "hybridRank" : 1,
+      "id" : "q12",
+      "lexicalRank" : 1,
+      "similarity" : 0.7004791220117088
+    }, {
+      "coverage" : 0.6539803120855546,
+      "covered" : true,
+      "hybridRank" : 1,
+      "id" : "q13",
+      "lexicalRank" : 1,
+      "similarity" : 0.8142829183093011
+    }, {
+      "coverage" : 0.4832480800973895,
+      "covered" : true,
+      "hybridRank" : 4,
+      "id" : "q14",
+      "lexicalRank" : 4,
+      "similarity" : 0.5442961760039361
+    }, {
+      "coverage" : 0.797976059540325,
+      "covered" : true,
+      "hybridRank" : 4,
+      "id" : "q15",
+      "lexicalRank" : 3,
+      "similarity" : 0.7516392367753887
+    }, {
+      "coverage" : 1.0,
+      "covered" : true,
+      "hybridRank" : 1,
+      "id" : "q16",
+      "lexicalRank" : 1,
+      "similarity" : 0.6762219355870004
+    }, {
+      "coverage" : 1.0,
+      "covered" : true,
+      "hybridRank" : 1,
+      "id" : "q17",
+      "lexicalRank" : 1,
+      "similarity" : 0.8416182073946228
+    }, {
+      "coverage" : 0.6250376078441258,
+      "covered" : true,
+      "hybridRank" : 1,
+      "id" : "q18",
+      "lexicalRank" : 1,
+      "similarity" : 0.711352617005292
+    }, {
+      "coverage" : 0.6299362601507112,
+      "covered" : true,
+      "hybridRank" : 1,
+      "id" : "q19",
+      "lexicalRank" : 1,
+      "similarity" : 0.6813445537684443
+    }, {
+      "coverage" : 0.8795545963121489,
+      "covered" : true,
+      "hybridRank" : 1,
+      "id" : "q20",
+      "lexicalRank" : 1,
+      "similarity" : 0.6179380704112006
+    }, {
+      "coverage" : 0.6675941130901286,
+      "covered" : true,
+      "hybridRank" : 1,
+      "id" : "q21",
+      "lexicalRank" : 1,
+      "similarity" : 0.7030183510228387
+    }, {
+      "coverage" : 0.8776625362753936,
+      "covered" : true,
+      "hybridRank" : 1,
+      "id" : "q22",
+      "lexicalRank" : 1,
+      "similarity" : 0.7791572219117197
+    }, {
+      "coverage" : 0.7568976278112356,
+      "covered" : true,
+      "hybridRank" : 2,
+      "id" : "q23",
+      "lexicalRank" : 3,
+      "similarity" : 0.762572461153325
+    }, {
+      "coverage" : 0.8889190982410192,
+      "covered" : true,
+      "hybridRank" : 6,
+      "id" : "q24",
+      "lexicalRank" : 1,
+      "similarity" : 0.7455033607369425
+    }, {
+      "coverage" : 0.7219231492698035,
+      "covered" : true,
+      "hybridRank" : null,
+      "id" : "q25",
+      "lexicalRank" : 1,
+      "similarity" : 0.6612629610625205
+    }, {
+      "coverage" : 0.3542645677517429,
+      "covered" : false,
+      "hybridRank" : null,
+      "id" : "n01",
+      "lexicalRank" : null,
+      "similarity" : 0.42682695289591954
+    }, {
+      "coverage" : 0.31509108111576434,
+      "covered" : false,
+      "hybridRank" : null,
+      "id" : "n02",
+      "lexicalRank" : null,
+      "similarity" : 0.6155796482199162
+    }, {
+      "coverage" : 0.2305760307255968,
+      "covered" : false,
+      "hybridRank" : null,
+      "id" : "n03",
+      "lexicalRank" : null,
+      "similarity" : 0.540776203858225
+    }, {
+      "coverage" : 0.24389285082428344,
+      "covered" : false,
+      "hybridRank" : null,
+      "id" : "n04",
+      "lexicalRank" : null,
+      "similarity" : 0.5049422835859393
+    }, {
+      "coverage" : 0.2872655538142505,
+      "covered" : false,
+      "hybridRank" : null,
+      "id" : "n05",
+      "lexicalRank" : null,
+      "similarity" : 0.4678008958998383
+    }, {
+      "coverage" : 0.2231766419311104,
+      "covered" : false,
+      "hybridRank" : null,
+      "id" : "n06",
+      "lexicalRank" : null,
+      "similarity" : 0.5855319269360444
+    }, {
+      "coverage" : 0.20456602909814434,
+      "covered" : false,
+      "hybridRank" : null,
+      "id" : "n07",
+      "lexicalRank" : null,
+      "similarity" : 0.2954450612002958
+    }, {
+      "coverage" : 0.2757905288003598,
+      "covered" : false,
+      "hybridRank" : null,
+      "id" : "n08",
+      "lexicalRank" : null,
+      "similarity" : 0.5079173355140102
+    } ]
+  },
+  "semanticThreshold" : 0.63,
+  "semanticThresholdRule" : "highest similarity of an uncovered question in the 33 test questions, plus 0.01",
+  "summary" : {
+    "heldout" : {
+      "answerableBlockedHybridGate" : 1,
+      "answerableBlockedLexicalGate" : 1,
+      "covered" : 9,
+      "expectedInTop6Hybrid" : 9,
+      "expectedInTop6Lexical" : 9,
+      "questions" : 13,
+      "uncoveredPassingHybridGate" : 1,
+      "uncoveredPassingLexicalGate" : 1
+    },
+    "paraphrase" : {
+      "answerableBlockedHybridGate" : 2,
+      "answerableBlockedLexicalGate" : 2,
+      "covered" : 7,
+      "expectedInTop6Hybrid" : 4,
+      "expectedInTop6Lexical" : 5,
+      "questions" : 10,
+      "uncoveredPassingHybridGate" : 0,
+      "uncoveredPassingLexicalGate" : 0
+    },
+    "questions" : {
+      "answerableBlockedHybridGate" : 0,
+      "answerableBlockedLexicalGate" : 0,
+      "covered" : 25,
+      "expectedInTop6Hybrid" : 23,
+      "expectedInTop6Lexical" : 25,
+      "questions" : 33,
+      "uncoveredPassingHybridGate" : 1,
+      "uncoveredPassingLexicalGate" : 1
+    }
+  }
+}

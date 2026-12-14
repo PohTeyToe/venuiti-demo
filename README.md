@@ -34,12 +34,22 @@ Everything below is in `web/data/` and comes from the graders in `src/main/java/
 
 What the gate shows here: Claude declined every uncovered question on its own, so on these sets the gate saved model calls and caught nothing Claude didn't. Its real cost is the paraphrase miss.
 
+### Embeddings experiment: tried, didn't help
+
+The posting names embeddings, and h02 looked like the case for them. `--specdesk.retrieval=hybrid` adds a local embedding model (all-MiniLM-L6-v2 through Spring AI's `TransformersEmbeddingModel`, ONNX, no key) and fuses its top 20 with the BM25 top 20 by reciprocal rank. Before it first ran I fixed two things: a 10-question reworded set (`eval/paraphrase.json`, 7 covered, 3 not), and the rule for its gate threshold (the highest similarity any uncovered test question reaches, plus 0.01, which came out at 0.63).
+
+- **Retrieval** (`embeddings.json`): the expected passage was in the top 6 for 25 of 25 covered test questions with BM25 alone and 23 of 25 hybrid; 9 of 9 both ways on the held-out set; 5 of 7 BM25 and 4 of 7 hybrid on the reworded set.
+- **Gate:** the embedding side let nothing extra through on any set, h02 included. Uncovered questions reached 0.62 similarity while reworded covered ones sat between 0.39 and 0.56, so this model can't tell them apart.
+- **Claude on the reworded set, gate off:** 8 of 10 with BM25 (`paraphrase-runs.json`), 7 of 10 hybrid (`paraphrase-hybrid-runs.json`). Hybrid found `Patient.deceased[x]` for p05 and lost `groupIdentifier` for p07. On p02 the hybrid passages had no `MedicationDispense.daysSupply`, so Claude answered with the prescription-side `expectedSupplyDuration`. That's true, but the key asked for `daysSupply`, so it counts as a miss. Every other miss was Claude saying the passages don't cover it, not a wrong answer.
+
+So BM25 stays the default. A small general-purpose embedding model doesn't know that "not to give a drug" means `doNotPerform`. Next I'd try a larger embedding model, or a lower lexical gate that hands Claude more borderline questions, since Claude has declined every uncovered one so far.
+
 ## Run it
 
-Java 21 and Maven 3.9.
+Java 21 and Maven 3.9. The jar is about 250 MB because the optional embedding mode bundles ONNX Runtime.
 
 ```bash
-mvn package                                   # build and run the 10 tests
+mvn package                                   # build and run the tests
 java -jar target/spec-desk-0.1.0.jar          # API on :8080; with no key, /api/ask returns retrieval and gate only
 ANTHROPIC_API_KEY=sk-ant-... java -jar target/spec-desk-0.1.0.jar   # full path with Claude
 
@@ -52,6 +62,8 @@ node scripts/parity.mjs                  # JavaScript port vs Java
 $J --eval=web/data                       # re-record the 33 runs (calls Claude), then grade
 $J --eval=web/data --set=heldout         # the held-out 13
 $J --regrade=web/data                    # grade the saved runs again, no model calls
+$J --specdesk.retrieval=hybrid --embed-report=web/data     # BM25 vs hybrid retrieval, no model calls
+$J --specdesk.retrieval=hybrid --specdesk.semantic-threshold=0.63 --eval=web/data --set=paraphrase
 bash scripts/fetch-sources.sh            # re-download the pinned spec files
 ```
 

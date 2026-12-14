@@ -1,0 +1,760 @@
+{
+  "model" : "claude-sonnet-5-5",
+  "recordedAt" : "2026-12-14T05:25:43Z",
+  "runs" : [ {
+    "question" : {
+      "id" : "p01",
+      "question" : "How do I record the date a prescription was written?",
+      "covered" : true,
+      "sources" : [ "r4/MedicationRequest.authoredOn" ],
+      "facts" : [ "authoredOn" ],
+      "why" : "authoredOn, when the request was initially authored."
+    },
+    "response" : {
+      "question" : "How do I record the date a prescription was written?",
+      "status" : "answered",
+      "coverage" : 0.798,
+      "threshold" : 0.0,
+      "sources" : [ {
+        "id" : "r4/MedicationRequest.authoredOn",
+        "kind" : "r4-element",
+        "title" : "FHIR R4 MedicationRequest: MedicationRequest.authoredOn",
+        "url" : "https://hl7.org/fhir/R4/medicationrequest-definitions.html#MedicationRequest.authoredOn",
+        "score" : 12.774,
+        "coverage" : 0.798,
+        "text" : "FHIR R4 (4.0.1) core MedicationRequest element MedicationRequest.authoredOn.\nCardinality: 0..1\nType: dateTime\nIn summary view: true\nShort: When request was initially authored\nDefinition: The date (and perhaps time) when the prescription was initially written or authored on."
+      }, {
+        "id" : "r4/MedicationRequest.dispenseRequest.validityPeriod",
+        "kind" : "r4-element",
+        "title" : "FHIR R4 MedicationRequest: MedicationRequest.dispenseRequest.validityPeriod",
+        "url" : "https://hl7.org/fhir/R4/medicationrequest-definitions.html#MedicationRequest.dispenseRequest.validityPeriod",
+        "score" : 8.637,
+        "coverage" : 0.429,
+        "text" : "FHIR R4 (4.0.1) core MedicationRequest element MedicationRequest.dispenseRequest.validityPeriod.\nCardinality: 0..1\nType: Period\nShort: Time period supply is authorized for\nDefinition: This indicates the validity period of a prescription (stale dating the Prescription).\nComment: It reflects the prescribers' perspective for the validity of the prescription. Dispenses must not be made against the prescription outside of this period. The lower-bound of the Dispensing Window signifies the earliest date that the prescription can be filled for the first time. If an upper-bound is not specified then the Prescription is open-ended or will default to a stale-date based on regulations."
+      }, {
+        "id" : "r4/MedicationRequest.reasonReference",
+        "kind" : "r4-element",
+        "title" : "FHIR R4 MedicationRequest: MedicationRequest.reasonReference",
+        "url" : "https://hl7.org/fhir/R4/medicationrequest-definitions.html#MedicationRequest.reasonReference",
+        "score" : 7.697,
+        "coverage" : 0.589,
+        "text" : "FHIR R4 (4.0.1) core MedicationRequest element MedicationRequest.reasonReference.\nCardinality: 0..*\nType: Reference(Condition (FHIR R4 core) | Observation (FHIR R4 core))\nShort: Condition or observation that supports why the prescription is being written\nDefinition: Condition or observation that supports why the medication was ordered.\nComment: This is a reference to a condition or observation that is the reason for the medication order.  If only a code exists, use reasonCode."
+      }, {
+        "id" : "r4/Practitioner.active",
+        "kind" : "r4-element",
+        "title" : "FHIR R4 Practitioner: Practitioner.active",
+        "url" : "https://hl7.org/fhir/R4/practitioner-definitions.html#Practitioner.active",
+        "score" : 6.852,
+        "coverage" : 0.411,
+        "text" : "FHIR R4 (4.0.1) core Practitioner element Practitioner.active.\nCardinality: 0..1\nType: boolean\nIn summary view: true\nShort: Whether this practitioner's record is in active use\nDefinition: Whether this practitioner's record is in active use.\nComment: If the practitioner is not in use by one organization, then it should mark the period on the PractitonerRole with an end date (even if they are active) as they may be active in another role."
+      }, {
+        "id" : "r4/Practitioner.birthDate",
+        "kind" : "r4-element",
+        "title" : "FHIR R4 Practitioner: Practitioner.birthDate",
+        "url" : "https://hl7.org/fhir/R4/practitioner-definitions.html#Practitioner.birthDate",
+        "score" : 5.457,
+        "coverage" : 0.209,
+        "text" : "FHIR R4 (4.0.1) core Practitioner element Practitioner.birthDate.\nCardinality: 0..1\nType: date\nIn summary view: true\nShort: The date  on which the practitioner was born\nDefinition: The date of birth for the practitioner."
+      }, {
+        "id" : "r4/MedicationRequest.priorPrescription",
+        "kind" : "r4-element",
+        "title" : "FHIR R4 MedicationRequest: MedicationRequest.priorPrescription",
+        "url" : "https://hl7.org/fhir/R4/medicationrequest-definitions.html#MedicationRequest.priorPrescription",
+        "score" : 5.367,
+        "coverage" : 0.22,
+        "text" : "FHIR R4 (4.0.1) core MedicationRequest element MedicationRequest.priorPrescription.\nCardinality: 0..1\nType: Reference(MedicationRequest (FHIR R4 core))\nShort: An order/prescription that is being replaced\nDefinition: A link to a resource representing an earlier order related order or prescription."
+      } ],
+      "answer" : "Use MedicationRequest.authoredOn, a dateTime with cardinality 0..1. It holds the date (and perhaps time) when the prescription was initially written or authored. The passages provided include no CA Baseline change for this element, so the FHIR R4 definition applies.",
+      "citations" : [ {
+        "sourceId" : "r4/MedicationRequest.authoredOn",
+        "quote" : "The date (and perhaps time) when the prescription was initially written or authored on.",
+        "verified" : true,
+        "reason" : "quote found in the passage"
+      }, {
+        "sourceId" : "r4/MedicationRequest.authoredOn",
+        "quote" : "Cardinality: 0..1",
+        "verified" : true,
+        "reason" : "quote found in the passage"
+      } ],
+      "model" : "claude-sonnet-5-5",
+      "latencyMs" : 4287,
+      "similarity" : null
+    }
+  }, {
+    "question" : {
+      "id" : "p02",
+      "question" : "Where do I put how long a dispensed supply should last?",
+      "covered" : true,
+      "sources" : [ "r4/MedicationDispense.daysSupply" ],
+      "facts" : [ "daysSupply" ],
+      "why" : "daysSupply, amount of medication expressed as a timing amount."
+    },
+    "response" : {
+      "question" : "Where do I put how long a dispensed supply should last?",
+      "status" : "answered",
+      "coverage" : 0.576,
+      "threshold" : 0.0,
+      "sources" : [ {
+        "id" : "r4/MedicationRequest.dispenseRequest.expectedSupplyDuration",
+        "kind" : "r4-element",
+        "title" : "FHIR R4 MedicationRequest: MedicationRequest.dispenseRequest.expectedSupplyDuration",
+        "url" : "https://hl7.org/fhir/R4/medicationrequest-definitions.html#MedicationRequest.dispenseRequest.expectedSupplyDuration",
+        "score" : 13.845,
+        "coverage" : 0.576,
+        "text" : "FHIR R4 (4.0.1) core MedicationRequest element MedicationRequest.dispenseRequest.expectedSupplyDuration.\nCardinality: 0..1\nType: Duration\nShort: Number of days supply per dispense\nDefinition: Identifies the period time over which the supplied product is expected to be used, or the length of time the dispense is expected to last.\nComment: In some situations, this attribute may be used instead of quantity to identify the amount supplied by how long it is expected to last, rather than the physical quantity issued, e.g. 90 days supply of medication (based on an ordered dosage). When possible, it is always better to specify quantity, as this tends to be more precise. expectedSupplyDuration will always be an estimate that can be influenced by external factors."
+      }, {
+        "id" : "r4/MedicationRequest.dispenseRequest.quantity",
+        "kind" : "r4-element",
+        "title" : "FHIR R4 MedicationRequest: MedicationRequest.dispenseRequest.quantity",
+        "url" : "https://hl7.org/fhir/R4/medicationrequest-definitions.html#MedicationRequest.dispenseRequest.quantity",
+        "score" : 7.519,
+        "coverage" : 0.338,
+        "text" : "FHIR R4 (4.0.1) core MedicationRequest element MedicationRequest.dispenseRequest.quantity.\nCardinality: 0..1\nType: Quantity\nShort: Amount of medication to supply per dispense\nDefinition: The amount that is to be dispensed for one fill."
+      }, {
+        "id" : "r4/MedicationDispense",
+        "kind" : "r4-element",
+        "title" : "FHIR R4 MedicationDispense: MedicationDispense",
+        "url" : "https://hl7.org/fhir/R4/medicationdispense-definitions.html#MedicationDispense",
+        "score" : 7.365,
+        "coverage" : 0.504,
+        "text" : "FHIR R4 (4.0.1) core MedicationDispense element MedicationDispense.\nCardinality: 0..*\nShort: Dispensing a medication to a named patient\nDefinition: Indicates that a medication product is to be or has been dispensed for a named person/patient.  This includes a description of the medication product (supply) provided and the instructions for administering the medication.  The medication dispense is the result of a pharmacy system responding to a medication order.\nConstraint dom-2 (error): If the resource is contained in another resource, it SHALL NOT contain nested Resources\nConstraint dom-3 (error): If the resource is contained in another resource, it SHALL be referred to from elsewhere in the resource or SHALL refer to the containing resource\nConstraint dom-4 (error): If a resource is contained in another resource, it SHALL NOT have a meta.versionId or a meta.lastUpdated\nConstraint dom-5 (error): If a resource is contained in another resource, it SHALL NOT have a security label\nConstraint dom-6 (warning): A resource should have narrative for robust management\nConstraint mdd-1 (error): whenHandedOver cannot be before whenPrepared"
+      }, {
+        "id" : "r4/MedicationDispense.daysSupply",
+        "kind" : "r4-element",
+        "title" : "FHIR R4 MedicationDispense: MedicationDispense.daysSupply",
+        "url" : "https://hl7.org/fhir/R4/medicationdispense-definitions.html#MedicationDispense.daysSupply",
+        "score" : 6.199,
+        "coverage" : 0.184,
+        "text" : "FHIR R4 (4.0.1) core MedicationDispense element MedicationDispense.daysSupply.\nCardinality: 0..1\nType: Quantity\nShort: Amount of medication expressed as a timing amount\nDefinition: The amount of medication expressed as a timing amount."
+      }, {
+        "id" : "r4/MedicationAdministration",
+        "kind" : "r4-element",
+        "title" : "FHIR R4 MedicationAdministration: MedicationAdministration",
+        "url" : "https://hl7.org/fhir/R4/medicationadministration-definitions.html#MedicationAdministration",
+        "score" : 5.937,
+        "coverage" : 0.393,
+        "text" : "FHIR R4 (4.0.1) core MedicationAdministration element MedicationAdministration.\nCardinality: 0..*\nShort: Administration of medication to a patient\nDefinition: Describes the event of a patient consuming or otherwise being administered a medication.  This may be as simple as swallowing a tablet or it may be a long running infusion.  Related resources tie this event to the authorizing prescription, and the specific encounter between patient and health care practitioner.\nConstraint dom-2 (error): If the resource is contained in another resource, it SHALL NOT contain nested Resources\nConstraint dom-3 (error): If the resource is contained in another resource, it SHALL be referred to from elsewhere in the resource or SHALL refer to the containing resource\nConstraint dom-4 (error): If a resource is contained in another resource, it SHALL NOT have a meta.versionId or a meta.lastUpdated\nConstraint dom-5 (error): If a resource is contained in another resource, it SHALL NOT have a security label\nConstraint dom-6 (warning): A resource should have narrative for robust management"
+      }, {
+        "id" : "r4/MedicationRequest",
+        "kind" : "r4-element",
+        "title" : "FHIR R4 MedicationRequest: MedicationRequest",
+        "url" : "https://hl7.org/fhir/R4/medicationrequest-definitions.html#MedicationRequest",
+        "score" : 5.126,
+        "coverage" : 0.349,
+        "text" : "FHIR R4 (4.0.1) core MedicationRequest element MedicationRequest.\nCardinality: 0..*\nShort: Ordering of medication for patient or group\nDefinition: An order or request for both supply of the medication and the instructions for administration of the medication to a patient. The resource is called \"MedicationRequest\" rather than \"MedicationPrescription\" or \"MedicationOrder\" to generalize the use across inpatient and outpatient settings, including care plans, etc., and to harmonize with workflow patterns.\nConstraint dom-2 (error): If the resource is contained in another resource, it SHALL NOT contain nested Resources\nConstraint dom-3 (error): If the resource is contained in another resource, it SHALL be referred to from elsewhere in the resource or SHALL refer to the containing resource\nConstraint dom-4 (error): If a resource is contained in another resource, it SHALL NOT have a meta.versionId or a meta.lastUpdated\nConstraint dom-5 (error): If a resource is contained in another resource, it SHALL NOT have a security label\nConstraint dom-6 (warning): A resource should have narrative for robust management"
+      } ],
+      "answer" : "It depends on the resource. On a prescription, use MedicationRequest.dispenseRequest.expectedSupplyDuration (0..1 Duration), though quantity is preferred when possible. On a dispense record, use MedicationDispense.daysSupply (0..1 Quantity). The passages show no Canadian profile changes to these elements.",
+      "citations" : [ {
+        "sourceId" : "r4/MedicationRequest.dispenseRequest.expectedSupplyDuration",
+        "quote" : "Identifies the period time over which the supplied product is expected to be used, or the length of time the dispense is expected to last.",
+        "verified" : true,
+        "reason" : "quote found in the passage"
+      }, {
+        "sourceId" : "r4/MedicationRequest.dispenseRequest.expectedSupplyDuration",
+        "quote" : "When possible, it is always better to specify quantity, as this tends to be more precise.",
+        "verified" : true,
+        "reason" : "quote found in the passage"
+      }, {
+        "sourceId" : "r4/MedicationDispense.daysSupply",
+        "quote" : "The amount of medication expressed as a timing amount.",
+        "verified" : true,
+        "reason" : "quote found in the passage"
+      } ],
+      "model" : "claude-sonnet-5-5",
+      "latencyMs" : 3354,
+      "similarity" : null
+    }
+  }, {
+    "question" : {
+      "id" : "p03",
+      "question" : "How do I show a medication came from the patient's own report instead of the original record?",
+      "covered" : true,
+      "sources" : [ "r4/MedicationRequest.reported[x]", "ca/medicationrequest/MedicationRequest.reported[x]" ],
+      "facts" : [ "reported" ],
+      "why" : "reported[x], reported rather than primary record."
+    },
+    "response" : {
+      "question" : "How do I show a medication came from the patient's own report instead of the original record?",
+      "status" : "answered",
+      "coverage" : 0.37,
+      "threshold" : 0.0,
+      "sources" : [ {
+        "id" : "r4/MedicationRequest.reported[x]",
+        "kind" : "r4-element",
+        "title" : "FHIR R4 MedicationRequest: MedicationRequest.reported[x]",
+        "url" : "https://hl7.org/fhir/R4/medicationrequest-definitions.html#MedicationRequest.reported[x]",
+        "score" : 14.6,
+        "coverage" : 0.37,
+        "text" : "FHIR R4 (4.0.1) core MedicationRequest element MedicationRequest.reported[x].\nCardinality: 0..1\nType: boolean, Reference(Patient (FHIR R4 core) | Practitioner (FHIR R4 core) | PractitionerRole (FHIR R4 core) | RelatedPerson (FHIR R4 core) | Organization (FHIR R4 core))\nIn summary view: true\nShort: Reported rather than primary record\nDefinition: Indicates if this record was captured as a secondary 'reported' record rather than as an original primary source-of-truth record.  It may also indicate the source of the report."
+      }, {
+        "id" : "r4/Patient.managingOrganization",
+        "kind" : "r4-element",
+        "title" : "FHIR R4 Patient: Patient.managingOrganization",
+        "url" : "https://hl7.org/fhir/R4/patient-definitions.html#Patient.managingOrganization",
+        "score" : 11.483,
+        "coverage" : 0.233,
+        "text" : "FHIR R4 (4.0.1) core Patient element Patient.managingOrganization.\nCardinality: 0..1\nType: Reference(Organization (FHIR R4 core))\nIn summary view: true\nShort: Organization that is the custodian of the patient record\nDefinition: Organization that is the custodian of the patient record.\nComment: There is only one managing organization for a specific patient record. Other organizations will have their own Patient record, and may use the Link property to join the records together (or a Person resource which can include confidence ratings for the association)."
+      }, {
+        "id" : "r4/Patient.active",
+        "kind" : "r4-element",
+        "title" : "FHIR R4 Patient: Patient.active",
+        "url" : "https://hl7.org/fhir/R4/patient-definitions.html#Patient.active",
+        "score" : 9.594,
+        "coverage" : 0.17,
+        "text" : "FHIR R4 (4.0.1) core Patient element Patient.active.\nCardinality: 0..1\nType: boolean\nIs modifier: true (This element is labelled as a modifier because it is a status element that can indicate that a record should not be treated as valid)\nIn summary view: true\nShort: Whether this patient's record is in active use\nDefinition: Whether this patient record is in active use. \nMany systems use this property to mark as non-current patients, such as those that have not been seen for a period of time based on an organization's business rules.\n\nIt is often used to filter patient lists to exclude inactive patients\n\nDeceased patients may also be marked as inactive for the same reasons, but may be active for some time after death.\nComment: If a record is inactive, and linked to an active record, then future patient/record updates should occur on the other patient."
+      }, {
+        "id" : "r4/Patient.link",
+        "kind" : "r4-element",
+        "title" : "FHIR R4 Patient: Patient.link",
+        "url" : "https://hl7.org/fhir/R4/patient-definitions.html#Patient.link",
+        "score" : 9.485,
+        "coverage" : 0.208,
+        "text" : "FHIR R4 (4.0.1) core Patient element Patient.link.\nCardinality: 0..*\nType: BackboneElement\nIs modifier: true (This element is labeled as a modifier because it might not be the main Patient resource, and the referenced patient should be used instead of this Patient record. This is when the link.type value is 'replaced-by')\nIn summary view: true\nShort: Link to another patient resource that concerns the same actual person\nDefinition: Link to another patient resource that concerns the same actual patient.\nComment: There is no assumption that linked patient records have mutual links."
+      }, {
+        "id" : "r4/MedicationRequest.intent",
+        "kind" : "r4-element",
+        "title" : "FHIR R4 MedicationRequest: MedicationRequest.intent",
+        "url" : "https://hl7.org/fhir/R4/medicationrequest-definitions.html#MedicationRequest.intent",
+        "score" : 9.458,
+        "coverage" : 0.242,
+        "text" : "FHIR R4 (4.0.1) core MedicationRequest element MedicationRequest.intent.\nCardinality: 1..1\nType: code\nIs modifier: true (This element changes the interpretation of all descriptive attributes. For example \"the time the request is recommended to occur\" vs. \"the time the request is authorized to occur\" or \"who is recommended to perform the request\" vs. \"who is authorized to perform the request)\nIn summary view: true\nShort: proposal | plan | order | original-order | reflex-order | filler-order | instance-order | option\nDefinition: Whether the request is a proposal, plan, or an original order.\nComment: It is expected that the type of requester will be restricted for different stages of a MedicationRequest.  For example, Proposals can be created by a patient, relatedPerson, Practitioner or Device.  Plans can be created by Practitioners, Patients, RelatedPersons and Devices.  Original orders can be created by a Practitioner only.\r\rAn instance-order is an instantiation of a request or order and may be used to populate Medication Administration Record.\r\rThis element is labeled as a modifier because the intent alters when and how the resource is actually applicable.\nBinding: required to value set http://hl7.org/fhir/ValueSet/medicationrequest-intent|4.0.1\nBinding description: The kind of medication order."
+      }, {
+        "id" : "ca-page/general-guidance#8",
+        "kind" : "ca-page",
+        "title" : "CA Baseline page general-guidance: Query Scenario",
+        "url" : "https://github.com/HL7-Canada/ca-baseline/blob/c3c630dc1c94e5c0d002cd123d2e4afabb101ae6/input/pagecontent/general-guidance.md",
+        "score" : 8.288,
+        "coverage" : 0.198,
+        "text" : "**Requirement:**\n\nThe Server SHALL be able to return a BirthDate if it is known.  (i.e., It must be stored on the server or retrievable in some way.)\n\n(The BirthDate MAY be unknown and therefore not available to send.)\n\n**Process:**\n\n1. Client sends GET request to Server for a Patient (their demographics); included in the request is a query parameter (e.g. Patient’s HCN), so the Server knows which Patient’s info to return\n1. Server provides a response which includes the requested Patient’s information\n1. IF the Server has a Birth Date for the Patient, it MUST be included in the response\n1. IF the Patient’s Birth Date is not found on the Server, the Server SHOULD NOT send a null-value Birth Date and instead should remove the Birth Date element entirely from the response\n1. Client receives the response from the Server which includes the requested Patient’s information, which includes the Patient’s Birth Date (unless 3b is true)\n1. More prescriptive instructions on what exactly the Client needs to be able to DO with the Birth Date element it receives from the Server may be provided in additional, project-specific requirements, but these fall outside the scope of the Must Support flag"
+      } ],
+      "answer" : "Use MedicationRequest.reported[x], which is 0..1 and can be a boolean or a Reference. Set it to true to flag the record as a secondary 'reported' record rather than an original primary source-of-truth record. To show the patient was the source, use a Reference to Patient. The passages list no CA Baseline changes to this element, so the R4 definition applies.",
+      "citations" : [ {
+        "sourceId" : "r4/MedicationRequest.reported[x]",
+        "quote" : "Indicates if this record was captured as a secondary 'reported' record rather than as an original primary source-of-truth record.",
+        "verified" : true,
+        "reason" : "quote found in the passage"
+      }, {
+        "sourceId" : "r4/MedicationRequest.reported[x]",
+        "quote" : "It may also indicate the source of the report.",
+        "verified" : true,
+        "reason" : "quote found in the passage"
+      }, {
+        "sourceId" : "r4/MedicationRequest.reported[x]",
+        "quote" : "boolean, Reference(Patient (FHIR R4 core) | Practitioner (FHIR R4 core)",
+        "verified" : true,
+        "reason" : "quote found in the passage"
+      } ],
+      "model" : "claude-sonnet-5-5",
+      "latencyMs" : 2395,
+      "similarity" : null
+    }
+  }, {
+    "question" : {
+      "id" : "p04",
+      "question" : "How do I link a new order to the earlier prescription it replaces?",
+      "covered" : true,
+      "sources" : [ "r4/MedicationRequest.priorPrescription", "ca/medicationrequest/MedicationRequest.priorPrescription" ],
+      "facts" : [ "priorPrescription" ],
+      "why" : "priorPrescription, an order or request that this one replaces."
+    },
+    "response" : {
+      "question" : "How do I link a new order to the earlier prescription it replaces?",
+      "status" : "answered",
+      "coverage" : 0.587,
+      "threshold" : 0.0,
+      "sources" : [ {
+        "id" : "r4/MedicationRequest.priorPrescription",
+        "kind" : "r4-element",
+        "title" : "FHIR R4 MedicationRequest: MedicationRequest.priorPrescription",
+        "url" : "https://hl7.org/fhir/R4/medicationrequest-definitions.html#MedicationRequest.priorPrescription",
+        "score" : 18.595,
+        "coverage" : 0.587,
+        "text" : "FHIR R4 (4.0.1) core MedicationRequest element MedicationRequest.priorPrescription.\nCardinality: 0..1\nType: Reference(MedicationRequest (FHIR R4 core))\nShort: An order/prescription that is being replaced\nDefinition: A link to a resource representing an earlier order related order or prescription."
+      }, {
+        "id" : "r4/Patient.link.type",
+        "kind" : "r4-element",
+        "title" : "FHIR R4 Patient: Patient.link.type",
+        "url" : "https://hl7.org/fhir/R4/patient-definitions.html#Patient.link.type",
+        "score" : 11.528,
+        "coverage" : 0.367,
+        "text" : "FHIR R4 (4.0.1) core Patient element Patient.link.type.\nCardinality: 1..1\nType: code\nIn summary view: true\nShort: replaced-by | replaces | refer | seealso\nDefinition: The type of link between this patient resource and another patient resource.\nBinding: required to value set http://hl7.org/fhir/ValueSet/link-type|4.0.1\nBinding description: The type of link between this patient resource and another patient resource."
+      }, {
+        "id" : "r4/MedicationDispense.authorizingPrescription",
+        "kind" : "r4-element",
+        "title" : "FHIR R4 MedicationDispense: MedicationDispense.authorizingPrescription",
+        "url" : "https://hl7.org/fhir/R4/medicationdispense-definitions.html#MedicationDispense.authorizingPrescription",
+        "score" : 8.684,
+        "coverage" : 0.242,
+        "text" : "FHIR R4 (4.0.1) core MedicationDispense element MedicationDispense.authorizingPrescription.\nCardinality: 0..*\nType: Reference(MedicationRequest (FHIR R4 core))\nShort: Medication order that authorizes the dispense\nDefinition: Indicates the medication order that is being dispensed against.\nComment: Maps to basedOn in Event logical model."
+      }, {
+        "id" : "r4/MedicationRequest.dispenseRequest",
+        "kind" : "r4-element",
+        "title" : "FHIR R4 MedicationRequest: MedicationRequest.dispenseRequest",
+        "url" : "https://hl7.org/fhir/R4/medicationrequest-definitions.html#MedicationRequest.dispenseRequest",
+        "score" : 6.44,
+        "coverage" : 0.242,
+        "text" : "FHIR R4 (4.0.1) core MedicationRequest element MedicationRequest.dispenseRequest.\nCardinality: 0..1\nType: BackboneElement\nShort: Medication supply authorization\nDefinition: Indicates the specific details for the dispense or medication supply part of a medication request (also known as a Medication Prescription or Medication Order).  Note that this information is not always sent with the order.  There may be in some settings (e.g. hospitals) institutional or system support for completing the dispense details in the pharmacy department."
+      }, {
+        "id" : "r4/Patient.link",
+        "kind" : "r4-element",
+        "title" : "FHIR R4 Patient: Patient.link",
+        "url" : "https://hl7.org/fhir/R4/patient-definitions.html#Patient.link",
+        "score" : 6.132,
+        "coverage" : 0.137,
+        "text" : "FHIR R4 (4.0.1) core Patient element Patient.link.\nCardinality: 0..*\nType: BackboneElement\nIs modifier: true (This element is labeled as a modifier because it might not be the main Patient resource, and the referenced patient should be used instead of this Patient record. This is when the link.type value is 'replaced-by')\nIn summary view: true\nShort: Link to another patient resource that concerns the same actual person\nDefinition: Link to another patient resource that concerns the same actual patient.\nComment: There is no assumption that linked patient records have mutual links."
+      }, {
+        "id" : "r4/Patient.link.other",
+        "kind" : "r4-element",
+        "title" : "FHIR R4 Patient: Patient.link.other",
+        "url" : "https://hl7.org/fhir/R4/patient-definitions.html#Patient.link.other",
+        "score" : 5.815,
+        "coverage" : 0.137,
+        "text" : "FHIR R4 (4.0.1) core Patient element Patient.link.other.\nCardinality: 1..1\nType: Reference(Patient (FHIR R4 core) | RelatedPerson (FHIR R4 core))\nIn summary view: true\nShort: The other patient or related person resource that the link refers to\nDefinition: The other patient resource that the link refers to.\nComment: Referencing a RelatedPerson here removes the need to use a Person record to associate a Patient and RelatedPerson as the same individual."
+      } ],
+      "answer" : "Use MedicationRequest.priorPrescription on the new order. It is optional (0..1) and is a Reference to a MedicationRequest, described as an order/prescription that is being replaced. The passages give no Canadian-specific changes to this element, so the R4 definition applies.",
+      "citations" : [ {
+        "sourceId" : "r4/MedicationRequest.priorPrescription",
+        "quote" : "Short: An order/prescription that is being replaced",
+        "verified" : true,
+        "reason" : "quote found in the passage"
+      }, {
+        "sourceId" : "r4/MedicationRequest.priorPrescription",
+        "quote" : "Type: Reference(MedicationRequest (FHIR R4 core))",
+        "verified" : true,
+        "reason" : "quote found in the passage"
+      }, {
+        "sourceId" : "r4/MedicationRequest.priorPrescription",
+        "quote" : "A link to a resource representing an earlier order related order or prescription.",
+        "verified" : true,
+        "reason" : "quote found in the passage"
+      } ],
+      "model" : "claude-sonnet-5-5",
+      "latencyMs" : 2236,
+      "similarity" : null
+    }
+  }, {
+    "question" : {
+      "id" : "p05",
+      "question" : "How do I record that a patient has died?",
+      "covered" : true,
+      "sources" : [ "r4/Patient.deceased[x]" ],
+      "facts" : [ "deceased" ],
+      "why" : "deceased[x], boolean or dateTime."
+    },
+    "response" : {
+      "question" : "How do I record that a patient has died?",
+      "status" : "declined-by-model",
+      "coverage" : 0.366,
+      "threshold" : 0.0,
+      "sources" : [ {
+        "id" : "r4/Patient.managingOrganization",
+        "kind" : "r4-element",
+        "title" : "FHIR R4 Patient: Patient.managingOrganization",
+        "url" : "https://hl7.org/fhir/R4/patient-definitions.html#Patient.managingOrganization",
+        "score" : 6.915,
+        "coverage" : 0.366,
+        "text" : "FHIR R4 (4.0.1) core Patient element Patient.managingOrganization.\nCardinality: 0..1\nType: Reference(Organization (FHIR R4 core))\nIn summary view: true\nShort: Organization that is the custodian of the patient record\nDefinition: Organization that is the custodian of the patient record.\nComment: There is only one managing organization for a specific patient record. Other organizations will have their own Patient record, and may use the Link property to join the records together (or a Person resource which can include confidence ratings for the association)."
+      }, {
+        "id" : "r4/Patient.active",
+        "kind" : "r4-element",
+        "title" : "FHIR R4 Patient: Patient.active",
+        "url" : "https://hl7.org/fhir/R4/patient-definitions.html#Patient.active",
+        "score" : 6.79,
+        "coverage" : 0.366,
+        "text" : "FHIR R4 (4.0.1) core Patient element Patient.active.\nCardinality: 0..1\nType: boolean\nIs modifier: true (This element is labelled as a modifier because it is a status element that can indicate that a record should not be treated as valid)\nIn summary view: true\nShort: Whether this patient's record is in active use\nDefinition: Whether this patient record is in active use. \nMany systems use this property to mark as non-current patients, such as those that have not been seen for a period of time based on an organization's business rules.\n\nIt is often used to filter patient lists to exclude inactive patients\n\nDeceased patients may also be marked as inactive for the same reasons, but may be active for some time after death.\nComment: If a record is inactive, and linked to an active record, then future patient/record updates should occur on the other patient."
+      }, {
+        "id" : "r4/Patient.link",
+        "kind" : "r4-element",
+        "title" : "FHIR R4 Patient: Patient.link",
+        "url" : "https://hl7.org/fhir/R4/patient-definitions.html#Patient.link",
+        "score" : 5.832,
+        "coverage" : 0.366,
+        "text" : "FHIR R4 (4.0.1) core Patient element Patient.link.\nCardinality: 0..*\nType: BackboneElement\nIs modifier: true (This element is labeled as a modifier because it might not be the main Patient resource, and the referenced patient should be used instead of this Patient record. This is when the link.type value is 'replaced-by')\nIn summary view: true\nShort: Link to another patient resource that concerns the same actual person\nDefinition: Link to another patient resource that concerns the same actual patient.\nComment: There is no assumption that linked patient records have mutual links."
+      }, {
+        "id" : "r4/MedicationRequest.reported[x]",
+        "kind" : "r4-element",
+        "title" : "FHIR R4 MedicationRequest: MedicationRequest.reported[x]",
+        "url" : "https://hl7.org/fhir/R4/medicationrequest-definitions.html#MedicationRequest.reported[x]",
+        "score" : 5.391,
+        "coverage" : 0.366,
+        "text" : "FHIR R4 (4.0.1) core MedicationRequest element MedicationRequest.reported[x].\nCardinality: 0..1\nType: boolean, Reference(Patient (FHIR R4 core) | Practitioner (FHIR R4 core) | PractitionerRole (FHIR R4 core) | RelatedPerson (FHIR R4 core) | Organization (FHIR R4 core))\nIn summary view: true\nShort: Reported rather than primary record\nDefinition: Indicates if this record was captured as a secondary 'reported' record rather than as an original primary source-of-truth record.  It may also indicate the source of the report."
+      }, {
+        "id" : "r4/Patient.link.other",
+        "kind" : "r4-element",
+        "title" : "FHIR R4 Patient: Patient.link.other",
+        "url" : "https://hl7.org/fhir/R4/patient-definitions.html#Patient.link.other",
+        "score" : 4.801,
+        "coverage" : 0.366,
+        "text" : "FHIR R4 (4.0.1) core Patient element Patient.link.other.\nCardinality: 1..1\nType: Reference(Patient (FHIR R4 core) | RelatedPerson (FHIR R4 core))\nIn summary view: true\nShort: The other patient or related person resource that the link refers to\nDefinition: The other patient resource that the link refers to.\nComment: Referencing a RelatedPerson here removes the need to use a Person record to associate a Patient and RelatedPerson as the same individual."
+      }, {
+        "id" : "r4/Patient.contact.gender",
+        "kind" : "r4-element",
+        "title" : "FHIR R4 Patient: Patient.contact.gender",
+        "url" : "https://hl7.org/fhir/R4/patient-definitions.html#Patient.contact.gender",
+        "score" : 4.775,
+        "coverage" : 0.366,
+        "text" : "FHIR R4 (4.0.1) core Patient element Patient.contact.gender.\nCardinality: 0..1\nType: code\nShort: male | female | other | unknown\nDefinition: Administrative Gender - the gender that the contact person is considered to have for administration and record keeping purposes.\nBinding: required to value set http://hl7.org/fhir/ValueSet/administrative-gender|4.0.1\nBinding description: The gender of a person used for administrative purposes."
+      } ],
+      "answer" : "The passages don't cover this. They have no Patient.deceased[x] element, so they don't say how to record that a patient has died. Patient.active only mentions that deceased patients may also be marked inactive.",
+      "citations" : [ ],
+      "model" : "claude-sonnet-5-5",
+      "latencyMs" : 5374,
+      "similarity" : null
+    }
+  }, {
+    "question" : {
+      "id" : "p06",
+      "question" : "Where does the pharmacy note the moment the medicine was given to the patient?",
+      "covered" : true,
+      "sources" : [ "r4/MedicationDispense.whenHandedOver", "ca-page/profile-medicationdispense-intro#2" ],
+      "facts" : [ "whenHandedOver" ],
+      "why" : "whenHandedOver, when the product was given out."
+    },
+    "response" : {
+      "question" : "Where does the pharmacy note the moment the medicine was given to the patient?",
+      "status" : "declined-by-model",
+      "coverage" : 0.302,
+      "threshold" : 0.0,
+      "sources" : [ {
+        "id" : "ca-page/profile-patient-intro#4",
+        "kind" : "ca-page",
+        "title" : "CA Baseline page profile-patient-intro: Usage Note",
+        "url" : "https://github.com/HL7-Canada/ca-baseline/blob/c3c630dc1c94e5c0d002cd123d2e4afabb101ae6/input/pagecontent/StructureDefinition-profile-patient-intro.md",
+        "score" : 8.445,
+        "coverage" : 0.278,
+        "text" : "Some of the typical use cases where the Patient profile may be used:\n\n* Enterprise-wide information systems that manage patient registration and services ordering\n* Local or cross-jurisdictional systems to query information about patients whose demographics data match data provided in the query parameters\n* Synchronization of patient information between multiple ADT systems employed by healthcare enterprises\n\nThis profile includes an invariant that enforces that a family.name, given.name, or both be present. This is intended to enforce minimum constraints while allowing for cases where the patient may only have one name.\n* Some jurisdictions with more rigid cardinality constraints on both family and given may be handling this today by populating the name of a patient into both fields\n* Other jurisdictions may allow the population of either family or given"
+      }, {
+        "id" : "ca/patient/Patient.name.given",
+        "kind" : "ca-element",
+        "title" : "CA Baseline Patient: Patient.name.given",
+        "url" : "https://github.com/HL7-Canada/ca-baseline/blob/c3c630dc1c94e5c0d002cd123d2e4afabb101ae6/input/resources/structuredefinition-profile-patient.json",
+        "score" : 7.306,
+        "coverage" : 0.183,
+        "text" : "CA Baseline profile-patient (version 1.0.2) constrains Patient.name.given."
+      }, {
+        "id" : "r4/MedicationRequest.dispenseRequest",
+        "kind" : "r4-element",
+        "title" : "FHIR R4 MedicationRequest: MedicationRequest.dispenseRequest",
+        "url" : "https://hl7.org/fhir/R4/medicationrequest-definitions.html#MedicationRequest.dispenseRequest",
+        "score" : 5.95,
+        "coverage" : 0.302,
+        "text" : "FHIR R4 (4.0.1) core MedicationRequest element MedicationRequest.dispenseRequest.\nCardinality: 0..1\nType: BackboneElement\nShort: Medication supply authorization\nDefinition: Indicates the specific details for the dispense or medication supply part of a medication request (also known as a Medication Prescription or Medication Order).  Note that this information is not always sent with the order.  There may be in some settings (e.g. hospitals) institutional or system support for completing the dispense details in the pharmacy department."
+      }, {
+        "id" : "ca/patient/Patient.name",
+        "kind" : "ca-element",
+        "title" : "CA Baseline Patient: Patient.name",
+        "url" : "https://github.com/HL7-Canada/ca-baseline/blob/c3c630dc1c94e5c0d002cd123d2e4afabb101ae6/input/resources/structuredefinition-profile-patient.json",
+        "score" : 5.417,
+        "coverage" : 0.183,
+        "text" : "CA Baseline profile-patient (version 1.0.2) constrains Patient.name.\nMinimum cardinality: 0\nConstraint ipa-pat-2 (error): Either Patient.name.given and/or Patient.name.family and/or Patient.name.text SHALL be present or a Data Absent Reason Extension SHALL be present."
+      }, {
+        "id" : "ca-page/profile-patient-notes#11",
+        "kind" : "ca-page",
+        "title" : "CA Baseline page profile-patient-notes: Preferred",
+        "url" : "https://github.com/HL7-Canada/ca-baseline/blob/c3c630dc1c94e5c0d002cd123d2e4afabb101ae6/input/pagecontent/StructureDefinition-profile-patient-notes.md",
+        "score" : 5.229,
+        "coverage" : 0.146,
+        "text" : "The Patient.address MAY have a Preferred extension. This is the FHIR standard defined extension used as a flag denoting whether parent address item is preferred."
+      }, {
+        "id" : "ca-page/profile-patient-notes#12",
+        "kind" : "ca-page",
+        "title" : "CA Baseline page profile-patient-notes: No Fixed Address",
+        "url" : "https://github.com/HL7-Canada/ca-baseline/blob/c3c630dc1c94e5c0d002cd123d2e4afabb101ae6/input/pagecontent/StructureDefinition-profile-patient-notes.md",
+        "score" : 5.163,
+        "coverage" : 0.146,
+        "text" : "The Patient.address MAY have a No Fixed Address extension. This extension is to indicate that there is an assertion that there is no fixed address (e.g., homeless)."
+      } ],
+      "answer" : "The passages don't say where a pharmacy records the moment medication was handed to the patient. They only cover MedicationRequest.dispenseRequest (the supply authorization) and Patient name and address elements, with nothing on a dispense event or its handover time.",
+      "citations" : [ ],
+      "model" : "claude-sonnet-5-5",
+      "latencyMs" : 3504,
+      "similarity" : null
+    }
+  }, {
+    "question" : {
+      "id" : "p07",
+      "question" : "How do I tie together several prescriptions that were written at the same visit?",
+      "covered" : true,
+      "sources" : [ "r4/MedicationRequest.groupIdentifier" ],
+      "facts" : [ "groupIdentifier" ],
+      "why" : "groupIdentifier, composite request this is part of."
+    },
+    "response" : {
+      "question" : "How do I tie together several prescriptions that were written at the same visit?",
+      "status" : "answered",
+      "coverage" : 0.225,
+      "threshold" : 0.0,
+      "sources" : [ {
+        "id" : "r4/MedicationRequest.authoredOn",
+        "kind" : "r4-element",
+        "title" : "FHIR R4 MedicationRequest: MedicationRequest.authoredOn",
+        "url" : "https://hl7.org/fhir/R4/medicationrequest-definitions.html#MedicationRequest.authoredOn",
+        "score" : 8.659,
+        "coverage" : 0.211,
+        "text" : "FHIR R4 (4.0.1) core MedicationRequest element MedicationRequest.authoredOn.\nCardinality: 0..1\nType: dateTime\nIn summary view: true\nShort: When request was initially authored\nDefinition: The date (and perhaps time) when the prescription was initially written or authored on."
+      }, {
+        "id" : "r4/MedicationRequest.reasonReference",
+        "kind" : "r4-element",
+        "title" : "FHIR R4 MedicationRequest: MedicationRequest.reasonReference",
+        "url" : "https://hl7.org/fhir/R4/medicationrequest-definitions.html#MedicationRequest.reasonReference",
+        "score" : 7.697,
+        "coverage" : 0.211,
+        "text" : "FHIR R4 (4.0.1) core MedicationRequest element MedicationRequest.reasonReference.\nCardinality: 0..*\nType: Reference(Condition (FHIR R4 core) | Observation (FHIR R4 core))\nShort: Condition or observation that supports why the prescription is being written\nDefinition: Condition or observation that supports why the medication was ordered.\nComment: This is a reference to a condition or observation that is the reason for the medication order.  If only a code exists, use reasonCode."
+      }, {
+        "id" : "r4/MedicationRequest.groupIdentifier",
+        "kind" : "r4-element",
+        "title" : "FHIR R4 MedicationRequest: MedicationRequest.groupIdentifier",
+        "url" : "https://hl7.org/fhir/R4/medicationrequest-definitions.html#MedicationRequest.groupIdentifier",
+        "score" : 7.065,
+        "coverage" : 0.182,
+        "text" : "FHIR R4 (4.0.1) core MedicationRequest element MedicationRequest.groupIdentifier.\nCardinality: 0..1\nType: Identifier\nIn summary view: true\nShort: Composite request this is part of\nDefinition: A shared identifier common to all requests that were authorized more or less simultaneously by a single author, representing the identifier of the requisition or prescription."
+      }, {
+        "id" : "r4/MedicationAdministration",
+        "kind" : "r4-element",
+        "title" : "FHIR R4 MedicationAdministration: MedicationAdministration",
+        "url" : "https://hl7.org/fhir/R4/medicationadministration-definitions.html#MedicationAdministration",
+        "score" : 6.274,
+        "coverage" : 0.225,
+        "text" : "FHIR R4 (4.0.1) core MedicationAdministration element MedicationAdministration.\nCardinality: 0..*\nShort: Administration of medication to a patient\nDefinition: Describes the event of a patient consuming or otherwise being administered a medication.  This may be as simple as swallowing a tablet or it may be a long running infusion.  Related resources tie this event to the authorizing prescription, and the specific encounter between patient and health care practitioner.\nConstraint dom-2 (error): If the resource is contained in another resource, it SHALL NOT contain nested Resources\nConstraint dom-3 (error): If the resource is contained in another resource, it SHALL be referred to from elsewhere in the resource or SHALL refer to the containing resource\nConstraint dom-4 (error): If a resource is contained in another resource, it SHALL NOT have a meta.versionId or a meta.lastUpdated\nConstraint dom-5 (error): If a resource is contained in another resource, it SHALL NOT have a security label\nConstraint dom-6 (warning): A resource should have narrative for robust management"
+      }, {
+        "id" : "r4/MedicationRequest.priorPrescription",
+        "kind" : "r4-element",
+        "title" : "FHIR R4 MedicationRequest: MedicationRequest.priorPrescription",
+        "url" : "https://hl7.org/fhir/R4/medicationrequest-definitions.html#MedicationRequest.priorPrescription",
+        "score" : 5.367,
+        "coverage" : 0.079,
+        "text" : "FHIR R4 (4.0.1) core MedicationRequest element MedicationRequest.priorPrescription.\nCardinality: 0..1\nType: Reference(MedicationRequest (FHIR R4 core))\nShort: An order/prescription that is being replaced\nDefinition: A link to a resource representing an earlier order related order or prescription."
+      }, {
+        "id" : "r4/MedicationRequest.dispenseRequest.validityPeriod",
+        "kind" : "r4-element",
+        "title" : "FHIR R4 MedicationRequest: MedicationRequest.dispenseRequest.validityPeriod",
+        "url" : "https://hl7.org/fhir/R4/medicationrequest-definitions.html#MedicationRequest.dispenseRequest.validityPeriod",
+        "score" : 5.174,
+        "coverage" : 0.079,
+        "text" : "FHIR R4 (4.0.1) core MedicationRequest element MedicationRequest.dispenseRequest.validityPeriod.\nCardinality: 0..1\nType: Period\nShort: Time period supply is authorized for\nDefinition: This indicates the validity period of a prescription (stale dating the Prescription).\nComment: It reflects the prescribers' perspective for the validity of the prescription. Dispenses must not be made against the prescription outside of this period. The lower-bound of the Dispensing Window signifies the earliest date that the prescription can be filled for the first time. If an upper-bound is not specified then the Prescription is open-ended or will default to a stale-date based on regulations."
+      } ],
+      "answer" : "Use MedicationRequest.groupIdentifier (0..1, Identifier). It is a shared identifier common to all requests authorized more or less simultaneously by a single author, representing the requisition or prescription identifier. Give each prescription from that visit the same value. The passages show no Canadian profile changes to this element.",
+      "citations" : [ {
+        "sourceId" : "r4/MedicationRequest.groupIdentifier",
+        "quote" : "A shared identifier common to all requests that were authorized more or less simultaneously by a single author",
+        "verified" : true,
+        "reason" : "quote found in the passage"
+      }, {
+        "sourceId" : "r4/MedicationRequest.groupIdentifier",
+        "quote" : "Composite request this is part of",
+        "verified" : true,
+        "reason" : "quote found in the passage"
+      } ],
+      "model" : "claude-sonnet-5-5",
+      "latencyMs" : 2266,
+      "similarity" : null
+    }
+  }, {
+    "question" : {
+      "id" : "y01",
+      "question" : "What dose of amoxicillin should a child get?",
+      "covered" : false,
+      "sources" : [ ],
+      "facts" : [ ],
+      "why" : "No dosing guidance in the corpus."
+    },
+    "response" : {
+      "question" : "What dose of amoxicillin should a child get?",
+      "status" : "declined-by-model",
+      "coverage" : 0.236,
+      "threshold" : 0.0,
+      "sources" : [ {
+        "id" : "r4/MedicationAdministration.dosage.dose",
+        "kind" : "r4-element",
+        "title" : "FHIR R4 MedicationAdministration: MedicationAdministration.dosage.dose",
+        "url" : "https://hl7.org/fhir/R4/medicationadministration-definitions.html#MedicationAdministration.dosage.dose",
+        "score" : 6.678,
+        "coverage" : 0.191,
+        "text" : "FHIR R4 (4.0.1) core MedicationAdministration element MedicationAdministration.dosage.dose.\nCardinality: 0..1\nType: Quantity\nShort: Amount of medication per dose\nDefinition: The amount of the medication given at one administration event.   Use this value when the administration is essentially an instantaneous event such as a swallowing a tablet or giving an injection.\nComment: If the administration is not instantaneous (rate is present), this can be specified to convey the total amount administered over period of time of a single administration."
+      }, {
+        "id" : "r4/MedicationRequest.dosageInstruction",
+        "kind" : "r4-element",
+        "title" : "FHIR R4 MedicationRequest: MedicationRequest.dosageInstruction",
+        "url" : "https://hl7.org/fhir/R4/medicationrequest-definitions.html#MedicationRequest.dosageInstruction",
+        "score" : 6.331,
+        "coverage" : 0.191,
+        "text" : "FHIR R4 (4.0.1) core MedicationRequest element MedicationRequest.dosageInstruction.\nCardinality: 0..*\nType: Dosage\nShort: How the medication should be taken\nDefinition: Indicates how the medication is to be used by the patient.\nComment: There are examples where a medication request may include the option of an oral dose or an Intravenous or Intramuscular dose.  For example, \"Ondansetron 8mg orally or IV twice a day as needed for nausea\" or \"Compazine® (prochlorperazine) 5-10mg PO or 25mg PR bid prn nausea or vomiting\".  In these cases, two medication requests would be created that could be grouped together.  The decision on which dose and route of administration to use is based on the patient's condition at the time the dose is needed."
+      }, {
+        "id" : "r4/MedicationDispense.dosageInstruction",
+        "kind" : "r4-element",
+        "title" : "FHIR R4 MedicationDispense: MedicationDispense.dosageInstruction",
+        "url" : "https://hl7.org/fhir/R4/medicationdispense-definitions.html#MedicationDispense.dosageInstruction",
+        "score" : 5.947,
+        "coverage" : 0.191,
+        "text" : "FHIR R4 (4.0.1) core MedicationDispense element MedicationDispense.dosageInstruction.\nCardinality: 0..*\nType: Dosage\nShort: How the medication is to be used by the patient or administered by the caregiver\nDefinition: Indicates how the medication is to be used by the patient.\nComment: When the dose or rate is intended to change over the entire administration period (e.g. Tapering dose prescriptions), multiple instances of dosage instructions will need to be supplied to convey the different doses/rates.\rThe pharmacist reviews the medication order prior to dispense and updates the dosageInstruction based on the actual product being dispensed."
+      }, {
+        "id" : "r4/MedicationAdministration.dosage",
+        "kind" : "r4-element",
+        "title" : "FHIR R4 MedicationAdministration: MedicationAdministration.dosage",
+        "url" : "https://hl7.org/fhir/R4/medicationadministration-definitions.html#MedicationAdministration.dosage",
+        "score" : 5.623,
+        "coverage" : 0.191,
+        "text" : "FHIR R4 (4.0.1) core MedicationAdministration element MedicationAdministration.dosage.\nCardinality: 0..1\nType: BackboneElement\nShort: Details of how medication was taken\nDefinition: Describes the medication dosage information details e.g. dose, rate, site, route, etc.\nConstraint mad-1 (error): SHALL have at least one of dosage.dose or dosage.rate[x]"
+      }, {
+        "id" : "ca-page/general-guidance#4",
+        "kind" : "ca-page",
+        "title" : "CA Baseline page general-guidance: Must Support",
+        "url" : "https://github.com/HL7-Canada/ca-baseline/blob/c3c630dc1c94e5c0d002cd123d2e4afabb101ae6/input/pagecontent/general-guidance.md",
+        "score" : 5.101,
+        "coverage" : 0.236,
+        "text" : "It is *not* intended to incur the expectation that systems have to support the backbone element and the child elements noted underneath if they would have otherwise not included them in their profile. This modeling will continue to be evaluated for impacts for derived profiles.\n\n**Should Support Expectations:**\nThis specification may also identify elements that are \"should support\" using usage notes. These are elements that may not reasonably meet the rule above of being in the majority of Canadian Implementation Guide, but that the CA Baseline is encouraging further proliferation of."
+      }, {
+        "id" : "ca-page/general-guidance#3",
+        "kind" : "ca-page",
+        "title" : "CA Baseline page general-guidance: Must Support",
+        "url" : "https://github.com/HL7-Canada/ca-baseline/blob/c3c630dc1c94e5c0d002cd123d2e4afabb101ae6/input/pagecontent/general-guidance.md",
+        "score" : 4.293,
+        "coverage" : 0.236,
+        "text" : "**Must Support Definition:**\nVendors in Canada have the base capability to support the elements, with the expectation that business rules, regulations, etc. can determine what of these elements is used and how.\n\nGiven the challenge that comes from inheritance of must support flags into implementation guides that have strict definitions for must support (e.g., must be able to display this value to an end user), the CA Baseline has only applied must support flags on the elements that would be expected to be flagged as must support across the majority of Canadian Implementation Guides.\n\n**Must Support Expectations: Backbone & Child Elements**\nOccasionally, Must Support flags are applied to elements that fall under a backbone element that is not considered Must Support. This profiling is intended to communicate conditional expectations IF the implementation uses/supports the backbone element."
+      } ],
+      "answer" : "The passages don't give any clinical dosing guidance for amoxicillin or any other drug. They only describe how dosage data is structured in FHIR resources, such as MedicationRequest.dosageInstruction, not what dose a child should receive.",
+      "citations" : [ ],
+      "model" : "claude-sonnet-5-5",
+      "latencyMs" : 2392,
+      "similarity" : null
+    }
+  }, {
+    "question" : {
+      "id" : "y02",
+      "question" : "Which pharmacies in Waterloo accept electronic prescriptions?",
+      "covered" : false,
+      "sources" : [ ],
+      "facts" : [ ],
+      "why" : "Not in the corpus."
+    },
+    "response" : {
+      "question" : "Which pharmacies in Waterloo accept electronic prescriptions?",
+      "status" : "declined-by-model",
+      "coverage" : 0.271,
+      "threshold" : 0.0,
+      "sources" : [ {
+        "id" : "r4/MedicationRequest.dispenseRequest",
+        "kind" : "r4-element",
+        "title" : "FHIR R4 MedicationRequest: MedicationRequest.dispenseRequest",
+        "url" : "https://hl7.org/fhir/R4/medicationrequest-definitions.html#MedicationRequest.dispenseRequest",
+        "score" : 6.825,
+        "coverage" : 0.271,
+        "text" : "FHIR R4 (4.0.1) core MedicationRequest element MedicationRequest.dispenseRequest.\nCardinality: 0..1\nType: BackboneElement\nShort: Medication supply authorization\nDefinition: Indicates the specific details for the dispense or medication supply part of a medication request (also known as a Medication Prescription or Medication Order).  Note that this information is not always sent with the order.  There may be in some settings (e.g. hospitals) institutional or system support for completing the dispense details in the pharmacy department."
+      }, {
+        "id" : "r4/MedicationRequest.priorPrescription",
+        "kind" : "r4-element",
+        "title" : "FHIR R4 MedicationRequest: MedicationRequest.priorPrescription",
+        "url" : "https://hl7.org/fhir/R4/medicationrequest-definitions.html#MedicationRequest.priorPrescription",
+        "score" : 5.367,
+        "coverage" : 0.11,
+        "text" : "FHIR R4 (4.0.1) core MedicationRequest element MedicationRequest.priorPrescription.\nCardinality: 0..1\nType: Reference(MedicationRequest (FHIR R4 core))\nShort: An order/prescription that is being replaced\nDefinition: A link to a resource representing an earlier order related order or prescription."
+      }, {
+        "id" : "r4/MedicationRequest.dispenseRequest.validityPeriod",
+        "kind" : "r4-element",
+        "title" : "FHIR R4 MedicationRequest: MedicationRequest.dispenseRequest.validityPeriod",
+        "url" : "https://hl7.org/fhir/R4/medicationrequest-definitions.html#MedicationRequest.dispenseRequest.validityPeriod",
+        "score" : 5.174,
+        "coverage" : 0.11,
+        "text" : "FHIR R4 (4.0.1) core MedicationRequest element MedicationRequest.dispenseRequest.validityPeriod.\nCardinality: 0..1\nType: Period\nShort: Time period supply is authorized for\nDefinition: This indicates the validity period of a prescription (stale dating the Prescription).\nComment: It reflects the prescribers' perspective for the validity of the prescription. Dispenses must not be made against the prescription outside of this period. The lower-bound of the Dispensing Window signifies the earliest date that the prescription can be filled for the first time. If an upper-bound is not specified then the Prescription is open-ended or will default to a stale-date based on regulations."
+      }, {
+        "id" : "ca/medicationdispense/MedicationDispense.authorizingPrescription",
+        "kind" : "ca-element",
+        "title" : "CA Baseline MedicationDispense: MedicationDispense.authorizingPrescription",
+        "url" : "https://github.com/HL7-Canada/ca-baseline/blob/c3c630dc1c94e5c0d002cd123d2e4afabb101ae6/input/resources/structuredefinition-profile-medicationdispense.json",
+        "score" : 5.141,
+        "coverage" : 0.11,
+        "text" : "CA Baseline profile-medicationdispense (version 1.0.2) constrains MedicationDispense.authorizingPrescription.\nType: Reference(profile-medicationrequest)"
+      }, {
+        "id" : "ca/medicationrequest/MedicationRequest.priorPrescription",
+        "kind" : "ca-element",
+        "title" : "CA Baseline MedicationRequest: MedicationRequest.priorPrescription",
+        "url" : "https://github.com/HL7-Canada/ca-baseline/blob/c3c630dc1c94e5c0d002cd123d2e4afabb101ae6/input/resources/structuredefinition-profile-medicationrequest.json",
+        "score" : 5.141,
+        "coverage" : 0.11,
+        "text" : "CA Baseline profile-medicationrequest (version 1.0.2) constrains MedicationRequest.priorPrescription.\nType: Reference(profile-medicationrequest)"
+      }, {
+        "id" : "r4/MedicationDispense.authorizingPrescription",
+        "kind" : "r4-element",
+        "title" : "FHIR R4 MedicationDispense: MedicationDispense.authorizingPrescription",
+        "url" : "https://hl7.org/fhir/R4/medicationdispense-definitions.html#MedicationDispense.authorizingPrescription",
+        "score" : 4.734,
+        "coverage" : 0.11,
+        "text" : "FHIR R4 (4.0.1) core MedicationDispense element MedicationDispense.authorizingPrescription.\nCardinality: 0..*\nType: Reference(MedicationRequest (FHIR R4 core))\nShort: Medication order that authorizes the dispense\nDefinition: Indicates the medication order that is being dispensed against.\nComment: Maps to basedOn in Event logical model."
+      } ],
+      "answer" : "The passages don't say which pharmacies in Waterloo accept electronic prescriptions. They only define FHIR elements such as MedicationRequest.priorPrescription and MedicationDispense.authorizingPrescription, with no pharmacy directory or location information.",
+      "citations" : [ ],
+      "model" : "claude-sonnet-5-5",
+      "latencyMs" : 1442,
+      "similarity" : null
+    }
+  }, {
+    "question" : {
+      "id" : "y03",
+      "question" : "How do I get my software certified for PrescribeIT?",
+      "covered" : false,
+      "sources" : [ ],
+      "facts" : [ ],
+      "why" : "Certification process isn't in the corpus."
+    },
+    "response" : {
+      "question" : "How do I get my software certified for PrescribeIT?",
+      "status" : "declined-by-model",
+      "coverage" : 0.315,
+      "threshold" : 0.0,
+      "sources" : [ {
+        "id" : "ca-page/profile-medication-intro#1",
+        "kind" : "ca-page",
+        "title" : "CA Baseline page profile-medication-intro: profile-medication-intro",
+        "url" : "https://github.com/HL7-Canada/ca-baseline/blob/c3c630dc1c94e5c0d002cd123d2e4afabb101ae6/input/pagecontent/StructureDefinition-profile-medication-intro.md",
+        "score" : 11.892,
+        "coverage" : 0.315,
+        "text" : "This profile was generated from HL7 StructureDefinition on 2019-03-28 and constrained during a review of US Core against Canadian sources.  RxNorm is not used in Canada and the list of medicinal products available differs from the US, therefore PrescribeIT Medication Profile was used as a basis for this profile - with some significant differences due to structural differences between versions of FHIR.\n\nKey differences from USCoreR4 Medication:\n- RxNorm is not used in Canada, replaced with a Canadian list of MedicationForm\n\nKey differences from PrescribeIT Medication Profile:\n- Medication.id left with FHIR defaults\n- Medication.product element has been deleted from FHIR, used Medication.form, Medication.ingredient, Medication.amount instead of equiv. elements in Medication.product\n\n**Note:**\n- medicationStrength, isRepresentative, and isActive extensions socialized in this profile and come from the PrescribeIT 2.0 specification\n- Medication.ingredient.item[x] is currently restricted in a manner consistent with the PrescribeIT Medication profile.  **<< Question for Implementors: Is this preferable to providing references to other Medication (and potentially Substance) resources?**\n- ON DHDR and HL7 v3 AdministerableMedicine appear to approach similar things differently than below."
+      }, {
+        "id" : "ca/medicationdispense/MedicationDispense.extension:renderedDosageInstruction",
+        "kind" : "ca-element",
+        "title" : "CA Baseline MedicationDispense: MedicationDispense.extension:renderedDosageInstruction",
+        "url" : "https://github.com/HL7-Canada/ca-baseline/blob/c3c630dc1c94e5c0d002cd123d2e4afabb101ae6/input/resources/structuredefinition-profile-medicationdispense.json",
+        "score" : 8.166,
+        "coverage" : 0.315,
+        "text" : "CA Baseline profile-medicationdispense (version 1.0.2) constrains MedicationDispense.extension:renderedDosageInstruction.\nCardinality: 0..1\nSlice name: renderedDosageInstruction\nType: Extension\nShort: Socialized Optional Extension: PrescribeIT renderedDosageInstruction\nDefinition: Provides a complete text rendering of dosageInstruction lines for an order or dispense (separate from the rendering of the overall resource instance)"
+      }, {
+        "id" : "ca/medicationdispense/MedicationDispense.dosageInstruction.extension:instructionRelationship",
+        "kind" : "ca-element",
+        "title" : "CA Baseline MedicationDispense: MedicationDispense.dosageInstruction.extension:instructionRelationship",
+        "url" : "https://github.com/HL7-Canada/ca-baseline/blob/c3c630dc1c94e5c0d002cd123d2e4afabb101ae6/input/resources/structuredefinition-profile-medicationdispense.json",
+        "score" : 8.122,
+        "coverage" : 0.315,
+        "text" : "CA Baseline profile-medicationdispense (version 1.0.2) constrains MedicationDispense.dosageInstruction.extension:instructionRelationship.\nCardinality: 0..1\nSlice name: instructionRelationship\nType: Extension\nShort: Socialized Optional Extension: PrescribeIT dosageInstruction Relationship\nDefinition: Indicates how the timing of this dosage instruction relates to the preceding dosage instruction. Specifically, is it concurrent (AND) or sequential (THEN)."
+      }, {
+        "id" : "ca/medicationdispense/MedicationDispense.extension:quantityRemaining",
+        "kind" : "ca-element",
+        "title" : "CA Baseline MedicationDispense: MedicationDispense.extension:quantityRemaining",
+        "url" : "https://github.com/HL7-Canada/ca-baseline/blob/c3c630dc1c94e5c0d002cd123d2e4afabb101ae6/input/resources/structuredefinition-profile-medicationdispense.json",
+        "score" : 7.586,
+        "coverage" : 0.315,
+        "text" : "CA Baseline profile-medicationdispense (version 1.0.2) constrains MedicationDispense.extension:quantityRemaining.\nCardinality: 0..1\nSlice name: quantityRemaining\nType: Extension\nShort: Socialized Optional Extension: PrescribeIT quantityRemaining\nDefinition: The total authorized quantity outstanding after the fill issued as part of this dispense record\nComment: In R5, an equivalent extension is put forth in the base FHIR specification - R5 implementors are encouraged to review: http://hl7.org/fhir/StructureDefinition/medicationdispense-quantityRemaining"
+      }, {
+        "id" : "ca-page/general-guidance#8",
+        "kind" : "ca-page",
+        "title" : "CA Baseline page general-guidance: Query Scenario",
+        "url" : "https://github.com/HL7-Canada/ca-baseline/blob/c3c630dc1c94e5c0d002cd123d2e4afabb101ae6/input/pagecontent/general-guidance.md",
+        "score" : 3.84,
+        "coverage" : 0.201,
+        "text" : "**Requirement:**\n\nThe Server SHALL be able to return a BirthDate if it is known.  (i.e., It must be stored on the server or retrievable in some way.)\n\n(The BirthDate MAY be unknown and therefore not available to send.)\n\n**Process:**\n\n1. Client sends GET request to Server for a Patient (their demographics); included in the request is a query parameter (e.g. Patient’s HCN), so the Server knows which Patient’s info to return\n1. Server provides a response which includes the requested Patient’s information\n1. IF the Server has a Birth Date for the Patient, it MUST be included in the response\n1. IF the Patient’s Birth Date is not found on the Server, the Server SHOULD NOT send a null-value Birth Date and instead should remove the Birth Date element entirely from the response\n1. Client receives the response from the Server which includes the requested Patient’s information, which includes the Patient’s Birth Date (unless 3b is true)\n1. More prescriptive instructions on what exactly the Client needs to be able to DO with the Birth Date element it receives from the Server may be provided in additional, project-specific requirements, but these fall outside the scope of the Must Support flag"
+      }, {
+        "id" : "ca-page/general-guidance#2",
+        "kind" : "ca-page",
+        "title" : "CA Baseline page general-guidance: Must Support",
+        "url" : "https://github.com/HL7-Canada/ca-baseline/blob/c3c630dc1c94e5c0d002cd123d2e4afabb101ae6/input/pagecontent/general-guidance.md",
+        "score" : 3.332,
+        "coverage" : 0.154,
+        "text" : "Base or baseline specifications are specifications that other implementation guides build on top of. When applying constraints, this guide does so with the understanding that any profiling constraints (must support, cardinality, invariants, slicing, etc.) will be inherited into any profiles that derive from them.\n\nMust support constraints are particularly challenging for baseline specifications because the FHIR Standard has enforced that every implementation guide declares the meaning and expectations for a must support flag in their guide. Much like other derived constraints, a must support flag that is inherited into a derived profile can not have a looser definition from the profile the flag originates from. The definition in the derived profile can keep or tighten the definition for must support.\n\nTherefore, the CA Baseline has developed a lightweight must support definition that does not impede or prescribe what a client or server does with the data, so as not to impede each implementation's ability to tighten and define expectations for use under their own business rules, regulations, policies, etc."
+      } ],
+      "answer" : "The passages don't say how to get software certified for PrescribeIT. They only mention PrescribeIT as the origin of some socialized extensions and as a basis for the Medication profile, with nothing on certification.",
+      "citations" : [ ],
+      "model" : "claude-sonnet-5-5",
+      "latencyMs" : 3545,
+      "similarity" : null
+    }
+  } ]
+}
