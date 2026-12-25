@@ -21,6 +21,8 @@ function el(tag, attrs = {}, ...kids) {
 }
 
 const f2 = (v) => v.toFixed(2);
+// coverage that rounds up to the gate it misses says so
+const coverageText = (v, t) => (v < t && f2(v) === f2(t) ? `just under ${f2(v)}` : f2(v));
 const seconds = (ms) => `${(ms / 1000).toFixed(1)} s`;
 const norm = (s) => s.toLowerCase().replace(/\s+/g, " ").replace(/[?.!\s]+$/, "").trim();
 const KIND = { "ca-element": "CA Baseline", "r4-element": "FHIR R4", "ca-page": "CA page" };
@@ -108,7 +110,7 @@ const OUTCOMES = {
 function drawMeter(root, coverage, t, fill = 1, showVerdict = true) {
   root.style.setProperty("--fill", coverage * fill);
   root.style.setProperty("--t", t);
-  const passes = coverage >= t;
+  const passes = coverage > 0 && coverage >= t; // the service also declines when nothing matches
   root.classList.toggle("passes", passes);
   root.classList.toggle("fails", !passes);
   const text = $(".meter-text", root);
@@ -118,7 +120,7 @@ function drawMeter(root, coverage, t, fill = 1, showVerdict = true) {
     return;
   }
   text.replaceChildren(
-    `Best coverage ${f2(coverage)} against a gate of ${f2(t)}: `,
+    `Best coverage ${coverageText(coverage, t)} against a gate of ${f2(t)}: `,
     el("strong", { text: passes ? "would ask Claude" : "declines, no model call" }),
   );
 }
@@ -448,7 +450,7 @@ function renderAnswer(run, q) {
     return;
   }
   const c = run.claude;
-  const gateBlocks = run.coverage < state.threshold;
+  const gateBlocks = lastResult.coverage < state.threshold; // the typed wording, as the meter shows
   const statusText = { answered: "answered", "declined-by-model": "Claude declined", unsupported: "no checked quote" }[c.status] ?? c.status;
   box.replaceChildren(
     el(
@@ -568,6 +570,7 @@ function makeAsk() {
     if (lastResult) drawMeter($("#ask-meter"), lastResult.coverage, state.threshold);
     if (state.shownRun) renderAnswer(state.shownRun, $("#q").value);
   });
+  if (input.value.trim()) runQuery(input.value); // typed while the data was loading
 }
 
 // ---------- gate across all recorded questions ----------
@@ -603,7 +606,7 @@ function makeGate() {
     tip.hidden = false;
     tip.replaceChildren(
       el("strong", { text: OUTCOMES[outcome(r, state.threshold)] }),
-      el("span", { class: "muted", text: ` coverage ${f2(r.coverage)}` }),
+      el("span", { class: "muted", text: ` coverage ${coverageText(r.coverage, state.threshold)}` }),
       el("span", { class: "tip-q", text: r.question }),
     );
     const pr = plot.getBoundingClientRect();
@@ -655,7 +658,7 @@ function makeGate() {
       if (r.coverage < t) skipped++;
       const b = dots.get(r.id);
       b.className = `dot o-${o}`;
-      b.setAttribute("aria-label", `${r.question} Coverage ${f2(r.coverage)}. ${OUTCOMES[o]}. Load it in Ask your own.`);
+      b.setAttribute("aria-label", `${r.question} Coverage ${coverageText(r.coverage, t)}. ${OUTCOMES[o]}. Load it in Ask your own.`);
     }
     for (const li of legend.children) li.lastChild.textContent = `${OUTCOMES[li.dataset.o]} (${counts[li.dataset.o]})`;
     const n = state.runs.length;
